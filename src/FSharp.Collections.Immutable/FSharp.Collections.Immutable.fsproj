@@ -49,6 +49,10 @@
     <Compile Include="FlatList\FlatListCE.fs" />
     <Compile Include="Seq.fsi" />
     <Compile Include="Seq.fs" />
+    <Compile Include="EquatableArray/EquatableArray.fsi" />
+    <Compile Include="EquatableArray/EquatableArray.fs" />
+    <Compile Include="EquatableArray/EquatableArrayPatterns.fsi" />
+    <Compile Include="EquatableArray/EquatableArrayPatterns.fs" />
     <Compile Include="Stack.fs" />
     <Compile Include="ImmutableList.fs" />
     <Compile Include="Queue.fs" />
