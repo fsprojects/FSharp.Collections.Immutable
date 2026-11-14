@@ -33,7 +33,9 @@ module's `.fsi` and the `.fs` on its `.fs`, so that Visual Studio shows them as 
 │   │   ├── Extremes.fs                                 – the greatest and the smallest element of an array of integers, found by the BCL
 │   │   ├── Sorting.fs                                  – the descending sorts of the modules: the BCL sort for Booleans, characters and integers, FSharp.Core otherwise
 │   │   ├── Arrays.fs                                   – the algorithms over arrays that the default and Tuple modules share
-│   │   └── ParallelArrays.fs                           – the parallel algorithms that the default and Tuple modules share
+│   │   ├── ParallelArrays.fs                           – the parallel algorithms that the default and Tuple modules share
+│   │   ├── Sets.fs                                     – the algorithms that the set modules share, whatever the type of the set
+│   │   └── HashSets.fs                                 – the algorithms that build hash sets with the default comparer
 │   ├── FlatList/                                       – ImmutableArray API surface and builders
 │   │   ├── FlatListTypes.fs                            – the FlatList abbreviation
 │   │   ├── FlatList.fs / FlatList.fsi                  – includes the nested Parallel module
