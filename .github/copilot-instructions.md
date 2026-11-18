@@ -43,6 +43,7 @@ module's `.fsi` and the `.fs` on its `.fs`, so that Visual Studio shows them as 
 │   │   └── FlatListCE.fs / FlatListCE.fsi
 │   ├── EquatableArray/                                 – ImmutableArray with value semantics, JSON converter, patterns
 │   │   ├── EquatableArray.fs / EquatableArray.fsi
+│   │   ├── EquatableArrayLinqExtensions.fs / EquatableArrayLinqExtensions.fsi – LINQ operators for C# that do not box the array
 │   │   └── EquatableArrayPatterns.fs / EquatableArrayPatterns.fsi
 │   ├── IndexedList/                                    – ImmutableList API surface and builders
 │   │   ├── IndexedListTypes.fs
@@ -124,7 +125,7 @@ module's `.fsi` and the `.fs` on its `.fs`, so that Visual Studio shows them as 
 │   │   └── FrozenSetCE.fs / FrozenSetCE.fsi
 │   ├── Seq.fs / Seq.fsi                                – the Seq functions that give a collection of the library
 │   └── ComputationExpressions.fs / .fsi                – the computation expression instances
-├── tests/FSharp.Collections.Immutable.CSharp.Tests/     – MSTest project in C#: collection expressions, ranges, operators;
+├── tests/FSharp.Collections.Immutable.CSharp.Tests/     – MSTest project in C#: collection expressions, ranges, operators, LINQ;
 │                                                          uses the category attributes of the F# test project
 └── tests/FSharp.Collections.Immutable.Tests/            – MSTest test project
     ├── TestCategories.fs                               – centralized custom test category attributes
