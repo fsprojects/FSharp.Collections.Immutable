@@ -13,7 +13,7 @@ type FlatListSeqTests () =
     member _.``toFlatList ends a pipeline with the elements of the sequence`` (input : int array) =
         let result = input |> Seq.map id |> Seq.toFlatList
 
-        CollectionAssert.AreEqual (input, result, "Seq.toFlatList must keep the elements and their order")
+        Assert.AreSequenceEqual (input, result, "Seq.toFlatList must keep the elements and their order")
 
     [<TestMethod>]
     member _.``toFlatList returns a flat list as it is`` () =
