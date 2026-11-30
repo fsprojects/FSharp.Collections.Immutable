@@ -266,6 +266,7 @@ type StackTests () =
             struct (nameof Stack.toArray, "stack", (fun () -> Stack.toArray nullStack |> ignore))
             struct (nameof Stack.toList, "stack", (fun () -> Stack.toList nullStack |> ignore))
             struct (nameof Stack.toSeq, "stack", (fun () -> Stack.toSeq nullStack |> ignore))
+            struct (nameof Stack.clear, "stack", (fun () -> Stack.clear nullStack |> ignore))
         |]
         |> Array.map (fun struct (name, paramName, action) -> name, struct (paramName, action))
         |> Map.ofArray
@@ -465,6 +466,11 @@ type StackTests () =
     static member CompleteMessages = completeMessages.Keys
 
     // ---- Order ----
+
+    [<TestMethod>]
+    member _.``clear returns the empty stack itself`` () =
+        Assert.AreSame (Stack.empty<int>, Stack.clear (Stack.ofArray Inputs.Several), "Stack.clear must return Stack.empty")
+        Assert.IsTrue (Stack.isEmpty (Stack.clear Stack.empty<int>), "Stack.clear of an empty stack must be empty")
 
     [<TestMethod>]
     member _.``ofSeq puts the first element on top, unlike ImmutableStack.CreateRange`` () =

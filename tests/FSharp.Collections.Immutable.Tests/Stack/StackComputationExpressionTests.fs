@@ -85,6 +85,135 @@ type StackComputationExpressionTests () =
                     ))
         |]
 
+    /// The sources of yield! and for that the compiler does not see as a sequence, an array or a stack, by the construct and
+    /// the shape of the source, with the elements that the expression adds. The rows of the test are the names: a function
+    /// has no readable name in a row.
+    static let sources : Map<string, struct (int array * (unit -> Stack<int>))> =
+        let array = [| 1; 2; 3; 4; 5 |]
+
+        Map.ofArray [|
+            "yield! of a span", struct ([| 2; 3 |], (fun () -> stack { yield! array.AsSpan (1, 2) }))
+            "yield! of a read-only span", struct ([| 2; 3; 4 |], (fun () -> stack { yield! ReadOnlySpan<int>(array, 1, 3) }))
+            "yield! of a memory", struct ([| 3; 4 |], (fun () -> stack { yield! array.AsMemory (2, 2) }))
+            "yield! of a read-only memory", struct ([| 1; 2; 3 |], (fun () -> stack { yield! ReadOnlyMemory<int>(array, 0, 3) }))
+            "yield! of an empty span", struct ([||], (fun () -> stack { yield! Span<int>.Empty }))
+            "yield! of an empty read-only span", struct ([||], (fun () -> stack { yield! ReadOnlySpan<int>.Empty }))
+            "yield! of an empty memory", struct ([||], (fun () -> stack { yield! Memory<int>.Empty }))
+            "yield! of an empty read-only memory", struct ([||], (fun () -> stack { yield! ReadOnlyMemory<int>.Empty }))
+            "for over a span",
+            struct ([| 20; 30 |],
+                    (fun () -> stack {
+                        for item in array.AsSpan (1, 2) do
+                            yield item * 10
+                    }))
+            "for over a read-only span",
+            struct ([| 10; 20; 30 |],
+                    (fun () -> stack {
+                        for item in ReadOnlySpan<int>(array, 0, 3) do
+                            yield item * 10
+                    }))
+            "for over a memory",
+            struct ([| 20; 30; 40 |],
+                    (fun () -> stack {
+                        for item in array.AsMemory (1, 3) do
+                            yield item * 10
+                    }))
+            "for over a read-only memory",
+            struct ([| 40; 50 |],
+                    (fun () -> stack {
+                        for item in ReadOnlyMemory<int>(array, 3, 2) do
+                            yield item * 10
+                    }))
+            "for over an empty span",
+            struct ([||],
+                    (fun () -> stack {
+                        for item in Span<int>.Empty do
+                            yield item
+                    }))
+            "for over an empty memory",
+            struct ([||],
+                    (fun () -> stack {
+                        for item in Memory<int>.Empty do
+                            yield item
+                    }))
+            "yield! of memories between other elements",
+            struct ([| 0; 2; 3; 9; 1; 4; 8 |],
+                    (fun () ->
+                        let memory = ReadOnlyMemory<int> array
+
+                        stack {
+                            yield 0
+                            yield! memory.Slice (1, 2)
+                            yield 9
+                            yield! [| 1; 4 |].AsMemory()
+                            yield 8
+                        }
+                    ))
+            "yield! of spans between other elements",
+            struct ([| 0; 2; 3; 9 |],
+                    (fun () -> stack {
+                        yield 0
+                        yield! array.AsSpan (1, 2)
+                        yield 9
+                    }))
+        |]
+
+    /// The expressions that add the body of another expression, by the place of yield!, with the elements of the result. A
+    /// body is a function of what the expression collects in: it adds its elements to the ones that are there already.
+    static let bodies : Map<string, struct (int array * (unit -> Stack<int>))> =
+        let ce = StackCE ()
+        let body = ce.YieldFrom [| 10; 11 |]
+
+        Map.ofArray [|
+            "alone", struct ([| 10; 11 |], (fun () -> stack { yield! body }))
+            "between two elements",
+            struct ([| 1; 10; 11; 2 |],
+                    (fun () -> stack {
+                        yield 1
+                        yield! body
+                        yield 2
+                    }))
+            "after an array and a sequence",
+            struct ([| 1; 2; 3; 10; 11 |],
+                    (fun () -> stack {
+                        yield! [| 1; 2 |]
+                        yield! Seq.singleton 3
+                        yield! body
+                    }))
+            "in a loop",
+            struct ([| 0; 10; 11; 1; 10; 11 |],
+                    (fun () -> stack {
+                        for item in 0..1 do
+                            yield item
+                            yield! body
+                    }))
+            "in the branch of a condition",
+            struct ([| 5; 10; 11 |],
+                    (fun () -> stack {
+                        yield 5
+
+                        if true then
+                            yield! body
+                    }))
+            "in try with, before another element",
+            struct ([| 1; 10; 11; 2 |],
+                    (fun () -> stack {
+                        yield 1
+
+                        try
+                            yield! body
+                        with _ ->
+                            yield -1
+
+                        yield 2
+                    }))
+        |]
+
+    /// The sources that are not a sequence for the compiler, as the rows of their test.
+    static member Sources = sources.Keys
+
+    /// The places of yield! of another body, as the rows of their test.
+    static member Bodies = bodies.Keys
     /// The shapes of the null inputs of yield!, as the rows of their test.
     static member NullYields = nullYields.Keys
 
@@ -93,6 +222,39 @@ type StackComputationExpressionTests () =
 
     /// The members of the builder that take a collection, as the rows of the test of the inputs that they reject.
     static member BuilderCalls = builderCalls.Keys
+
+    [<TestMethod; DynamicData(nameof StackComputationExpressionTests.Sources)>]
+    member _.``yield! and for take spans and memories`` (name : string) =
+        let struct (expected, expression) = sources[name]
+
+        CollectionAssert.AreEqual (expected, Stack.toArray (expression ()), $"stack must add the elements with %s{name}")
+
+    [<TestMethod; DynamicData(nameof StackComputationExpressionTests.Bodies)>]
+    member _.``yield! of another body adds to the elements that the expression has`` (place : string) =
+        let struct (expected, expression) = bodies[place]
+
+        CollectionAssert.AreEqual (
+            expected,
+            Stack.toArray (expression ()),
+            $"yield! of another body %s{place} must keep the elements of the expression"
+        )
+
+    [<TestMethod>]
+    member _.``what yield! gets holds the elements that were added before`` () =
+        let counts = ResizeArray<int>()
+        let probe (collected : ResizeArray<int>) = counts.Add collected.Count
+
+        let result = stack {
+            yield! probe
+            yield 1
+            yield 2
+            yield! probe
+            yield! [| 3; 4; 5 |]
+            yield! probe
+        }
+
+        CollectionAssert.AreEqual ([| 0; 2; 5 |], counts.ToArray (), "each part must receive what the parts before it filled")
+        CollectionAssert.AreEqual ([| 1; 2; 3; 4; 5 |], Stack.toArray result, "the parts must not replace the elements")
 
     [<TestMethod>]
     member _.``an expression without elements is empty`` () =
