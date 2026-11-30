@@ -193,6 +193,7 @@ type QueueTests () =
             struct (nameof Queue.toArray, "queue", (fun () -> Queue.toArray nullQueue |> ignore))
             struct (nameof Queue.toList, "queue", (fun () -> Queue.toList nullQueue |> ignore))
             struct (nameof Queue.toSeq, "queue", (fun () -> Queue.toSeq nullQueue |> ignore))
+            struct (nameof Queue.clear, "queue", (fun () -> Queue.clear nullQueue |> ignore))
         |]
         |> Array.map (fun struct (name, paramName, action) -> name, struct (paramName, action))
         |> Map.ofArray
@@ -455,6 +456,11 @@ type QueueTests () =
 
     /// The names of the functions whose exceptions have several lines, as the rows of the test of the messages.
     static member CompleteMessages = completeMessages.Keys
+
+    [<TestMethod>]
+    member _.``clear returns the empty queue itself`` () =
+        Assert.AreSame (Queue.empty<int>, Queue.clear (Queue.ofArray Inputs.Several), "Queue.clear must return Queue.empty")
+        Assert.IsTrue (Queue.isEmpty (Queue.clear Queue.empty<int>), "Queue.clear of an empty queue must be empty")
 
     [<TestMethod; DynamicData(nameof QueueTests.NullQueueRejections)>]
     member _.``functions reject a null queue`` (name : string) =
