@@ -669,7 +669,7 @@ type SortedMapTests () =
 
     [<TestMethod; DynamicData(nameof SortedMapTests.NullTableCalls)>]
     member _.``functions reject a null map`` (name : string) =
-        // Map throws NullReferenceException for a null map; this library checks its arguments (ADR 0001, D6)
+        // Map throws NullReferenceException for a null map; this library checks its arguments
         let ex =
             Assert.ThrowsExactly<ArgumentNullException>(Action nullTableCalls[name], $"SortedMap.%s{name} must reject a null map")
 
@@ -891,7 +891,7 @@ type SortedMapTests () =
 
     [<TestMethod>]
     member _.``singleton binds the key to the value`` () =
-        // The module before ADR 0001 passed the argument of singleton as a comparer to ImmutableSortedDictionary.Create,
+        // The module of 1.0.0 passed the argument of singleton as a comparer to ImmutableSortedDictionary.Create,
         // which built an empty map
         let table = SortedMap.singleton "key" "value"
         Assert.ContainsSingle (table, "SortedMap.singleton must create one binding")
@@ -942,7 +942,7 @@ type SortedMapTests () =
     [<TestMethod; DynamicData(nameof SortedMapTests.TupleKeyCreations)>]
     member _.``the creation functions share one comparer of F# generic comparison per type of the keys`` (name : string) =
         // Comparers created per call would give maps of one type of keys different comparers, and the BCL takes its
-        // shortcuts for two maps only when they have the same comparer (ADR 0001, D5)
+        // shortcuts for two maps only when they have the same comparer
         Assert.AreSame (
             SortedMap.keyComparer SortedMap.empty<int * string, int>,
             SortedMap.keyComparer (tupleKeyCreations[name]()),
@@ -972,7 +972,6 @@ type SortedMapTests () =
     [<TestMethod>]
     member _.``ofSeqBy keeps the first of the elements of a key that the default comparer finds equal`` () =
         // ImmutableSortedDictionary.ToImmutableSortedDictionary keeps the first binding of a key for an equal value
-        // (ADR 0001, D14)
         let first = MapInputs.Copy "uno"
         let table = SortedMap.ofSeqBy (fun (value : string) -> value.Length) [| first; MapInputs.Copy "uno" |]
 
@@ -1068,7 +1067,7 @@ type SortedMapTests () =
 
     [<TestMethod; DynamicData(nameof SortedMapTests.EqualValueCalls)>]
     member _.``a value that the value comparer finds equal leaves the binding as it is`` (name : string) =
-        // ImmutableSortedDictionary.SetItem and AddRange keep the binding, its key included, for an equal value (ADR 0001, D14)
+        // ImmutableSortedDictionary.SetItem and AddRange keep the binding, its key included, for an equal value
         let table = customTable ()
         let result = equalValueCalls[name] table
         Assert.AreEqual<string>("uno", SortedMap.find "one" result, $"SortedMap.%s{name} must keep the current value")

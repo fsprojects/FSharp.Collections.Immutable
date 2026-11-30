@@ -5,7 +5,7 @@ open System.Collections.Generic
 open FSharp.Collections.Immutable
 open Microsoft.VisualStudio.TestTools.UnitTesting
 
-/// The builder functions of `SortedMap`; maps have no builder module (ADR 0001, D2).
+/// The builder functions of `SortedMap`; maps have no builder module.
 [<TestClass; SortedMapTestCategory; BuilderTestCategory>]
 type SortedMapBuilderTests () =
 
@@ -46,7 +46,7 @@ type SortedMapBuilderTests () =
 
     [<TestMethod>]
     member _.``build keeps the earlier binding of a key for a value that the default comparer finds equal`` () =
-        // The indexer of the builder leaves the binding as it is, its key included (ADR 0001, D14)
+        // The indexer of the builder leaves the binding as it is, its key included
         let first = MapInputs.Copy "uno"
 
         let table =

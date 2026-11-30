@@ -5,8 +5,8 @@ open System.Collections.Generic
 open FSharp.Collections.Immutable
 open Microsoft.VisualStudio.TestTools.UnitTesting
 
-/// The comparer struct of `SortedMap`, `CustomComparersSortedMap`, and the functions of the module that create it (ADR 0001,
-/// D12). The creation contract runs its members with a key comparer; these tests cover the comparers themselves.
+/// The comparer struct of `SortedMap`, `CustomComparersSortedMap`, and the functions of the module that create it. The
+/// creation contract runs its members with a key comparer; these tests cover the comparers themselves.
 [<TestClass; SortedMapTestCategory>]
 type CustomComparersSortedMapTests () =
 
@@ -413,8 +413,7 @@ type CustomComparersSortedMapTests () =
     member _.``every member keeps the earlier binding of a key for a value that the value comparer finds equal``
         (creation : string)
         =
-        // The indexer of the builder and ToImmutableSortedDictionary keep the earlier binding, its key included (ADR 0001,
-        // D14)
+        // The indexer of the builder and ToImmutableSortedDictionary keep the earlier binding, its key included
         let table =
             equalValueCreations[creation](SortedMap.forComparers StringComparer.OrdinalIgnoreCase byLength)
 
@@ -477,8 +476,8 @@ type CustomComparersSortedMapTests () =
 
     [<TestMethod>]
     member _.``ofSeq keeps the first of the keys that become equal when the value comparer finds their values equal`` () =
-        // "uno" and "abc" have the same length, so the earlier binding in the order of enumeration stays, its key included
-        // (ADR 0001, D14). The sorted map orders "A" before "a", so "A" is the first of the two keys.
+        // "uno" and "abc" have the same length, so the earlier binding in the order of enumeration stays, its key included.
+        // The sorted map orders "A" before "a", so "A" is the first of the two keys.
         let table = SortedMap.ofArray [| "a", "uno"; "A", "abc"; "b", "dos" |]
 
         let struct (firstKey, firstValue) =

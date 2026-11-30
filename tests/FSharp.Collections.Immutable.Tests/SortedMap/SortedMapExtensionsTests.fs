@@ -7,7 +7,7 @@ open FSharp.Collections.Immutable
 open Microsoft.VisualStudio.TestTools.UnitTesting
 
 /// The static members of `SortedMapExtensions`, which `SortedMap.ofArray`, `SortedMap.ofList` and `SortedMap.ofSeq` reach
-/// through the abbreviation, called as user code calls them (ADR 0001, D13).
+/// through the abbreviation, called as user code calls them.
 [<TestClass; SortedMapTestCategory>]
 type SortedMapExtensionsTests () =
 
@@ -156,7 +156,7 @@ type SortedMapExtensionsTests () =
     member _.``every shape keeps the earlier binding of a key for a value that the default comparer finds equal``
         (creation : string)
         =
-        // The indexer of the builder keeps the earlier binding, its key included (ADR 0001, D14); the copies are equal in
+        // The indexer of the builder keeps the earlier binding, its key included; the copies are equal in
         // the default comparers and tell the two bindings apart
         let firstKey = MapInputs.Copy "one"
         let firstValue = MapInputs.Copy "uno"
