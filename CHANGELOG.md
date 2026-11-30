@@ -134,8 +134,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   package has no `net9.0` target, so the two functions are not on `net8.0`.
 * The `FSharp.Collections.Immutable.Option` and `FSharp.Collections.Immutable.Tuple` namespaces have `FrozenMap` modules
   that repeat the functions that use value options or return struct tuples with options and reference tuples.
-* `frozenMap { }` builds a frozen map from `yield struct (key, value)` and `yield KeyValuePair (key, value)`; `FrozenMapCE`
-  takes a key comparer, and a `null` one throws `ArgumentNullException`.
+* `frozenMap { }` builds a frozen map from `yield struct (key, value)` and `yield KeyValuePair (key, value)`;
+  `FrozenMapCE` takes a key comparer, and a `null` one throws `ArgumentNullException`. Its `yield!` and `for` take spans
+  and memories too.
 * `FrozenMap` keeps the convention of `FrozenDictionary` where it differs from `Map`: a later binding of a key replaces the
   value of an earlier one and leaves its key, `ofSeqBy` rejects every repeated key, and `ofSeq` of a frozen map whose
   comparer equals the requested one returns that map.
