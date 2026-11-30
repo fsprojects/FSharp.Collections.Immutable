@@ -1,5 +1,5 @@
 /// <summary>
-/// Algorithms over the bindings of dictionaries that the map modules share (ADR 0001, D3, D5 and D13).
+/// Algorithms over the bindings of dictionaries that the map modules share.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -17,12 +17,12 @@
 /// for a second pass.
 /// </para>
 /// <para>
-/// A binding comes in three shapes (D13): a key/value pair, a reference tuple and a struct tuple. The algorithms that take
+/// A binding comes in three shapes: a key/value pair, a reference tuple and a struct tuple. The algorithms that take
 /// bindings take the deconstructor of their shape,
 /// <see cref="M:FSharp.Collections.Immutable.Dictionaries.splitKeyValuePair``2(System.Collections.Generic.KeyValuePair{``0,``1})"/>,
-/// <see cref="M:FSharp.Collections.Immutable.Dictionaries.splitTuple``2(``0,``1)"/>
-/// or <see cref="M:Microsoft.FSharp.Core.Operators.Identity``1(``0)"/>, so that every map
-/// module and every comparer struct creates and changes its maps with one algorithm for the three shapes.
+/// <see cref="M:FSharp.Collections.Immutable.Dictionaries.splitTuple``2(``0,``1)"/> or
+/// <see cref="M:Microsoft.FSharp.Core.Operators.Identity``1(``0)"/>, so that every map module and every comparer struct
+/// creates and changes its maps with one algorithm for the three shapes.
 /// </para>
 /// <para>
 /// The summary of each function is the summary of the function of
@@ -94,13 +94,14 @@ let forall (predicate : 'Key -> 'Value -> bool) (pairs : seq<KeyValuePair<'Key, 
     holds
 
 /// <summary>
-/// Returns the key of the first mapping in the collection that satisfies the given predicate. Returns <c>ValueNone</c> if
-/// no such element exists.
+/// Returns the key of the first mapping in the collection that satisfies the given predicate. Returns
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> if no such element exists.
 /// </summary>
 /// <param name="predicate">The function to test the input elements.</param>
 /// <param name="pairs">The bindings of the dictionary.</param>
 /// <returns>
-/// The first key for which the predicate returns true or <c>ValueNone</c> if the predicate evaluates to false for each
+/// The first key for which the predicate returns true or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> if the predicate evaluates to false for each
 /// key/value pair.
 /// </returns>
 /// <remarks>
@@ -110,9 +111,8 @@ let forall (predicate : 'Key -> 'Value -> bool) (pairs : seq<KeyValuePair<'Key, 
 /// <para>
 /// It exists because
 /// <see cref="M:Microsoft.FSharp.Collections.MapModule.TryFindKey``2(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,System.Boolean}},Microsoft.FSharp.Collections.FSharpMap{``0,``1})"/>
-/// takes an F# map and returns an option, where the functions of this library return a
-/// value option (ADR 0001, D3). The modules of the <see cref="N:FSharp.Collections.Immutable.Option"/> namespace convert the
-/// result.
+/// takes an F# map and returns an option, where the functions of this library return a value option. The modules of the
+/// <see cref="N:FSharp.Collections.Immutable.Option"/> namespace convert the result.
 /// </para>
 /// </remarks>
 /// <seealso cref="M:FSharp.Collections.Immutable.HashMap.TryFindKey``2(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,System.Boolean}},System.Collections.Immutable.ImmutableDictionary{``0,``1})"/>
@@ -130,11 +130,15 @@ let tryFindKey (predicate : 'Key -> 'Value -> bool) (pairs : seq<KeyValuePair<'K
     result
 
 /// <summary>
-/// Searches the map looking for the first element where the given function returns a <c>ValueSome</c> value.
+/// Searches the map looking for the first element where the given function returns a
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueSome"/> value.
 /// </summary>
 /// <param name="chooser">The function to generate value options from the key/value pairs.</param>
 /// <param name="pairs">The bindings of the dictionary.</param>
-/// <returns>The first result, or <c>ValueNone</c> if the function returns <c>ValueNone</c> for each key/value pair.</returns>
+/// <returns>
+/// The first result, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> if the function returns
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> for each key/value pair.
+/// </returns>
 /// <remarks>
 /// <para>
 /// This is an O(n) operation in the worst case, where n is the number of bindings in the map.
@@ -142,8 +146,8 @@ let tryFindKey (predicate : 'Key -> 'Value -> bool) (pairs : seq<KeyValuePair<'K
 /// <para>
 /// It exists because
 /// <see cref="M:Microsoft.FSharp.Collections.MapModule.TryPick``3(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,Microsoft.FSharp.Core.FSharpOption{``2}}},Microsoft.FSharp.Collections.FSharpMap{``0,``1})"/>
-/// takes an F# map and a function that returns an option, where the functions of this
-/// library take and return value options (ADR 0001, D3).
+/// takes an F# map and a function that returns an option, where the functions of this library take and return value
+/// options.
 /// </para>
 /// </remarks>
 /// <seealso cref="M:FSharp.Collections.Immutable.HashMap.TryPick``3(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,Microsoft.FSharp.Core.FSharpValueOption{``2}}},System.Collections.Immutable.ImmutableDictionary{``0,``1})"/>
@@ -158,9 +162,7 @@ let tryPick (chooser : 'Key -> 'Value -> 'U voption) (pairs : seq<KeyValuePair<'
 
     result
 
-/// <summary>
-/// Folds over the bindings in the map
-/// </summary>
+/// <summary>Folds over the bindings in the map</summary>
 /// <param name="folder">The function to update the state given the input key/value pairs.</param>
 /// <param name="state">The initial state.</param>
 /// <param name="pairs">The bindings of the dictionary.</param>
@@ -186,9 +188,7 @@ let fold (folder : 'State -> 'Key -> 'Value -> 'State) (state : 'State) (pairs :
 
     state
 
-/// <summary>
-/// Folds over the bindings in the map.
-/// </summary>
+/// <summary>Folds over the bindings in the map.</summary>
 /// <param name="folder">The function to update the state given the input key/value pairs.</param>
 /// <param name="pairs">The bindings of the dictionary.</param>
 /// <param name="state">The initial state.</param>
@@ -222,9 +222,7 @@ let foldBack (folder : 'Key -> 'Value -> 'State -> 'State) (pairs : seq<KeyValue
 
     state
 
-/// <summary>
-/// Applies the given function to each binding in the dictionary
-/// </summary>
+/// <summary>Applies the given function to each binding in the dictionary</summary>
 /// <param name="action">The function to apply to each key/value pair.</param>
 /// <param name="pairs">The bindings of the dictionary.</param>
 /// <remarks>
@@ -258,7 +256,7 @@ let iter (action : 'Key -> 'Value -> unit) (pairs : seq<KeyValuePair<'Key, 'Valu
 /// <para>
 /// FSharp.Core has no such function for maps, so there is no summary to repeat. The function fills a target that the caller
 /// creates, instead of returning a map, so that the caller picks the comparers of the result. The values change their type,
-/// so they get the default comparer of their type (ADR 0001, D5, Comparers). The keys keep the comparer of the input in the
+/// so they get the default comparer of their type. The keys keep the comparer of the input in the
 /// function of a hash map; the function of the interface cannot read that comparer and uses the default one.
 /// </para>
 /// </remarks>
@@ -285,10 +283,10 @@ let choose (chooser : 'Key -> 'Value -> 'U voption) (target : IDictionary<'Key, 
 /// <para>
 /// It exists because
 /// <see cref="M:Microsoft.FSharp.Collections.MapModule.Map``3(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,``2}},Microsoft.FSharp.Collections.FSharpMap{``0,``1})"/>
-/// takes an F# map and returns one. The function fills a target that the caller creates, so that
-/// the caller picks the comparers of the result. The values change their type, so they get the default comparer of their
-/// type (ADR 0001, D5, Comparers). The keys keep the comparer of the input in the function of a hash map; the function of
-/// the interface cannot read that comparer and uses the default one.
+/// takes an F# map and returns one. The function fills a target that the caller creates, so that the caller picks the
+/// comparers of the result. The values change their type, so they get the default comparer of their type. The keys keep the
+/// comparer of the input in the function of a hash map; the function of the interface cannot read that comparer and uses
+/// the default one.
 /// </para>
 /// </remarks>
 /// <seealso cref="M:FSharp.Collections.Immutable.HashMap.Map``3(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,``2}},System.Collections.Immutable.ImmutableDictionary{``0,``1})"/>
@@ -362,7 +360,7 @@ let partition
 /// <param name="pair">The key/value pair.</param>
 /// <returns>The key and the value, as a struct tuple.</returns>
 /// <remarks>
-/// FSharp.Core has no such function. It is one of the three deconstructors (D13) that the algorithms of this module take,
+/// FSharp.Core has no such function. It is one of the three deconstructors that the algorithms of this module take,
 /// next to
 /// <see cref="M:FSharp.Collections.Immutable.Dictionaries.splitTuple``2(``0,``1)"/>
 /// and <see cref="M:Microsoft.FSharp.Core.Operators.Identity``1(``0)"/>.
@@ -376,8 +374,7 @@ let inline splitKeyValuePair (pair : KeyValuePair<'Key, 'Value>) = struct (pair.
 /// <param name="value">The second item of the tuple.</param>
 /// <returns>The key and the value, as a struct tuple.</returns>
 /// <remarks>
-/// FSharp.Core has no such function. It is one of the three deconstructors (D13) that the algorithms of this module take,
-/// next to
+/// FSharp.Core has no such function. It is one of the three deconstructors that the algorithms of this module take, next to
 /// <see cref="M:FSharp.Collections.Immutable.Dictionaries.splitKeyValuePair``2(System.Collections.Generic.KeyValuePair{``0,``1})"/>
 /// and <see cref="M:Microsoft.FSharp.Core.Operators.Identity``1(``0)"/>.
 /// </remarks>
@@ -395,12 +392,13 @@ let inline splitTuple (key : 'Key, value : 'Value) = struct (key, value)
 /// This is an O(n) operation, where n is the number of elements.
 /// </para>
 /// <para>
-/// A later binding replaces an earlier one through the indexer of the target. When the value comparer of the target finds the
-/// new value equal to the stored one, the indexer of the builder of <see cref="T:System.Collections.Immutable.ImmutableDictionary`2"/>
-/// leaves the stored binding as it is, key included, and so does this function (ADR 0001, D14).
+/// A later binding replaces an earlier one through the indexer of the target. When the value comparer of the target finds
+/// the new value equal to the stored one, the indexer of the builder of
+/// <see cref="T:System.Collections.Immutable.ImmutableDictionary`2"/> leaves the stored binding as it is, key included, and
+/// so does this function.
 /// </para>
 /// <para>
-/// It exists because the three shapes of a binding (D13) need one algorithm, not three: the creation members of the comparer
+/// It exists because the three shapes of a binding need one algorithm, not three: the creation members of the comparer
 /// structs and of the extensions pass the deconstructor of their shape.
 /// </para>
 /// </remarks>
@@ -421,7 +419,7 @@ let inline setAll
 /// <returns>The key/value pairs, in the order of the elements; a pair is created when the sequence is read.</returns>
 /// <remarks>
 /// FSharp.Core has no such function. It exists because the dictionaries of the BCL take key/value pairs, where the callers
-/// receive bindings in the shape of their choice (D13):
+/// receive bindings in the shape of their choice:
 /// <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.AddRange(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{`0,`1}})"/>
 /// and
 /// <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.SetItems(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{`0,`1}})"/>
@@ -437,9 +435,7 @@ let inline toKeyValuePairs
         KeyValuePair (key, value)
     )
 
-/// <summary>
-/// Returns an array of all key-value pairs in the mapping.
-/// </summary>
+/// <summary>Returns an array of all key-value pairs in the mapping.</summary>
 /// <param name="tuple">The function that builds an element of the result from a key and a value.</param>
 /// <param name="pairs">The bindings of the dictionary.</param>
 /// <returns>The array of key/value pairs, in the order in which the dictionary enumerates them.</returns>
@@ -471,9 +467,7 @@ let inline toArray
 
     result
 
-/// <summary>
-/// Returns a list of all key-value pairs in the mapping.
-/// </summary>
+/// <summary>Returns a list of all key-value pairs in the mapping.</summary>
 /// <param name="tuple">The function that builds an element of the result from a key and a value.</param>
 /// <param name="pairs">The bindings of the dictionary.</param>
 /// <returns>The list of key/value pairs, in the order in which the dictionary enumerates them.</returns>
@@ -494,9 +488,7 @@ let inline toList ([<InlineIfLambda>] tuple : 'Key -> 'Value -> 'R) (pairs : seq
     for pair in pairs -> tuple pair.Key pair.Value
 ]
 
-/// <summary>
-/// Views the collection as an enumerable sequence of pairs.
-/// </summary>
+/// <summary>Views the collection as an enumerable sequence of pairs.</summary>
 /// <param name="tuple">The function that builds an element of the result from a key and a value.</param>
 /// <param name="pairs">The bindings of the dictionary.</param>
 /// <returns>The sequence of key/value pairs, in the order in which the dictionary enumerates them; computed on demand.</returns>

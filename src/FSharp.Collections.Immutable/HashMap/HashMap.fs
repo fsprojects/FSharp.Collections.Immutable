@@ -5,10 +5,10 @@ open System
 open System.Collections.Generic
 open System.Collections.Immutable
 
-// The functions call the members of ImmutableDictionary where it has them (ADR 0001, D5) and visit the bindings with the
+// The functions call the members of ImmutableDictionary where it has them and visit the bindings with the
 // algorithms that the map modules share (`Dictionaries` in Helper/Dictionaries.fs). The transformations fill a builder
-// that has the comparers of the input, so that they keep them (D5, comparers). The functions that create a map from
-// bindings are the members of CustomComparersHashMap (D12) and the static members of HashMapExtensions (D13); the module
+// that has the comparers of the input, so that they keep them. The functions that create a map from
+// bindings are the members of CustomComparersHashMap and the static members of HashMapExtensions; the module
 // has none of their names, so that `HashMap.ofSeq` reaches the overloads of the extensions.
 
 // ---- Creation ----
@@ -25,8 +25,8 @@ let forComparers (keyComparer : IEqualityComparer<'Key>) (valueComparer : IEqual
 [<CompiledName "ForKeyComparer">]
 let forKeyComparer (keyComparer : IEqualityComparer<'Key>) = CustomComparersHashMap<'Key, 'Value> keyComparer
 
-// A span has one shape, so there are no extension overloads (D13); the member of the struct with the default comparers
-// wraps ImmutableDictionary.CreateRangeWithOverwrite (D12)
+// A span has one shape, so there are no extension overloads; the member of the struct with the default comparers
+// wraps ImmutableDictionary.CreateRangeWithOverwrite
 [<CompiledName "OfReadOnlySpan">]
 let ofReadOnlySpan (span : ReadOnlySpan<KeyValuePair<'Key, 'Value>>) : HashMap<'Key, 'Value> =
     (CustomComparersHashMap<'Key, 'Value> EqualityComparer<'Key>.Default).ofReadOnlySpan span
@@ -190,7 +190,7 @@ let tryPick (chooser : 'Key -> 'Value -> 'U voption) (table : HashMap<'Key, 'Val
 // ---- Transformation ----
 
 // add is ImmutableDictionary.Add, as it was in 1.0.0: it throws for a key bound to another value and returns the map itself
-// for an equal binding. Map.add replaces the value, which setItem does (ADR 0001, D14)
+// for an equal binding. Map.add replaces the value, which setItem does
 [<CompiledName "Add">]
 let add (key : 'Key) (value : 'Value) (table : HashMap<'Key, 'Value>) =
     checkNotNull (nameof table) table
@@ -310,7 +310,7 @@ let toSeq (table : HashMap<'Key, 'Value>) =
     Dictionaries.toSeq structPair table
 
 // The submodules take the bindings as tuples, convert them to key/value pairs on demand and call the members that the
-// functions of the module call, so that every shape has the semantics of the BCL member (D13).
+// functions of the module call, so that every shape has the semantics of the BCL member.
 [<RequireQualifiedAccess>]
 module Tuple =
 

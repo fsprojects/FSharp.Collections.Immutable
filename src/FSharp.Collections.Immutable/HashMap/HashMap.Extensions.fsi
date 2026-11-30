@@ -1,7 +1,7 @@
 /// <summary>
 /// The creation functions of <see cref="T:FSharp.Collections.Immutable.HashMap`2"/> that take bindings in every shape: static
 /// members of <see cref="T:System.Collections.Immutable.ImmutableDictionary`2"/>, each overloaded for key/value pairs,
-/// reference tuples and struct tuples (ADR 0001, D13).
+/// reference tuples and struct tuples.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -17,7 +17,7 @@
 /// replaces an earlier one, as in
 /// <see cref="M:Microsoft.FSharp.Collections.MapModule.OfSeq``2(System.Collections.Generic.IEnumerable{System.Tuple{``0,``1}})"/>,
 /// unless the default comparer of the values finds the two values equal: then the earlier binding stays, its key included,
-/// as in the builder of <see cref="T:System.Collections.Immutable.ImmutableDictionary`2"/> (ADR 0001, D14).
+/// as in the builder of <see cref="T:System.Collections.Immutable.ImmutableDictionary`2"/>.
 /// </para>
 /// <para>
 /// A repeated key never throws, where
@@ -44,77 +44,65 @@ open System.Collections.Immutable
 // The extended type repeats the constraint of the BCL type (FS0957)
 type ImmutableDictionary<'Key, 'Value when 'Key : not null> with
 
-    /// <summary>
-    /// Creates a hash map from an array of key/value pairs.
-    /// </summary>
+    /// <summary>Creates a hash map from an array of key/value pairs.</summary>
     /// <param name="elements">The input array of key/value pairs.</param>
     /// <returns>The hash map of the bindings, with the default comparers.</returns>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/>.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the default comparer of the values finds the
-    /// two values equal: then the earlier binding stays, its key included (ADR 0001, D14).
+    /// two values equal: then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfArray">]
     static member ofArray : elements : KeyValuePair<'Key, 'Value> array -> HashMap<'Key, 'Value>
 
-    /// <summary>
-    /// Creates a hash map from an array of reference tuples.
-    /// </summary>
+    /// <summary>Creates a hash map from an array of reference tuples.</summary>
     /// <param name="elements">The input array of key/value tuples.</param>
     /// <returns>The hash map of the bindings, with the default comparers.</returns>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/>.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the default comparer of the values finds the
-    /// two values equal: then the earlier binding stays, its key included (ADR 0001, D14).
+    /// two values equal: then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfArray">]
     static member ofArray : elements : ('Key * 'Value) array -> HashMap<'Key, 'Value>
 
-    /// <summary>
-    /// Creates a hash map from an array of struct tuples.
-    /// </summary>
+    /// <summary>Creates a hash map from an array of struct tuples.</summary>
     /// <param name="elements">The input array of key/value tuples.</param>
     /// <returns>The hash map of the bindings, with the default comparers.</returns>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/>.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the default comparer of the values finds the
-    /// two values equal: then the earlier binding stays, its key included (ADR 0001, D14).
+    /// two values equal: then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfArray">]
     static member ofArray : elements : struct ('Key * 'Value) array -> HashMap<'Key, 'Value>
 
-    /// <summary>
-    /// Creates a hash map from a list of key/value pairs.
-    /// </summary>
+    /// <summary>Creates a hash map from a list of key/value pairs.</summary>
     /// <param name="elements">The input list of key/value pairs.</param>
     /// <returns>The hash map of the bindings, with the default comparers.</returns>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the default comparer of the values finds the
-    /// two values equal: then the earlier binding stays, its key included (ADR 0001, D14).
+    /// two values equal: then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfList">]
     static member ofList : elements : KeyValuePair<'Key, 'Value> list -> HashMap<'Key, 'Value>
 
-    /// <summary>
-    /// Creates a hash map from a list of reference tuples.
-    /// </summary>
+    /// <summary>Creates a hash map from a list of reference tuples.</summary>
     /// <param name="elements">The input list of key/value tuples.</param>
     /// <returns>The hash map of the bindings, with the default comparers.</returns>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the default comparer of the values finds the
-    /// two values equal: then the earlier binding stays, its key included (ADR 0001, D14).
+    /// two values equal: then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfList">]
     static member ofList : elements : ('Key * 'Value) list -> HashMap<'Key, 'Value>
 
-    /// <summary>
-    /// Creates a hash map from a list of struct tuples.
-    /// </summary>
+    /// <summary>Creates a hash map from a list of struct tuples.</summary>
     /// <param name="elements">The input list of key/value tuples.</param>
     /// <returns>The hash map of the bindings, with the default comparers.</returns>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the default comparer of the values finds the
-    /// two values equal: then the earlier binding stays, its key included (ADR 0001, D14).
+    /// two values equal: then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfList">]
     static member ofList : elements : struct ('Key * 'Value) list -> HashMap<'Key, 'Value>
@@ -130,34 +118,30 @@ type ImmutableDictionary<'Key, 'Value when 'Key : not null> with
     /// <remarks>
     /// O(n log n); O(1) for a hash map with the default key comparer. A later binding of a key replaces an earlier one,
     /// unless the default comparer of the values finds the two values equal: then the earlier binding stays, its key
-    /// included (ADR 0001, D14). Keys that only the default comparer considers equal follow the same rule in the order of
+    /// included. Keys that only the default comparer considers equal follow the same rule in the order of
     /// enumeration.
     /// </remarks>
     [<CompiledName "OfSeq">]
     static member ofSeq : elements : seq<KeyValuePair<'Key, 'Value>> -> HashMap<'Key, 'Value>
 
-    /// <summary>
-    /// Creates a hash map from a sequence of reference tuples.
-    /// </summary>
+    /// <summary>Creates a hash map from a sequence of reference tuples.</summary>
     /// <param name="elements">The input sequence of key/value tuples.</param>
     /// <returns>The hash map of the bindings, with the default comparers.</returns>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/> or a default flat list.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the default comparer of the values finds the
-    /// two values equal: then the earlier binding stays, its key included (ADR 0001, D14).
+    /// two values equal: then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfSeq">]
     static member ofSeq : elements : seq<'Key * 'Value> -> HashMap<'Key, 'Value>
 
-    /// <summary>
-    /// Creates a hash map from a sequence of struct tuples.
-    /// </summary>
+    /// <summary>Creates a hash map from a sequence of struct tuples.</summary>
     /// <param name="elements">The input sequence of key/value tuples.</param>
     /// <returns>The hash map of the bindings, with the default comparers.</returns>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/> or a default flat list.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the default comparer of the values finds the
-    /// two values equal: then the earlier binding stays, its key included (ADR 0001, D14).
+    /// two values equal: then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfSeq">]
     static member ofSeq : elements : seq<struct ('Key * 'Value)> -> HashMap<'Key, 'Value>

@@ -5,9 +5,9 @@ open System.Collections.Generic
 open System.Collections.Immutable
 
 // The members are the members of CustomComparersHashMap with the default comparers, so that every shape of the bindings
-// has one implementation (ADR 0001, D13).
+// has one implementation.
 
-/// The comparer struct with the default comparers of the keys and the values (D5).
+/// The comparer struct with the default comparers of the keys and the values.
 let private defaultComparers<'Key, 'Value when 'Key : not null> () =
     CustomComparersHashMap<'Key, 'Value> EqualityComparer<'Key>.Default
 

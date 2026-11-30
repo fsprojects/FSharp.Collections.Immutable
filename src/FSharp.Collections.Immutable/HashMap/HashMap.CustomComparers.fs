@@ -4,7 +4,7 @@ open System
 open System.Collections.Generic
 open System.Collections.Immutable
 
-// The struct holds the comparers and creates hash maps with them (ADR 0001, D12). A struct cannot run code in a primary
+// The struct holds the comparers and creates hash maps with them. A struct cannot run code in a primary
 // constructor, so the constructors that check the comparers are explicit. Every struct also has a default value that no
 // constructor checks; its fields are null, and the properties give it the default comparers, which the members use.
 [<Struct; NoComparison; NoEquality>]
@@ -26,8 +26,8 @@ type CustomComparersHashMap<'Key, 'Value when 'Key : not null> =
 
     /// Sets the bindings, split into keys and values, one by one in a builder with the comparers, so that a later binding
     /// of a key replaces an earlier one, as in `Map.ofSeq`, unless the value comparer finds the two values equal: the
-    /// indexer of the builder then keeps the earlier binding, as .NET does (D14). Every shape of the bindings creates its
-    /// maps here (D13).
+    /// indexer of the builder then keeps the earlier binding, as .NET does. Every shape of the bindings creates its
+    /// maps here.
     member inline private this.Build ([<InlineIfLambda>] split : 'Binding -> struct ('Key * 'Value), elements : seq<'Binding>) =
         let builder = this.builder ()
         Dictionaries.setAll split builder elements
@@ -68,7 +68,7 @@ type CustomComparersHashMap<'Key, 'Value when 'Key : not null> =
         // The overload of CreateRangeWithOverwrite that takes a key comparer has no value comparer, so it can only create a
         // map for the default one. Any other value comparer sets the bindings in a builder with the comparers, which gives
         // the same result: the later binding of a key wins, and a value that the comparer finds equal keeps the earlier
-        // binding (D14)
+        // binding
         if obj.ReferenceEquals (this.ValueComparer, EqualityComparer<'Value>.Default) then
             ImmutableDictionary.CreateRangeWithOverwrite (this.KeyComparer, span)
         else
