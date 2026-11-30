@@ -1215,10 +1215,10 @@ val zip3 : array1 : FlatList<'T1> -> array2 : FlatList<'T2> -> array3 : FlatList
 /// <remarks>O(n).</remarks>
 [<CompiledName "Average">]
 val inline average :
-    array : FlatList< ^T > -> ^T
-        when ^T : (static member (+) : ^T * ^T -> ^T)
-        and ^T : (static member DivideByInt : ^T * int -> ^T)
-        and ^T : (static member Zero : ^T)
+    array : FlatList<'T> -> 'T
+        when 'T : (static member (+) : 'T * 'T -> 'T)
+        and 'T : (static member DivideByInt : 'T * int -> 'T)
+        and 'T : (static member Zero : 'T)
 
 /// <summary>
 /// Returns the average of the results of a function applied to each element.
@@ -1232,10 +1232,10 @@ val inline average :
 /// </remarks>
 [<CompiledName "AverageBy">]
 val inline averageBy :
-    projection : ('T -> ^U) -> array : FlatList<'T> -> ^U
-        when ^U : (static member (+) : ^U * ^U -> ^U)
-        and ^U : (static member DivideByInt : ^U * int -> ^U)
-        and ^U : (static member Zero : ^U)
+    projection : ('T -> 'U) -> array : FlatList<'T> -> 'U
+        when 'U : (static member (+) : 'U * 'U -> 'U)
+        and 'U : (static member DivideByInt : 'U * int -> 'U)
+        and 'U : (static member Zero : 'U)
 
 /// <summary>Compares two flat lists element by element with a comparer.</summary>
 /// <param name="comparer">The function that compares two elements.</param>
@@ -1479,7 +1479,7 @@ val scanBack : folder : ('T -> 'State -> 'State) -> array : FlatList<'T> -> stat
 /// <returns>The sum; zero for an empty flat list.</returns>
 /// <remarks>O(n).</remarks>
 [<CompiledName "Sum">]
-val inline sum : array : FlatList< ^T > -> ^T when ^T : (static member (+) : ^T * ^T -> ^T) and ^T : (static member Zero : ^T)
+val inline sum : array : FlatList<'T> -> 'T when 'T : (static member (+) : 'T * 'T -> 'T) and 'T : (static member Zero : 'T)
 
 /// <summary>
 /// Returns the sum of the results of a function applied to each element.
@@ -1492,8 +1492,8 @@ val inline sum : array : FlatList< ^T > -> ^T when ^T : (static member (+) : ^T 
 /// </remarks>
 [<CompiledName "SumBy">]
 val inline sumBy :
-    projection : ('T -> ^U) -> array : FlatList<'T> -> ^U
-        when ^U : (static member (+) : ^U * ^U -> ^U) and ^U : (static member Zero : ^U)
+    projection : ('T -> 'U) -> array : FlatList<'T> -> 'U
+        when 'U : (static member (+) : 'U * 'U -> 'U) and 'U : (static member Zero : 'U)
 
 // ---- Partitioning and grouping ----
 
@@ -2276,8 +2276,8 @@ module Parallel =
     /// </remarks>
     [<CompiledName "Average">]
     val inline average :
-        array : FlatList< ^T > -> ^T
-            when ^T : (static member (+) : ^T * ^T -> ^T) and ^T : (static member DivideByInt : ^T * int -> ^T)
+        array : FlatList<'T> -> 'T
+            when 'T : (static member (+) : 'T * 'T -> 'T) and 'T : (static member DivideByInt : 'T * int -> 'T)
 
     /// <summary>
     /// Returns the average of the results of a function applied to each element.
@@ -2292,8 +2292,8 @@ module Parallel =
     /// </remarks>
     [<CompiledName "AverageBy">]
     val inline averageBy :
-        projection : ('T -> ^U) -> array : FlatList<'T> -> ^U
-            when ^U : (static member (+) : ^U * ^U -> ^U) and ^U : (static member DivideByInt : ^U * int -> ^U)
+        projection : ('T -> 'U) -> array : FlatList<'T> -> 'U
+            when 'U : (static member (+) : 'U * 'U -> 'U) and 'U : (static member DivideByInt : 'U * int -> 'U)
 
     /// <summary>Applies an action to each element, in parallel.</summary>
     /// <param name="action">The action, called in parallel.</param>
@@ -2386,7 +2386,7 @@ module Parallel =
     /// one.
     /// </remarks>
     [<CompiledName "Sum">]
-    val inline sum : array : FlatList< ^T > -> ^T when ^T : (static member (+) : ^T * ^T -> ^T) and ^T : (static member Zero : ^T)
+    val inline sum : array : FlatList<'T> -> 'T when 'T : (static member (+) : 'T * 'T -> 'T) and 'T : (static member Zero : 'T)
 
     /// <summary>
     /// Returns the sum of the results of a function applied to each element.
@@ -2400,8 +2400,8 @@ module Parallel =
     /// </remarks>
     [<CompiledName "SumBy">]
     val inline sumBy :
-        projection : ('T -> ^U) -> array : FlatList<'T> -> ^U
-            when ^U : (static member (+) : ^U * ^U -> ^U) and ^U : (static member Zero : ^U)
+        projection : ('T -> 'U) -> array : FlatList<'T> -> 'U
+            when 'U : (static member (+) : 'U * 'U -> 'U) and 'U : (static member Zero : 'U)
 
     // ---- Partitioning and grouping ----
 

@@ -585,7 +585,7 @@ let zip3 (array1 : FlatList<'T1>) (array2 : FlatList<'T2>) (array3 : FlatList<'T
 
 // The inline functions can use public members only, so they check and unwrap the array themselves
 [<CompiledName "Average">]
-let inline average (array : FlatList< ^T >) : ^T =
+let inline average (array : FlatList<'T>) : 'T =
     if array.IsDefault then
         nullArg (nameof array)
 
@@ -595,7 +595,7 @@ let inline average (array : FlatList< ^T >) : ^T =
     )
 
 [<CompiledName "AverageBy">]
-let inline averageBy ([<InlineIfLambda>] projection : 'T -> ^U) (array : FlatList<'T>) : ^U =
+let inline averageBy ([<InlineIfLambda>] projection : 'T -> 'U) (array : FlatList<'T>) : 'U =
     if array.IsDefault then
         nullArg (nameof array)
 
@@ -693,7 +693,7 @@ let scanBack (folder : 'T -> 'State -> 'State) (array : FlatList<'T>) (state : '
     |> wrapArray
 
 [<CompiledName "Sum">]
-let inline sum (array : FlatList< ^T >) : ^T =
+let inline sum (array : FlatList<'T>) : 'T =
     if array.IsDefault then
         nullArg (nameof array)
 
@@ -703,7 +703,7 @@ let inline sum (array : FlatList< ^T >) : ^T =
     )
 
 [<CompiledName "SumBy">]
-let inline sumBy ([<InlineIfLambda>] projection : 'T -> ^U) (array : FlatList<'T>) : ^U =
+let inline sumBy ([<InlineIfLambda>] projection : 'T -> 'U) (array : FlatList<'T>) : 'U =
     if array.IsDefault then
         nullArg (nameof array)
 
@@ -1106,7 +1106,7 @@ module Parallel =
 
     // The inline functions can use public members only, so they check and unwrap the array themselves
     [<CompiledName "Average">]
-    let inline average (array : FlatList< ^T >) : ^T =
+    let inline average (array : FlatList<'T>) : 'T =
         if array.IsDefault then
             nullArg (nameof array)
 
@@ -1116,7 +1116,7 @@ module Parallel =
         )
 
     [<CompiledName "AverageBy">]
-    let inline averageBy ([<InlineIfLambda>] projection : 'T -> ^U) (array : FlatList<'T>) : ^U =
+    let inline averageBy ([<InlineIfLambda>] projection : 'T -> 'U) (array : FlatList<'T>) : 'U =
         if array.IsDefault then
             nullArg (nameof array)
 
@@ -1153,7 +1153,7 @@ module Parallel =
     // Array.Parallel.sum dereferences a null array without a check; a default flat list throws ArgumentNullException,
     // which its documentation promises
     [<CompiledName "Sum">]
-    let inline sum (array : FlatList< ^T >) : ^T =
+    let inline sum (array : FlatList<'T>) : 'T =
         if array.IsDefault then
             nullArg (nameof array)
 
@@ -1163,7 +1163,7 @@ module Parallel =
         )
 
     [<CompiledName "SumBy">]
-    let inline sumBy ([<InlineIfLambda>] projection : 'T -> ^U) (array : FlatList<'T>) : ^U =
+    let inline sumBy ([<InlineIfLambda>] projection : 'T -> 'U) (array : FlatList<'T>) : 'U =
         if array.IsDefault then
             nullArg (nameof array)
 

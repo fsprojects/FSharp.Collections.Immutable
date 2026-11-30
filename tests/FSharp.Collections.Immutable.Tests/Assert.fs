@@ -116,19 +116,19 @@ type Assert with
     /// Fails the test with <paramref name="message"/> unless <paramref name="value"/> is the default value of its
     /// type.
     /// </summary>
-    static member inline IsDefaultOf< ^T> (value : ^T, [<Optional>] message : string) =
-        Assert.AreEqual (box value, box Unchecked.defaultof< ^T>, message)
+    static member inline IsDefaultOf<'T> (value : 'T, [<Optional>] message : string) =
+        Assert.AreEqual (box value, box Unchecked.defaultof<'T>, message)
 
     /// <summary>
     /// Fails the test with <paramref name="message"/> unless <paramref name="actual"/> is
     /// <see cref="T:Microsoft.FSharp.Core.FSharpResult`2.Ok"/> holding <paramref name="expected"/>.
     /// </summary>
-    static member inline OkEquals< ^R, 'E> (expected : ^R, actual : Result< ^R, 'E >, [<Optional>] message : string | null) =
+    static member inline OkEquals<'R, 'E> (expected : 'R, actual : Result<'R, 'E>, [<Optional>] message : string | null) =
         Assert.AreEqual (box expected, box (Assert.WantOk (actual, message)), message)
 
     /// <summary>
     /// Fails the test with <paramref name="message"/> unless <paramref name="actual"/> is
     /// <see cref="T:Microsoft.FSharp.Core.FSharpResult`2.Error"/> holding <paramref name="expected"/>.
     /// </summary>
-    static member inline ErrorEquals<'R, ^E> (expected : ^E, actual : Result<'R, ^E>, [<Optional>] message : string | null) =
+    static member inline ErrorEquals<'R, 'E> (expected : 'E, actual : Result<'R, 'E>, [<Optional>] message : string | null) =
         Assert.AreEqual (box expected, box (Assert.WantError (actual, message)), message)
