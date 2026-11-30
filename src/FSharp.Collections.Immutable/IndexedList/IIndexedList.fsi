@@ -991,10 +991,10 @@ val zip3 :
 /// <remarks>O(n).</remarks>
 [<CompiledName "Average">]
 val inline average :
-    list : IIndexedList< ^T > -> ^T
-        when ^T : (static member (+) : ^T * ^T -> ^T)
-        and ^T : (static member DivideByInt : ^T * int -> ^T)
-        and ^T : (static member Zero : ^T)
+    list : IIndexedList<'T> -> 'T
+        when 'T : (static member (+) : 'T * 'T -> 'T)
+        and 'T : (static member DivideByInt : 'T * int -> 'T)
+        and 'T : (static member Zero : 'T)
 
 /// <summary>
 /// Returns the average of the results of a function applied to each element.
@@ -1006,10 +1006,10 @@ val inline average :
 /// <remarks>O(n).</remarks>
 [<CompiledName "AverageBy">]
 val inline averageBy :
-    projection : ('T -> ^U) -> list : IIndexedList<'T> -> ^U
-        when ^U : (static member (+) : ^U * ^U -> ^U)
-        and ^U : (static member DivideByInt : ^U * int -> ^U)
-        and ^U : (static member Zero : ^U)
+    projection : ('T -> 'U) -> list : IIndexedList<'T> -> 'U
+        when 'U : (static member (+) : 'U * 'U -> 'U)
+        and 'U : (static member DivideByInt : 'U * int -> 'U)
+        and 'U : (static member Zero : 'U)
 
 /// <summary>Compares two lists element by element with a comparer.</summary>
 /// <param name="comparer">The function that compares two elements.</param>
@@ -1248,7 +1248,7 @@ val scanBack : folder : ('T -> 'State -> 'State) -> list : IIndexedList<'T> -> s
 /// <returns>The sum; zero for an empty list.</returns>
 /// <remarks>O(n).</remarks>
 [<CompiledName "Sum">]
-val inline sum : list : IIndexedList< ^T > -> ^T when ^T : (static member (+) : ^T * ^T -> ^T) and ^T : (static member Zero : ^T)
+val inline sum : list : IIndexedList<'T> -> 'T when 'T : (static member (+) : 'T * 'T -> 'T) and 'T : (static member Zero : 'T)
 
 /// <summary>
 /// Returns the sum of the results of a function applied to each element.
@@ -1259,8 +1259,8 @@ val inline sum : list : IIndexedList< ^T > -> ^T when ^T : (static member (+) : 
 /// <remarks>O(n).</remarks>
 [<CompiledName "SumBy">]
 val inline sumBy :
-    projection : ('T -> ^U) -> list : IIndexedList<'T> -> ^U
-        when ^U : (static member (+) : ^U * ^U -> ^U) and ^U : (static member Zero : ^U)
+    projection : ('T -> 'U) -> list : IIndexedList<'T> -> 'U
+        when 'U : (static member (+) : 'U * 'U -> 'U) and 'U : (static member Zero : 'U)
 
 // ---- Partitioning and grouping ----
 

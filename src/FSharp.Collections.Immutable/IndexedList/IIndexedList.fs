@@ -635,34 +635,34 @@ let zip3 (list1 : IIndexedList<'T1>) (list2 : IIndexedList<'T2>) (list3 : IIndex
 // The inline functions can use public members only, so they check the list themselves; the empty list throws what
 // List.average and List.averageBy throw, with the name "source"
 [<CompiledName "Average">]
-let inline average (list : IIndexedList< ^T >) : ^T =
+let inline average (list : IIndexedList<'T>) : 'T =
     if obj.ReferenceEquals (list, null) then
         nullArg (nameof list)
 
     if list.Count = 0 then
         invalidArg "source" ErrorStrings.InputSequenceEmpty
 
-    let mutable sum = LanguagePrimitives.GenericZero< ^T>
+    let mutable sum = LanguagePrimitives.GenericZero<'T>
 
     for item in list do
         sum <- Checked.(+) sum item
 
-    LanguagePrimitives.DivideByInt< ^T> sum list.Count
+    LanguagePrimitives.DivideByInt<'T> sum list.Count
 
 [<CompiledName "AverageBy">]
-let inline averageBy ([<InlineIfLambda>] projection : 'T -> ^U) (list : IIndexedList<'T>) : ^U =
+let inline averageBy ([<InlineIfLambda>] projection : 'T -> 'U) (list : IIndexedList<'T>) : 'U =
     if obj.ReferenceEquals (list, null) then
         nullArg (nameof list)
 
     if list.Count = 0 then
         invalidArg "source" ErrorStrings.InputSequenceEmpty
 
-    let mutable sum = LanguagePrimitives.GenericZero< ^U>
+    let mutable sum = LanguagePrimitives.GenericZero<'U>
 
     for item in list do
         sum <- Checked.(+) sum (projection item)
 
-    LanguagePrimitives.DivideByInt< ^U> sum list.Count
+    LanguagePrimitives.DivideByInt<'U> sum list.Count
 
 [<CompiledName "CompareWith">]
 let compareWith (comparer : 'T -> 'T -> int) (list1 : IIndexedList<'T>) (list2 : IIndexedList<'T>) =
@@ -879,11 +879,11 @@ let scanBack (folder : 'T -> 'State -> 'State) (list : IIndexedList<'T>) (state 
     |> IndexedList.ofArray
 
 [<CompiledName "Sum">]
-let inline sum (list : IIndexedList< ^T >) : ^T =
+let inline sum (list : IIndexedList<'T>) : 'T =
     if obj.ReferenceEquals (list, null) then
         nullArg (nameof list)
 
-    let mutable sum = LanguagePrimitives.GenericZero< ^T>
+    let mutable sum = LanguagePrimitives.GenericZero<'T>
 
     for item in list do
         sum <- Checked.(+) sum item
@@ -891,11 +891,11 @@ let inline sum (list : IIndexedList< ^T >) : ^T =
     sum
 
 [<CompiledName "SumBy">]
-let inline sumBy ([<InlineIfLambda>] projection : 'T -> ^U) (list : IIndexedList<'T>) : ^U =
+let inline sumBy ([<InlineIfLambda>] projection : 'T -> 'U) (list : IIndexedList<'T>) : 'U =
     if obj.ReferenceEquals (list, null) then
         nullArg (nameof list)
 
-    let mutable sum = LanguagePrimitives.GenericZero< ^U>
+    let mutable sum = LanguagePrimitives.GenericZero<'U>
 
     for item in list do
         sum <- Checked.(+) sum (projection item)
