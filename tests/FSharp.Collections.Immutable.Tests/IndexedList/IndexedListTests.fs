@@ -320,6 +320,7 @@ type IndexedListTests () =
             struct (nameof IndexedList.toArray, "list", (fun () -> IndexedList.toArray nullList |> ignore))
             struct (nameof IndexedList.toList, "list", (fun () -> IndexedList.toList nullList |> ignore))
             struct (nameof IndexedList.toSeq, "list", (fun () -> IndexedList.toSeq nullList |> ignore))
+            struct (nameof IndexedList.clear, "list", (fun () -> IndexedList.clear nullList |> ignore))
         |]
         |> Array.map (fun struct (name, paramName, action) -> name, struct (paramName, action))
         |> Map.ofArray
@@ -898,6 +899,11 @@ type IndexedListTests () =
             (fun () -> IndexedList.splitAt 1 IndexedList.empty<int> |> ignore),
             "IndexedList.splitAt 1 of an empty list must throw as List.splitAt does"
         )
+
+    [<TestMethod>]
+    member _.``clear returns the empty indexed list itself`` () =
+        Assert.AreSame (IndexedList.empty<int>, IndexedList.clear (several ()), "IndexedList.clear must return IndexedList.empty")
+        Assert.IsEmpty (IndexedList.clear IndexedList.empty<int>, "IndexedList.clear of an empty indexed list must be empty")
 
     [<TestMethod; DynamicData(nameof IndexedListTests.CompleteMessages)>]
     member _.``the exceptions have the complete messages of List`` (name : string) =
