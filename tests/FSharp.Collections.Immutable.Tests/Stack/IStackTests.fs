@@ -11,9 +11,7 @@ open Microsoft.VisualStudio.TestTools.UnitTesting
 /// An implementation of <see cref="T:System.Collections.Immutable.IImmutableStack`1"/> that is not an immutable stack, to
 /// tell whether a function keeps the implementation of its input.
 /// </summary>
-/// <remarks>
-/// Every member that returns a stack returns a tagged stack.
-/// </remarks>
+/// <remarks>Every member that returns a stack returns a tagged stack.</remarks>
 type TaggedStack<'T> (items : ImmutableStack<'T>) =
 
     static let wrap (items : ImmutableStack<'T>) = TaggedStack items :> IImmutableStack<'T>
@@ -66,7 +64,7 @@ type IStackTests () =
              fun stack ->
                  let struct (_, tail) = IStack.uncons stack
                  tail)
-            // The second stack receives the elements of the first one, so the result has its implementation (ADR 0001, D14)
+            // The second stack receives the elements of the first one, so the result has its implementation
             nameof IStack.append, (fun stack -> IStack.append (Stack.ofArray [| 1; 2 |]) stack)
             nameof IStack.cons, IStack.cons 99
             nameof IStack.consMany, IStack.consMany [| 98; 99 |]
