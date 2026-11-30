@@ -75,7 +75,9 @@ val (|Cons|_|) : queue : Queue<'T> -> ('T * Queue<'T>) voption
 /// <param name="queue1">The first queue.</param>
 /// <param name="queue2">The second queue.</param>
 /// <returns>The pairs, in the order of the first queue and then of the second one.</returns>
-/// <remarks>O(n × m).</remarks>
+/// <remarks>
+/// O(n + m + n × m): the function copies both queues first, also when one of them is empty.
+/// </remarks>
 [<CompiledName "AllPairs">]
 val allPairs : queue1 : Queue<'T1> -> queue2 : Queue<'T2> -> Queue<'T1 * 'T2>
 

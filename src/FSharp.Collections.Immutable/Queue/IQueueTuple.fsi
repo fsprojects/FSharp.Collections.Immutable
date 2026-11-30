@@ -8,7 +8,8 @@
 /// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1"/>; open the namespace
 /// <see cref="N:FSharp.Collections.Immutable.Option"/> after this one for the shapes of
 /// <see cref="T:Microsoft.FSharp.Collections.ListModule"/>. Each function has the checks and the exceptions of the default
-/// function.
+/// function. The complexities in the remarks are the ones of an
+/// <see cref="T:System.Collections.Immutable.ImmutableQueue`1"/>.
 /// </remarks>
 [<RequireQualifiedAccess>]
 module FSharp.Collections.Immutable.Tuple.IQueue
@@ -60,7 +61,9 @@ val (|Cons|_|) : queue : IQueue<'T> -> ('T * IQueue<'T>) voption
 /// <param name="queue1">The first queue.</param>
 /// <param name="queue2">The second queue.</param>
 /// <returns>The pairs, in the order of the first queue and then of the second one.</returns>
-/// <remarks>O(n × m).</remarks>
+/// <remarks>
+/// O(n + m + n × m): the function copies both queues first, also when one of them is empty.
+/// </remarks>
 [<CompiledName "AllPairs">]
 val allPairs : queue1 : IQueue<'T1> -> queue2 : IQueue<'T2> -> Queue<'T1 * 'T2>
 
