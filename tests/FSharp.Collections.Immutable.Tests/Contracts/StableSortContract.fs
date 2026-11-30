@@ -33,6 +33,10 @@ type KeyedItem = {
         Inputs.ManyPairs
         |> Array.map (fun struct (key, tag) -> { Key = key; Tag = tag })
 
+    /// Keyed items whose comparison throws, with different tags.
+    static member Uncomparable (count : int) : KeyedItem array =
+        Array.init count (fun index -> { Key = KeyedItem.UncomparableKey; Tag = char (int 'a' + index) })
+
     /// The keys and the tags of keyed items, which tell apart the items that compare equal.
     static member KeysAndTags (items : seq<KeyedItem>) : struct (int * char) array =
         items
@@ -139,7 +143,6 @@ type StableSortContract<'C> (ops : StableSortOps<'C>) =
 
     static let compareKeys (left : struct (int * char)) (right : struct (int * char)) = compare (key left) (key right)
 
-
     /// The keyed items of the pairs of the input, one of which throws when it is compared.
     static let uncomparableItems () =
         let items = KeyedItem.OfManyPairs ()
@@ -162,6 +165,20 @@ type StableSortContract<'C> (ops : StableSortOps<'C>) =
     /// and the boxes of the integers, which a comparison allocates when it goes through the generic operator, 6.8 MB more.
     static let allocationLimit = 3_000_000L
 
+    /// Two elements, which a sort compares once, and whose order the stable sort of List compares once more.
+    static let twoPairs () = [| struct (2, 'a'); struct (1, 'b') |]
+
+    /// A function that throws at one of its calls.
+    static let throwingAt (failingCall : int) (apply : 'Input -> 'Output) : 'Input -> 'Output =
+        let mutable calls = 0
+
+        fun input ->
+            calls <- calls + 1
+
+            if calls = failingCall then
+                raise (NotSupportedException "The call fails")
+
+            apply input
 
     /// The collection of the input pairs and the elements that it enumerates.
     let pairs () =
@@ -309,6 +326,46 @@ type StableSortContract<'C> (ops : StableSortOps<'C>) =
             ),
             (fun () -> ops.SortWith throwingComparer collection |> ignore),
             $"%s{ops.Name}.sortWith must throw what List.sortWith throws when the comparer throws"
+        )
+
+    // List sorts in Array.Sort and then compares the sorted elements once more, to find the equal ones and restore their
+    // order. Array.Sort wraps the exception of a comparison, and nothing wraps the exception of a comparison after it: of the
+    // two comparisons of two elements, the first one runs in Array.Sort and the second one after it.
+
+    [<TestMethod; DataRow 1; DataRow 2>]
+    member _.``sortWith throws what List.sortWith throws at each of its comparisons`` (failingComparison : int) =
+        let comparer () =
+            let compareBoth = throwingAt failingComparison (fun struct (left, right) -> compareKeys left right)
+            fun left right -> compareBoth (struct (left, right))
+
+        ExceptionAssert.Same (
+            id,
+            (fun () ->
+                List.sortWith (comparer ()) (List.ofArray (twoPairs ()))
+                |> ignore
+            ),
+            (fun () ->
+                ops.SortWith (comparer ()) (ops.OfSeq (twoPairs ()))
+                |> ignore
+            ),
+            $"%s{ops.Name}.sortWith must throw what List.sortWith throws at the same comparison"
+        )
+
+    // The projection runs twice in each comparison
+
+    [<TestMethod; DataRow 1; DataRow 2; DataRow 3; DataRow 4>]
+    member _.``sortByDescending throws what List.sortByDescending throws at each call of the projection`` (failingCall : int) =
+        ExceptionAssert.Same (
+            id,
+            (fun () ->
+                List.sortByDescending (throwingAt failingCall key) (List.ofArray (twoPairs ()))
+                |> ignore
+            ),
+            (fun () ->
+                ops.SortByDescending (throwingAt failingCall key) (ops.OfSeq (twoPairs ()))
+                |> ignore
+            ),
+            $"%s{ops.Name}.sortByDescending must throw what List.sortByDescending throws at the same call of the projection"
         )
 
     // The projection of sortByDescending runs in the comparisons, twice for each of them, as it does in

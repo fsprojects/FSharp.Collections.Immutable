@@ -473,8 +473,20 @@ type IIndexedListTests () =
                     ))
         |]
 
-    /// The strings of the searches in a range, in an implementation that is not an indexed list.
-    static let taggedNames () : IIndexedList<string> = TaggedList (ImmutableList.CreateRange ListNames.Several)
+    /// The implementations that hold the strings of the searches in a range, by name: one that is not an indexed list, and a
+    /// flat list, whose members reject a range of no elements at the end.
+    static let namesOfImplementations : Map<string, unit -> IIndexedList<string>> =
+        Map.ofArray [|
+            "a tagged list", (fun () -> TaggedList (ImmutableList.CreateRange ListNames.Several))
+            "a flat list", (fun () -> FlatList.ofArray ListNames.Several)
+        |]
+
+    /// Each implementation with ranges, as the rows of the tests of the searches in a range.
+    static let rangesOfImplementations (ranges : struct (int * int) array) = seq {
+        for implementation in namesOfImplementations.Keys do
+            for struct (startIndex, count) in ranges do
+                struct (implementation, startIndex, count)
+    }
 
     /// The names of the functions whose result has the element type of their input, as the rows of their test.
     static member SameElementType = sameElementType.Keys
@@ -487,6 +499,16 @@ type IIndexedListTests () =
 
     /// The names of the functions that take a list, as the rows of their test.
     static member NullListRejections = nullListRejections.Keys
+
+    /// Each implementation with the index of the first element and the count of a range: the whole list, a range inside,
+    /// one that ends with the list, and one of no elements at the end.
+    static member ForwardRanges =
+        rangesOfImplementations [| struct (0, 8); struct (1, 3); struct (4, 4); struct (8, 0) |]
+
+    /// Each implementation with the index of the last element and the count of a range: the whole list, ranges inside, and
+    /// one of no elements at the end.
+    static member BackwardRanges =
+        rangesOfImplementations [| struct (7, 8); struct (3, 2); struct (6, 3); struct (8, 0) |]
 
     [<TestMethod; DynamicData(nameof IIndexedListTests.SameElementType)>]
     member _.``functions with the element type of their input keep its implementation`` (name : string) =
@@ -541,11 +563,11 @@ type IIndexedListTests () =
             "IIndexedList.concat must take the elements of a flat list that is not default"
         )
 
-        let columns = IIndexedList.transpose [| flat; flat |]
-
         CollectionAssert.AreEqual (
-            [| 1; 1 |],
-            IndexedList.toArray columns[0],
+            [| [| 1; 1 |]; [| 2; 2 |] |],
+            IIndexedList.transpose [| flat; flat |]
+            |> IndexedList.toArray
+            |> Array.map IndexedList.toArray,
             "IIndexedList.transpose must take the elements of a flat list that is not default"
         )
 
@@ -564,7 +586,7 @@ type IIndexedListTests () =
 
         CollectionAssert.AreEqual (
             asObjects [| "c" |],
-            IIndexedList.toArray (IIndexedList.except widened objects),
+            IIndexedList.toArray (IIndexedList.except widened removable),
             "IIndexedList.except must take the elements of a flat list of strings as objects"
         )
 
@@ -586,38 +608,40 @@ type IIndexedListTests () =
         =
         FlatListAssert.RejectsNull ($"IIndexedList.%s{name}", "items", nullItemRejections[name])
 
-    [<TestMethod; DataRow(0, 8); DataRow(1, 3); DataRow(4, 4); DataRow(8, 0)>]
-    member _.``indexOfRange and indexOfRangeWith search the range of any implementation`` (startIndex : int, count : int) =
-        let list = taggedNames ()
+    [<TestMethod; DynamicData(nameof IIndexedListTests.ForwardRanges)>]
+    member _.``indexOfRange and indexOfRangeWith search the range of any implementation``
+        (implementation : string, startIndex : int, count : int)
+        =
+        let list = namesOfImplementations[implementation]()
 
         Assert.AreEqual<int>(
             FlatListOracles.firstInRange (=) startIndex count "a" ListNames.Several,
             IIndexedList.indexOfRange startIndex count "a" list,
-            "IIndexedList.indexOfRange must search the range of an implementation that is not an indexed list"
+            $"IIndexedList.indexOfRange must search the range of %s{implementation}"
         )
 
         Assert.AreEqual<int>(
             FlatListOracles.firstInRange FlatListOracles.equalIgnoringCase startIndex count "A" ListNames.Several,
             IIndexedList.indexOfRangeWith StringComparer.OrdinalIgnoreCase startIndex count "A" list,
-            "IIndexedList.indexOfRangeWith must search the range of an implementation that is not an indexed list"
+            $"IIndexedList.indexOfRangeWith must search the range of %s{implementation}"
         )
 
-    [<TestMethod; DataRow(7, 8); DataRow(3, 2); DataRow(6, 3); DataRow(8, 0)>]
+    [<TestMethod; DynamicData(nameof IIndexedListTests.BackwardRanges)>]
     member _.``lastIndexOfRange and lastIndexOfRangeWith search the range of any implementation``
-        (startIndex : int, count : int)
+        (implementation : string, startIndex : int, count : int)
         =
-        let list = taggedNames ()
+        let list = namesOfImplementations[implementation]()
 
         Assert.AreEqual<int>(
             ListOracles.lastIndexOfRange (=) startIndex count "a" ListNames.Several,
             IIndexedList.lastIndexOfRange startIndex count "a" list,
-            "IIndexedList.lastIndexOfRange must search the range of an implementation that is not an indexed list"
+            $"IIndexedList.lastIndexOfRange must search the range of %s{implementation}"
         )
 
         Assert.AreEqual<int>(
             ListOracles.lastIndexOfRange FlatListOracles.equalIgnoringCase startIndex count "A" ListNames.Several,
             IIndexedList.lastIndexOfRangeWith StringComparer.OrdinalIgnoreCase startIndex count "A" list,
-            "IIndexedList.lastIndexOfRangeWith must search the range of an implementation that is not an indexed list"
+            $"IIndexedList.lastIndexOfRangeWith must search the range of %s{implementation}"
         )
 
     [<TestMethod>]
@@ -639,12 +663,15 @@ type IIndexedListTests () =
 
     [<TestMethod>]
     member _.``Cons matches the first element and the other elements`` () =
-        let rec sum (list : IIndexedList<int>) =
-            match list with
-            | IIndexedList.Cons (struct (head, tail)) -> head + sum tail
-            | _ -> 0
+        let heads =
+            tagged ()
+            |> Array.unfold (fun list ->
+                match list with
+                | IIndexedList.Cons (struct (head, tail)) -> Some (head, tail)
+                | _ -> None
+            )
 
-        Assert.AreEqual<int>(Array.sum Inputs.Several, sum (tagged ()), "IIndexedList.Cons must match every element in turn")
+        CollectionAssert.AreEqual (Inputs.Several, heads, "IIndexedList.Cons must match every element in turn")
 
         match tagged () with
         | IIndexedList.Cons (struct (_, tail)) ->
