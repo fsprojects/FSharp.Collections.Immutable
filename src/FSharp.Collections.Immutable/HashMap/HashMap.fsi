@@ -197,9 +197,9 @@ val ofReadOnlySpan : span : ReadOnlySpan<KeyValuePair<'Key, 'Value>> -> HashMap<
 /// <see cref="M:System.Collections.Immutable.ImmutableDictionary.ToImmutableDictionary``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1})"/>,
 /// which rejects a repeated key with another element and accepts one with an element that the default comparer of the
 /// values finds equal: the first element stays, its key included. The value of a binding is the element itself; with an
-/// element selector, as <c>ToImmutableDictionary</c> takes one, <c>HashMap.empty |> HashMap.addRange (source |> Seq.map
-/// (fun x -> KeyValuePair (key x, element x)))</c> rejects a repeated key like the BCL does, and <c>HashMap.ofSeq</c> of
-/// the mapped pairs lets the last binding win.
+/// element selector, as <c>ToImmutableDictionary</c> takes one,
+/// <c>HashMap.empty |> HashMap.addRange (source |> Seq.map (fun x -> KeyValuePair (key x, element x)))</c> rejects a
+/// repeated key like the BCL does, and <c>HashMap.ofSeq</c> of the mapped pairs lets the last binding win.
 /// </remarks>
 [<CompiledName "OfSeqBy">]
 val ofSeqBy : projection : ('Value -> 'Key) -> source : seq<'Value> -> HashMap<'Key, 'Value>
