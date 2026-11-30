@@ -107,27 +107,59 @@ type HashMapCE<'Key when 'Key : not null> =
     member inline YieldFrom : table : HashMap<'Key, 'Value> -> HashMapBuffer<'Key, 'Value>
 
     /// <summary>Sets the bindings of a span of struct pairs.</summary>
+    /// <remarks>
+    /// A value that the default comparer of the values finds equal to the value of an earlier binding of the key keeps the
+    /// earlier binding, its key included.
+    /// </remarks>
     member inline YieldFrom : pairs : ReadOnlySpan<struct ('Key * 'Value)> -> HashMapBuffer<'Key, 'Value>
 
     /// <summary>Sets the bindings of a span of struct pairs.</summary>
+    /// <remarks>
+    /// A value that the default comparer of the values finds equal to the value of an earlier binding of the key keeps the
+    /// earlier binding, its key included.
+    /// </remarks>
     member inline YieldFrom : pairs : Span<struct ('Key * 'Value)> -> HashMapBuffer<'Key, 'Value>
 
     /// <summary>Sets the bindings of a memory of struct pairs.</summary>
+    /// <remarks>
+    /// A value that the default comparer of the values finds equal to the value of an earlier binding of the key keeps the
+    /// earlier binding, its key included.
+    /// </remarks>
     member inline YieldFrom : pairs : ReadOnlyMemory<struct ('Key * 'Value)> -> HashMapBuffer<'Key, 'Value>
 
     /// <summary>Sets the bindings of a memory of struct pairs.</summary>
+    /// <remarks>
+    /// A value that the default comparer of the values finds equal to the value of an earlier binding of the key keeps the
+    /// earlier binding, its key included.
+    /// </remarks>
     member inline YieldFrom : pairs : Memory<struct ('Key * 'Value)> -> HashMapBuffer<'Key, 'Value>
 
     /// <summary>Sets the bindings of a span of key/value pairs.</summary>
+    /// <remarks>
+    /// A value that the default comparer of the values finds equal to the value of an earlier binding of the key keeps the
+    /// earlier binding, its key included.
+    /// </remarks>
     member inline YieldFrom : pairs : ReadOnlySpan<KeyValuePair<'Key, 'Value>> -> HashMapBuffer<'Key, 'Value>
 
     /// <summary>Sets the bindings of a span of key/value pairs.</summary>
+    /// <remarks>
+    /// A value that the default comparer of the values finds equal to the value of an earlier binding of the key keeps the
+    /// earlier binding, its key included.
+    /// </remarks>
     member inline YieldFrom : pairs : Span<KeyValuePair<'Key, 'Value>> -> HashMapBuffer<'Key, 'Value>
 
     /// <summary>Sets the bindings of a memory of key/value pairs.</summary>
+    /// <remarks>
+    /// A value that the default comparer of the values finds equal to the value of an earlier binding of the key keeps the
+    /// earlier binding, its key included.
+    /// </remarks>
     member inline YieldFrom : pairs : ReadOnlyMemory<KeyValuePair<'Key, 'Value>> -> HashMapBuffer<'Key, 'Value>
 
     /// <summary>Sets the bindings of a memory of key/value pairs.</summary>
+    /// <remarks>
+    /// A value that the default comparer of the values finds equal to the value of an earlier binding of the key keeps the
+    /// earlier binding, its key included.
+    /// </remarks>
     member inline YieldFrom : pairs : Memory<KeyValuePair<'Key, 'Value>> -> HashMapBuffer<'Key, 'Value>
 
     /// <summary>Sets the bindings of another expression body.</summary>

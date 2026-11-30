@@ -20,8 +20,8 @@ open System.Collections.Generic
 /// unless the value comparer finds the two values equal: then the earlier binding stays, its key included, as in the
 /// builder of <see cref="T:System.Collections.Immutable.ImmutableDictionary`2"/>. A repeated key never throws, where
 /// <see cref="M:System.Collections.Immutable.ImmutableDictionary.CreateRange``2(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}})"/>
-/// rejects another value of it: to reject it, add the bindings to an empty map, <c>(HashMap.forComparers keyComparer
-/// valueComparer).empty |> HashMap.addRange pairs</c>.
+/// rejects another value of it: to reject it, add the bindings to an empty map,
+/// <c>(HashMap.forComparers keyComparer valueComparer).empty |> HashMap.addRange pairs</c>.
 /// </para>
 /// <para>
 /// <c>ofSeq</c> also takes an existing map, because a map is a sequence of key/value pairs, and gives its bindings the
@@ -255,9 +255,10 @@ type CustomComparersHashMap<'Key, 'Value when 'Key : not null> =
     /// <see cref="M:System.Collections.Immutable.ImmutableDictionary.ToImmutableDictionary``3(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Func{``0,``2},System.Collections.Generic.IEqualityComparer{``1},System.Collections.Generic.IEqualityComparer{``2})"/>,
     /// which rejects a repeated key with another element and accepts one with an element that the value comparer finds
     /// equal: the first element stays, its key included. The value of a binding is the element itself; with an element
-    /// selector, <c>(HashMap.forComparers keyComparer valueComparer).empty |> HashMap.addRange (source |> Seq.map (fun x ->
-    /// KeyValuePair (key x, element x)))</c> rejects a repeated key like <c>ToImmutableDictionary</c> does, and
-    /// <c>ofSeq</c> of the mapped pairs lets the last binding win.
+    /// selector,
+    /// <c>(HashMap.forComparers keyComparer valueComparer).empty |> HashMap.addRange (source |> Seq.map (fun x -> KeyValuePair (key x, element x)))</c>
+    /// rejects a repeated key like <c>ToImmutableDictionary</c> does, and <c>ofSeq</c> of the mapped pairs lets the last
+    /// binding win.
     /// </remarks>
     [<CompiledName "OfSeqBy">]
     member ofSeqBy : projection : ('Value -> 'Key) -> source : seq<'Value> -> HashMap<'Key, 'Value>

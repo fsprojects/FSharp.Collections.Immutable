@@ -76,8 +76,8 @@ let indexNotFound () : 'T = raise (KeyNotFoundException ErrorStrings.KeyNotFound
 /// give it none of their own.
 /// </exception>
 /// <remarks>
-/// It is not <see cref="M:FSharp.Collections.Immutable.Raise.indexNotFound``1"/>, whose message is the one that the
-/// functions of arrays and lists give to a search that finds nothing.
+/// It is not <see cref="M:FSharp.Collections.Immutable.Raise.indexNotFound``1"/>, which raises with the message that the
+/// functions of arrays and lists have for a search that finds nothing.
 /// </remarks>
 let keyNotFound () : 'T = raise (KeyNotFoundException ())
 
