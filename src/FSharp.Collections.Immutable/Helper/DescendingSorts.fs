@@ -20,8 +20,11 @@
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.SortDescending``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>
 /// and
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.SortByDescending``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},Microsoft.FSharp.Collections.FSharpList{``0})"/>:
-/// a comparison or a projection that throws makes the sort throw an <see cref="T:System.InvalidOperationException"/> that
-/// holds the exception.
+/// a comparison or a projection that throws while
+/// <see cref="M:System.Array.Sort``2(``0[],``1[],System.Collections.Generic.IComparer{``0})"/> sorts makes the sort throw an
+/// <see cref="T:System.InvalidOperationException"/> that holds the exception. The stable sort then compares the sorted
+/// elements once more, to find the equal ones and restore their order, and nothing wraps what a comparison or a projection
+/// throws there.
 /// </para>
 /// </remarks>
 module internal FSharp.Collections.Immutable.DescendingSorts

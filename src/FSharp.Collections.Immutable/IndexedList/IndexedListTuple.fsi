@@ -75,7 +75,9 @@ val (|Cons|_|) : list : IndexedList<'T> -> ('T * IndexedList<'T>) voption
 /// <param name="list1">The first indexed list.</param>
 /// <param name="list2">The second indexed list.</param>
 /// <returns>The pairs, in the order of the first indexed list and then of the second one.</returns>
-/// <remarks>O(n × m).</remarks>
+/// <remarks>
+/// O(n + m + n × m): the function copies both indexed lists first, also when one of them is empty.
+/// </remarks>
 [<CompiledName "AllPairs">]
 val allPairs : list1 : IndexedList<'T1> -> list2 : IndexedList<'T2> -> IndexedList<'T1 * 'T2>
 
