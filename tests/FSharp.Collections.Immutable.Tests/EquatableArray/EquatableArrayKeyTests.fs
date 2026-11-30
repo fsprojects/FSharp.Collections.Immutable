@@ -5,7 +5,7 @@ open System.Collections.Immutable
 open Microsoft.VisualStudio.TestTools.UnitTesting
 open FSharp.Collections.Immutable
 
-/// Decision 5 of ADR 0002, pinned as regression tests: for elements that are F# arrays, ImmutableArrays or tuples that
+/// Regression tests that pin a limit on purpose: for elements that are F# arrays, ImmutableArrays or tuples that
 /// hold them, equality compares the inner arrays by reference and comparison by contents, so hash-based and sorted
 /// collections disagree on which values are one key. For other element types they agree.
 [<TestClass; EquatableArrayTestCategory; EqualityTestCategory; ComparisonTestCategory>]
