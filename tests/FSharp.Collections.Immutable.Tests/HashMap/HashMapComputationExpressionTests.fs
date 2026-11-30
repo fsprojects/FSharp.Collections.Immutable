@@ -236,6 +236,7 @@ type HashMapComputationExpressionTests () =
 
     /// The places of yield! of another body, as the rows of their test.
     static member Bodies = bodies.Keys
+
     /// The names of the members that set a binding, as the rows of the test of the values that the default comparer finds
     /// equal.
     static member EqualValueExpressions = equalValueExpressions.Keys
@@ -268,7 +269,11 @@ type HashMapComputationExpressionTests () =
     [<TestMethod>]
     member _.``what yield! gets holds the bindings that were set before`` () =
         let counts = ResizeArray<int>()
-        let probe (collected : HashMap<int, string>.Builder) = counts.Add collected.Count
+        let targets = ResizeArray<HashMap<int, string>.Builder>()
+
+        let probe (collected : HashMap<int, string>.Builder) =
+            counts.Add collected.Count
+            targets.Add collected
 
         let table = hashMap {
             yield! probe
@@ -280,6 +285,8 @@ type HashMapComputationExpressionTests () =
         }
 
         CollectionAssert.AreEqual ([| 0; 2; 4 |], counts.ToArray (), "each part must receive what the parts before it filled")
+        Assert.AreSame (targets[0], targets[1], "the second probe must get the instance that the first one got")
+        Assert.AreSame (targets[0], targets[2], "the third probe must get the instance that the first one got")
         Assert.HasCount (4, sortedBindings table, "the parts must not replace the bindings")
 
     [<TestMethod>]
