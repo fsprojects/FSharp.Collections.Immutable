@@ -12,8 +12,8 @@ open FSharp.Collections.Immutable.StackConstruction
 // The functions call a member of ImmutableStack where it has the semantics of the List function: Push, Peek and Pop work on
 // the top in O(1) and share the nodes below it. The other functions take a snapshot of the elements from the top to the
 // bottom, apply an Array function or a shared algorithm and push the fresh result onto a new stack from its last element,
-// so that the stack keeps the order of the result (ADR 0001, D5). The checks of ListChecks throw what the List functions
-// throw, with the names of the parameters of this module (D6); Lengths.stackUpTo counts a stack only as far as a check
+// so that the stack keeps the order of the result. The checks of ListChecks throw what the List functions
+// throw, with the names of the parameters of this module; Lengths.stackUpTo counts a stack only as far as a check
 // needs it.
 
 /// The stack below the first elements; the caller checks that the stack has them.
@@ -96,7 +96,7 @@ let ofArray (array : 'T array) =
 
 [<CompiledName "OfList">]
 let ofList (list : 'T list) =
-    // List.toArray dereferences a null list without a check; a null input throws ArgumentNullException here (ADR 0001, D6)
+    // List.toArray dereferences a null list without a check; a null input throws ArgumentNullException here
     checkNotNull (nameof list) list
     List.toArray list |> ofArrayUnchecked
 
@@ -106,7 +106,6 @@ let ofReadOnlySpan (span : ReadOnlySpan<'T>) = ofArrayUnchecked (span.ToArray ()
 [<CompiledName "OfSeq">]
 let ofSeq (source : seq<'T>) =
     // A default flat list given as a sequence is a null input; Enumerable.ToArray would fail while it enumerates it
-    // (ADR 0001, D6)
     checkNotNullOrDefaultSeq (nameof source) source
 
     match source with
@@ -401,7 +400,7 @@ let concat (stacks : seq<Stack<'T>>) =
     let concatenated = ResizeArray<'T>()
 
     for stack in stacks do
-        // A null element is a null input, as a default element is for FlatList.concat (ADR 0001, D6)
+        // A null element is a null input, as a default element is for FlatList.concat
         checkNotNull (nameof stacks) stack
         concatenated.AddRange stack
 
@@ -898,10 +897,10 @@ let truncate count (stack : Stack<'T>) =
 
 // ---- Sorting ----
 
-// The sorts are stable, as the sorts of List are (ADR 0001, D5). The functions that compare the elements, or that call the
+// The sorts are stable, as the sorts of List are. The functions that compare the elements, or that call the
 // projection in the comparison as List.sortByDescending does, sort with the Seq functions of FSharp.Core, which share the
 // stable sort of List: the same comparisons run in Array.Sort, which wraps the exception of a comparison in an
-// InvalidOperationException (D6). Seq.sortDescending and Seq.sortByDescending are inline and box the elements in every
+// InvalidOperationException. Seq.sortDescending and Seq.sortByDescending are inline and box the elements in every
 // comparison once they are compiled into a generic function, so the two descending sorts call Seq.sortWith through
 // DescendingSorts, with the cached comparer. sortBy and sortWithComparer sort with LINQ, which computes the keys first, as
 // List.sortBy does, and wraps the exception of a comparison as Array.Sort does. The sorted elements go to an array, which
