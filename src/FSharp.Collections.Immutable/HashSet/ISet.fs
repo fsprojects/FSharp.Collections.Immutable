@@ -39,9 +39,8 @@ let contains (element : 'T) (set : IImmutableSet<'T>) =
     checkNotNull (nameof set) set
     set.Contains element
 
-// exists and forall call Seq, which allocates only the enumerator of the set: 144 bytes per call for a hash set and 64 for
-// a sorted set, against 232 and 152 for LINQ Any and All, which also allocate a delegate (measured in Release; a measured
-// faster path replaces a higher priority, D5).
+// exists and forall call Seq, which allocates only the enumerator of the set: 144 bytes per call for a hash set and 64 for a
+// sorted set, against 232 and 152 for LINQ Any and All, which also allocate a delegate (measured in Release).
 
 [<CompiledName "Exists">]
 let exists (predicate : 'T -> bool) (set : IImmutableSet<'T>) =
@@ -131,9 +130,9 @@ let difference (set1 : IImmutableSet<'T>) (set2 : IImmutableSet<'T>) =
 [<CompiledName "Filter">]
 let filter (predicate : 'T -> bool) (set : IImmutableSet<'T>) =
     checkNotNull (nameof set) set
-    // LINQ Where with its delegate stays: Seq.filter allocates as many bytes and runs slower, a list of the accepted
-    // elements allocates more for large sets (32 536 against 28 336 bytes for a hash set of 1 000), and removing the
-    // rejected elements allocates ten times as much (measured in Release, D5)
+    // LINQ Where with its delegate stays: Seq.filter allocates as many bytes and runs slower, a list of the accepted elements
+    // allocates more for large sets (32 536 against 28 336 bytes for a hash set of 1 000), and removing the rejected elements
+    // allocates ten times as much (measured in Release)
     set.Clear().Union(Enumerable.Where (set, Func<'T, bool> predicate))
 
 [<CompiledName "Intersect">]

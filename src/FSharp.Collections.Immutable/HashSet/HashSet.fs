@@ -102,10 +102,9 @@ let contains (element : 'T) (set : HashSet<'T>) =
     checkNotNull (nameof set) set
     set.Contains element
 
-// exists and forall loop over the struct enumerator of the hash set, which allocates nothing. LINQ Any and All allocated
-// 232 bytes per call, a delegate and the boxed enumerator, and Seq.exists and Seq.forall 144 bytes, the boxed enumerator
-// (measured in Release; a measured faster path replaces a higher priority, D5). Dispose returns the pooled stack of the
-// enumerator.
+// exists and forall loop over the struct enumerator of the hash set, which allocates nothing. LINQ Any and All allocated 232
+// bytes per call, a delegate and the boxed enumerator, and Seq.exists and Seq.forall 144 bytes, the boxed enumerator
+// (measured in Release). Dispose returns the pooled stack of the enumerator.
 
 [<CompiledName "Exists">]
 let exists (predicate : 'T -> bool) (set : HashSet<'T>) =
