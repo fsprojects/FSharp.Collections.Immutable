@@ -1,16 +1,14 @@
-/// <summary>
-/// Functions for <see cref="T:System.Collections.Frozen.FrozenSet`1"/>, the frozen set.
-/// </summary>
+/// <summary>Functions for <see cref="T:System.Collections.Frozen.FrozenSet`1"/>, the frozen set.</summary>
 /// <remarks>
 /// <para>
 /// A frozen set is built once and read many times: it costs more to create than a hash set and finds its elements faster.
 /// The module therefore offers creation, lookup, iteration, folds, conversions and the transformations of a whole set,
-/// but no function that adds or removes a single element (ADR 0001, D1). Every transformation is an O(n) rebuild: it
+/// but no function that adds or removes a single element. Every transformation is an O(n) rebuild: it
 /// collects its result and creates a new frozen set from it.
 /// </para>
 /// <para>
 /// The module mirrors <see cref="T:Microsoft.FSharp.Collections.SetModule"/>: each function has the semantics, the
-/// argument order and the exceptions of the function with the same name in that module (ADR 0001). Functions that
+/// argument order and the exceptions of the function with the same name in that module. Functions that
 /// FSharp.Core lacks wrap a member of <see cref="T:System.Collections.Frozen.FrozenSet`1"/> and throw what that member
 /// throws. Every function throws <see cref="T:System.ArgumentNullException"/> for a <see langword="null"/> frozen set.
 /// </para>
@@ -23,7 +21,7 @@
 /// <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>.
 /// <see cref="M:FSharp.Collections.Immutable.FrozenSet.ForComparer``1(System.Collections.Generic.IEqualityComparer{``0})"/>
 /// creates a <see cref="T:FSharp.Collections.Immutable.CustomComparerFrozenSet`1"/>, whose members create frozen sets with
-/// another comparer (ADR 0001, D12).
+/// another comparer.
 /// </para>
 /// <para>
 /// The transformations that keep the element type keep the comparer of their input; the set algebra keeps the comparer of
@@ -33,7 +31,7 @@
 /// <para>
 /// The module has the name of the class <see cref="T:System.Collections.Frozen.FrozenSet"/> and coexists with it: after
 /// <c>open System.Collections.Frozen</c>, <c>FrozenSet.ofSeq</c> calls this module and <c>FrozenSet.ToFrozenSet</c> calls
-/// the class, whichever namespace is opened last (ADR 0001, D3).
+/// the class, whichever namespace is opened last.
 /// </para>
 /// <para>
 /// Functions that return an optional value return a <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1"/>, and functions
@@ -54,9 +52,7 @@ open System.Collections.Generic
 /// <summary>
 /// The empty frozen set, which compares with <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>.
 /// </summary>
-/// <remarks>
-/// O(1). The value is <see cref="P:System.Collections.Frozen.FrozenSet`1.Empty"/>.
-/// </remarks>
+/// <remarks>O(1). The value is <see cref="P:System.Collections.Frozen.FrozenSet`1.Empty"/>.</remarks>
 [<GeneralizableValue>]
 [<CompiledName "Empty">]
 val empty<'T> : FrozenSet<'T>
@@ -74,7 +70,7 @@ val empty<'T> : FrozenSet<'T>
 /// <para>
 /// O(1). Creating the struct allocates nothing.
 /// <see cref="M:FSharp.Collections.Immutable.CustomComparerFrozenSet`1.OfSeq(System.Collections.Generic.IEnumerable{`0})"/>
-/// also gives an existing frozen set the comparer (ADR 0001, D12).
+/// also gives an existing frozen set the comparer.
 /// </para>
 /// <para>
 /// A <see langword="null"/> comparer throws, where the BCL methods <c>Create</c> and <c>ToFrozenSet</c> take it as the
@@ -93,9 +89,7 @@ val empty<'T> : FrozenSet<'T>
 [<CompiledName "ForComparer">]
 val forComparer : comparer : IEqualityComparer<'T> -> CustomComparerFrozenSet<'T>
 
-/// <summary>
-/// Creates a frozen set from the elements of an array.
-/// </summary>
+/// <summary>Creates a frozen set from the elements of an array.</summary>
 /// <param name="array">The input array.</param>
 /// <returns>The frozen set of the distinct elements of the array.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="array"/> is <see langword="null"/>.</exception>
@@ -113,9 +107,7 @@ val ofArray : array : 'T array -> FrozenSet<'T>
 [<CompiledName "OfList">]
 val ofList : elements : 'T list -> FrozenSet<'T>
 
-/// <summary>
-/// Creates a frozen set from the elements of a read-only span.
-/// </summary>
+/// <summary>Creates a frozen set from the elements of a read-only span.</summary>
 /// <param name="span">The input span.</param>
 /// <returns>
 /// The frozen set of the distinct elements of the span; an empty span gives an empty frozen set.
@@ -127,9 +119,7 @@ val ofList : elements : 'T list -> FrozenSet<'T>
 [<CompiledName "OfReadOnlySpan">]
 val ofReadOnlySpan : span : ReadOnlySpan<'T> -> FrozenSet<'T>
 
-/// <summary>
-/// Creates a frozen set from the elements of a sequence.
-/// </summary>
+/// <summary>Creates a frozen set from the elements of a sequence.</summary>
 /// <param name="elements">The input sequence.</param>
 /// <returns>The frozen set of the distinct elements of the sequence.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/> or a default flat list.</exception>
@@ -141,9 +131,7 @@ val ofReadOnlySpan : span : ReadOnlySpan<'T> -> FrozenSet<'T>
 [<CompiledName "OfSeq">]
 val ofSeq : elements : seq<'T> -> FrozenSet<'T>
 
-/// <summary>
-/// Creates a frozen set from the elements of a span.
-/// </summary>
+/// <summary>Creates a frozen set from the elements of a span.</summary>
 /// <param name="span">The input span.</param>
 /// <returns>
 /// The frozen set of the distinct elements of the span; an empty span gives an empty frozen set.
@@ -171,9 +159,7 @@ val singleton : value : 'T -> FrozenSet<'T>
 /// <param name="set">The input frozen set.</param>
 /// <returns>The equality comparer.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(1). The function wraps <see cref="P:System.Collections.Frozen.FrozenSet`1.Comparer"/>.
-/// </remarks>
+/// <remarks>O(1). The function wraps <see cref="P:System.Collections.Frozen.FrozenSet`1.Comparer"/>.</remarks>
 [<CompiledName "Comparer">]
 val comparer : set : FrozenSet<'T> -> IEqualityComparer<'T>
 
@@ -196,11 +182,15 @@ val isEmpty : set : FrozenSet<'T> -> bool
 // ---- Access ----
 
 /// <summary>
-/// Returns the element of the frozen set that equals a value, or <c>ValueNone</c> when there is none.
+/// Returns the element of the frozen set that equals a value, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when there is none.
 /// </summary>
 /// <param name="value">The value to search for.</param>
 /// <param name="set">The input frozen set.</param>
-/// <returns>The element that the comparer of the frozen set considers equal to the value, or <c>ValueNone</c>.</returns>
+/// <returns>
+/// The element that the comparer of the frozen set considers equal to the value, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
 /// <remarks>
 /// O(1) on average. The function wraps <see cref="M:System.Collections.Frozen.FrozenSet`1.TryGetValue(`0,`0@)"/>. The
@@ -219,15 +209,11 @@ val tryGetValue : value : 'T -> set : FrozenSet<'T> -> 'T voption
 /// <param name="set">The input frozen set.</param>
 /// <returns><see langword="true"/> when an element equals the value.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(1) on average. The function wraps <see cref="M:System.Collections.Frozen.FrozenSet`1.Contains(`0)"/>.
-/// </remarks>
+/// <remarks>O(1) on average. The function wraps <see cref="M:System.Collections.Frozen.FrozenSet`1.Contains(`0)"/>.</remarks>
 [<CompiledName "Contains">]
 val contains : element : 'T -> set : FrozenSet<'T> -> bool
 
-/// <summary>
-/// Returns whether any element satisfies the predicate.
-/// </summary>
+/// <summary>Returns whether any element satisfies the predicate.</summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="set">The input frozen set.</param>
 /// <returns><see langword="true"/> when an element satisfies the predicate.</returns>
@@ -238,9 +224,7 @@ val contains : element : 'T -> set : FrozenSet<'T> -> bool
 [<CompiledName "Exists">]
 val exists : predicate : ('T -> bool) -> set : FrozenSet<'T> -> bool
 
-/// <summary>
-/// Returns whether all elements satisfy the predicate.
-/// </summary>
+/// <summary>Returns whether all elements satisfy the predicate.</summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="set">The input frozen set.</param>
 /// <returns><see langword="true"/> when every element satisfies the predicate.</returns>
@@ -313,9 +297,7 @@ val isSubset : set1 : FrozenSet<'T> -> set2 : FrozenSet<'T> -> bool
 [<CompiledName "IsSuperset">]
 val isSuperset : set1 : FrozenSet<'T> -> set2 : FrozenSet<'T> -> bool
 
-/// <summary>
-/// Returns whether the frozen sets have an element in common.
-/// </summary>
+/// <summary>Returns whether the frozen sets have an element in common.</summary>
 /// <param name="set1">The first frozen set.</param>
 /// <param name="set2">The second frozen set.</param>
 /// <returns><see langword="true"/> when an element of the second frozen set is in the first one.</returns>
@@ -328,9 +310,7 @@ val isSuperset : set1 : FrozenSet<'T> -> set2 : FrozenSet<'T> -> bool
 [<CompiledName "Overlaps">]
 val overlaps : set1 : FrozenSet<'T> -> set2 : FrozenSet<'T> -> bool
 
-/// <summary>
-/// Returns whether the frozen sets have the same elements.
-/// </summary>
+/// <summary>Returns whether the frozen sets have the same elements.</summary>
 /// <param name="set1">The first frozen set.</param>
 /// <param name="set2">The second frozen set.</param>
 /// <returns><see langword="true"/> when every element of each frozen set is in the other one.</returns>
@@ -348,7 +328,10 @@ val setEquals : set1 : FrozenSet<'T> -> set2 : FrozenSet<'T> -> bool
 /// <summary>
 /// Returns the values that the chooser returns for the elements.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>ValueNone</c> to skip the element.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to skip the
+/// element.
+/// </param>
 /// <param name="set">The input frozen set.</param>
 /// <returns>
 /// The frozen set of the distinct chosen values, which compares with
@@ -386,9 +369,7 @@ val difference : set1 : FrozenSet<'T> -> set2 : FrozenSet<'T> -> FrozenSet<'T>
 [<CompiledName "Filter">]
 val filter : predicate : ('T -> bool) -> set : FrozenSet<'T> -> FrozenSet<'T>
 
-/// <summary>
-/// Returns the elements that are in both frozen sets.
-/// </summary>
+/// <summary>Returns the elements that are in both frozen sets.</summary>
 /// <param name="set1">The first frozen set.</param>
 /// <param name="set2">The second frozen set.</param>
 /// <returns>
@@ -402,7 +383,7 @@ val filter : predicate : ('T -> bool) -> set : FrozenSet<'T> -> FrozenSet<'T>
 /// the elements of the second frozen set, as
 /// <see cref="M:System.Collections.Immutable.ImmutableHashSet`1.Intersect(System.Collections.Generic.IEnumerable{`0})"/>
 /// and <see cref="M:System.Collections.Immutable.ImmutableSortedSet`1.Intersect(System.Collections.Generic.IEnumerable{`0})"/>
-/// do (ADR 0001, D14).
+/// do.
 /// </remarks>
 [<CompiledName "Intersect">]
 val intersect : set1 : FrozenSet<'T> -> set2 : FrozenSet<'T> -> FrozenSet<'T>
@@ -427,9 +408,7 @@ val intersect : set1 : FrozenSet<'T> -> set2 : FrozenSet<'T> -> FrozenSet<'T>
 [<CompiledName "IntersectMany">]
 val intersectMany : sets : seq<FrozenSet<'T>> -> FrozenSet<'T>
 
-/// <summary>
-/// Returns the results of a function applied to each element.
-/// </summary>
+/// <summary>Returns the results of a function applied to each element.</summary>
 /// <param name="mapping">The function to transform the elements.</param>
 /// <param name="set">The input frozen set.</param>
 /// <returns>
@@ -459,9 +438,7 @@ val map : mapping : ('T -> 'U) -> set : FrozenSet<'T> -> FrozenSet<'U>
 [<CompiledName "SymmetricDifference">]
 val symmetricDifference : set1 : FrozenSet<'T> -> set2 : FrozenSet<'T> -> FrozenSet<'T>
 
-/// <summary>
-/// Returns the elements that are in either frozen set.
-/// </summary>
+/// <summary>Returns the elements that are in either frozen set.</summary>
 /// <param name="set1">The first frozen set.</param>
 /// <param name="set2">The second frozen set.</param>
 /// <returns>
@@ -502,9 +479,7 @@ val unionMany : sets : seq<FrozenSet<'T>> -> FrozenSet<'T>
 /// <param name="set">The input frozen set.</param>
 /// <returns>The final state.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Fold">]
 val fold : folder : ('State -> 'T -> 'State) -> state : 'State -> set : FrozenSet<'T> -> 'State
 
@@ -516,9 +491,7 @@ val fold : folder : ('State -> 'T -> 'State) -> state : 'State -> set : FrozenSe
 /// <param name="state">The initial state.</param>
 /// <returns>The final state.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "FoldBack">]
 val foldBack : folder : ('T -> 'State -> 'State) -> set : FrozenSet<'T> -> state : 'State -> 'State
 
@@ -528,9 +501,7 @@ val foldBack : folder : ('T -> 'State -> 'State) -> set : FrozenSet<'T> -> state
 /// <param name="action">The action.</param>
 /// <param name="set">The input frozen set.</param>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Iterate">]
 val iter : action : ('T -> unit) -> set : FrozenSet<'T> -> unit
 
@@ -551,16 +522,17 @@ val partition : predicate : ('T -> bool) -> set : FrozenSet<'T> -> struct (Froze
 /// <summary>
 /// Splits the elements by the choice that a function returns for them.
 /// </summary>
-/// <param name="partitioner">The function that returns <c>Choice1Of2</c> or <c>Choice2Of2</c> for an element.</param>
+/// <param name="partitioner">
+/// The function that returns <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice1Of2"/> or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice2Of2"/> for an element.
+/// </param>
 /// <param name="set">The input frozen set.</param>
 /// <returns>
 /// The frozen set of the values of the first choices and the frozen set of the values of the second choices, which
 /// compare with <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>.
 /// </returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n): the function builds two new frozen sets.
-/// </remarks>
+/// <remarks>O(n): the function builds two new frozen sets.</remarks>
 [<CompiledName "PartitionWith">]
 val partitionWith : partitioner : ('T -> Choice<'T1, 'T2>) -> set : FrozenSet<'T> -> struct (FrozenSet<'T1> * FrozenSet<'T2>)
 
@@ -572,9 +544,7 @@ val partitionWith : partitioner : ('T -> Choice<'T1, 'T2>) -> set : FrozenSet<'T
 /// <param name="set">The input frozen set.</param>
 /// <returns>A copy of the elements.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "ToArray">]
 val toArray : set : FrozenSet<'T> -> 'T array
 
@@ -584,9 +554,7 @@ val toArray : set : FrozenSet<'T> -> 'T array
 /// <param name="set">The input frozen set.</param>
 /// <returns>The flat list of the elements, which shares the storage of the frozen set.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(1). The function returns <see cref="P:System.Collections.Frozen.FrozenSet`1.Items"/> without a copy.
-/// </remarks>
+/// <remarks>O(1). The function returns <see cref="P:System.Collections.Frozen.FrozenSet`1.Items"/> without a copy.</remarks>
 [<CompiledName "ToFlatList">]
 val toFlatList : set : FrozenSet<'T> -> FlatList<'T>
 
@@ -641,13 +609,15 @@ val toSeq : set : FrozenSet<'T> -> seq<'T>
 val alternateLookup<'Alternate, 'T> : set : FrozenSet<'T> -> FrozenSet<'T>.AlternateLookup<'Alternate>
 
 /// <summary>
-/// Returns a lookup that finds the elements of the frozen set by values of an alternate type, or <c>ValueNone</c> when
-/// the comparer of the frozen set cannot compare that type.
+/// Returns a lookup that finds the elements of the frozen set by values of an alternate type, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when the comparer of the frozen set cannot compare
+/// that type.
 /// </summary>
 /// <param name="set">The input frozen set.</param>
 /// <returns>
-/// The lookup, or <c>ValueNone</c> when the comparer of the frozen set does not implement
-/// <see cref="T:System.Collections.Generic.IAlternateEqualityComparer`2"/> for the alternate type and the element type.
+/// The lookup, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when the comparer of the frozen set
+/// does not implement <see cref="T:System.Collections.Generic.IAlternateEqualityComparer`2"/> for the alternate type and
+/// the element type.
 /// </returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
 /// <remarks>
@@ -663,7 +633,7 @@ val alternateLookup<'Alternate, 'T> : set : FrozenSet<'T> -> FrozenSet<'T>.Alter
 /// <see cref="P:System.StringComparer.Ordinal"/>. Call
 /// <see cref="M:System.Collections.Frozen.FrozenSet`1.TryGetAlternateLookup``1(System.Collections.Frozen.FrozenSet{`0}.AlternateLookup{``0}@)"/>
 /// directly for a span. A frozen set of strings supports no other alternate type, so the function returns
-/// <c>ValueNone</c> for it.
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> for it.
 /// </para>
 /// </remarks>
 [<CompiledName "TryAlternateLookup">]

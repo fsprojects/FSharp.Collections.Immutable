@@ -6,13 +6,13 @@ open System.Collections.Frozen
 open System.Collections.Generic
 
 // The functions call the members of FrozenSet: Contains, TryGetValue, the set predicates, Comparer and Items, whose array
-// the reading functions pass to the FSharp.Core Array functions without a copy (ADR 0001, D5). A frozen set has no
+// the reading functions pass to the FSharp.Core Array functions without a copy. A frozen set has no
 // builder, so a transformation collects its result in a System.Collections.Generic.HashSet with the comparer of the
 // result: ToFrozenSet takes a hash set with the requested comparer over without copying it into another one. In this file
 // HashSet is that mutable hash set, because System.Collections.Generic shadows the HashSet abbreviation of this namespace.
-// FSharp.Core sets cannot be null, so the null checks name the parameters of this module (D6).
+// FSharp.Core sets cannot be null, so the null checks name the parameters of this module.
 
-/// The struct with the default comparer: the creation functions are its members, so that each has one implementation (D12).
+/// The struct with the default comparer: the creation functions are its members, so that each has one implementation.
 let private withDefaultComparer<'T> () = CustomComparerFrozenSet<'T>(EqualityComparer<'T>.Default)
 
 // ---- Creation ----
@@ -161,7 +161,7 @@ let intersect (set1 : FrozenSet<'T>) (set2 : FrozenSet<'T>) =
     checkNotNull (nameof set2) set2
     // The elements of the second set are looked up in the first one, in the comparer of the first set. The intersection
     // keeps the elements of the second set, as ImmutableHashSet.Intersect and ImmutableSortedSet.Intersect do; FrozenSet
-    // has no such member, so it follows them (ADR 0001, D14)
+    // has no such member, so it follows them
     let intersection = HashSet<'T> set1.Comparer
 
     for item in set2.Items do
@@ -173,7 +173,7 @@ let intersect (set1 : FrozenSet<'T>) (set2 : FrozenSet<'T>) =
 [<CompiledName "IntersectMany">]
 let intersectMany (sets : seq<FrozenSet<'T>>) =
     // Set.intersectMany is Seq.reduce over Set.intersect, so its checks are those of Seq.reduce. A default flat list given as
-    // a sequence would fail with InvalidOperationException when the reduction enumerates it (ADR 0001, D6)
+    // a sequence would fail with InvalidOperationException when the reduction enumerates it
     checkNotNullOrDefaultSeq (nameof sets) sets
 
     // The type of a set is annotated, because the sequence that fixes it comes last
@@ -214,7 +214,7 @@ let union (set1 : FrozenSet<'T>) (set2 : FrozenSet<'T>) =
 [<CompiledName "UnionMany">]
 let unionMany (sets : seq<FrozenSet<'T>>) =
     // Set.unionMany is Seq.fold over Set.union, so its checks are those of Seq.fold. A default flat list given as a
-    // sequence would fail with InvalidOperationException when the fold enumerates it (ADR 0001, D6)
+    // sequence would fail with InvalidOperationException when the fold enumerates it
     checkNotNullOrDefaultSeq (nameof sets) sets
 
     // The fold collects the elements of every set in one hash set with the comparer of the first set and freezes them

@@ -5,7 +5,7 @@ open System.Collections.Frozen
 open System.Collections.Generic
 
 /// <summary>
-/// Creates frozen sets that compare their elements with an equality comparer (ADR 0001, D12).
+/// Creates frozen sets that compare their elements with an equality comparer.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -38,9 +38,7 @@ type CustomComparerFrozenSet<'T> =
 
     // ---- Creation ----
 
-    /// <summary>
-    /// The empty frozen set that compares with the comparer.
-    /// </summary>
+    /// <summary>The empty frozen set that compares with the comparer.</summary>
     /// <remarks>
     /// O(1). The member wraps
     /// <see cref="M:System.Collections.Frozen.FrozenSet.Create``1(System.Collections.Generic.IEqualityComparer{``0},System.ReadOnlySpan{``0})"/>,
@@ -75,9 +73,7 @@ type CustomComparerFrozenSet<'T> =
     /// it holds the first one.
     /// </returns>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/>.</exception>
-    /// <remarks>
-    /// O(n).
-    /// </remarks>
+    /// <remarks>O(n).</remarks>
     [<CompiledName "OfList">]
     member ofList : elements : 'T list -> FrozenSet<'T>
 
@@ -139,9 +135,7 @@ type CustomComparerFrozenSet<'T> =
     /// </summary>
     /// <param name="value">The element.</param>
     /// <returns>The frozen set of one element.</returns>
-    /// <remarks>
-    /// O(1).
-    /// </remarks>
+    /// <remarks>O(1).</remarks>
     [<CompiledName "Singleton">]
     member singleton : value : 'T -> FrozenSet<'T>
 
