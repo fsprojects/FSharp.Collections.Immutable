@@ -841,8 +841,8 @@ val collect : mapping : ('T -> FlatList<'U>) -> array : FlatList<'T> -> FlatList
 /// <returns>The concatenation, or the flat list itself when it is the only one with elements.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="arrays"/> is <see langword="null"/> or a default flat list, or contains a default flat list.</exception>
 /// <remarks>
-/// O(the total length). A sequence that is not an array or a flat list is read once, to the end, before the flat lists
-/// are joined.
+/// O(the number of the flat lists + the total length). A sequence that is not an array or a flat list is read once, to the
+/// end, before the flat lists are joined.
 /// </remarks>
 [<CompiledName "Concat">]
 val concat : arrays : seq<FlatList<'T>> -> FlatList<'T>
