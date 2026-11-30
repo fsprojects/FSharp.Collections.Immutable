@@ -335,7 +335,7 @@ type IndexedListRangeTests () =
         for name, action in actions do
             match fault with
             | RangeFault.Beyond ->
-                // The BCL does not check this and its documentation promises ArgumentException (ADR 0001, D14)
+                // The BCL does not check this and its documentation promises ArgumentException
                 let ex =
                     Assert.ThrowsExactly<ArgumentException>(
                         Action action,

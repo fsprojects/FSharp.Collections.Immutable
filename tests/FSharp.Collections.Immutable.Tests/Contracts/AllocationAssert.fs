@@ -27,9 +27,7 @@ type AllocationAssert =
         action ()
         GC.GetAllocatedBytesForCurrentThread () - before
 
-    /// <summary>
-    /// Asserts that an action allocates fewer bytes than a limit.
-    /// </summary>
+    /// <summary>Asserts that an action allocates fewer bytes than a limit.</summary>
     /// <param name="limit">The number of bytes that the action must stay below.</param>
     /// <param name="action">The action to measure.</param>
     /// <param name="message">What the action had to do, as the message of the failure.</param>

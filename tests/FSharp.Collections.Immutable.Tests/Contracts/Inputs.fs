@@ -55,5 +55,5 @@ type Inputs =
     static member ManyPairs = [| for index in 0..19 -> struct (index % 3, char (int 'a' + index)) |]
 
     /// A default flat list given as a sequence: the input that a function rejects as it rejects a null sequence, because
-    /// the sequence fails with `InvalidOperationException` as soon as the function enumerates it (ADR 0001, D6).
+    /// the sequence fails with `InvalidOperationException` as soon as the function enumerates it.
     static member DefaultFlatListAsSeq<'T> () : seq<'T> = Unchecked.defaultof<FlatList<'T>> :> seq<'T>

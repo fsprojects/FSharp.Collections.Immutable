@@ -8,7 +8,7 @@ open Microsoft.VisualStudio.TestTools.UnitTesting
 /// <summary>
 /// The contract of the index-based functions of <see cref="T:FSharp.Collections.Immutable.FlatList"/>,
 /// <see cref="T:FSharp.Collections.Immutable.IndexedList"/> and
-/// <see cref="T:FSharp.Collections.Immutable.IIndexedList"/> (ADR 0001, Appendix A).
+/// <see cref="T:FSharp.Collections.Immutable.IIndexedList"/>.
 /// </summary>
 /// <remarks>
 /// The tests run on the input with several elements; the indices of their rows are computed from its length.

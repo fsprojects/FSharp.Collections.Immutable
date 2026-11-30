@@ -158,7 +158,7 @@ type SeqLikeTransformationContract<'C> (ops : SeqOps<'C>) =
         (name : string)
         =
         // Array names the sequence "arrays" and List names it "lists". List.concat does not check it and fails with
-        // NullReferenceException, while a null input throws ArgumentNullException (ADR 0001, D6), as Array.concat does
+        // NullReferenceException, while a null input throws ArgumentNullException, as Array.concat does
         let paramName = ops.ParamName (this.Mirrored ((fun () -> "arrays"), (fun () -> "lists")))
 
         let ex =
