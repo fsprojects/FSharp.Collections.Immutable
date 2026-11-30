@@ -48,9 +48,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * `sortRange`, `sortRangeWith` and `sortRangeWithComparer` are stable, as the other sorts of `IndexedList` are, and do not
   wrap the unstable `ImmutableList<'T>.Sort(index, count, comparer)`.
 * The `IIndexedList` module has the functions of `IndexedList` for `IImmutableList<'T>`, without the creation and builder
-  functions, `binarySearch*`, `blit`, `revRange`, `sortRange*`, `sub` and `tryFindIndex*Range`, plus `clear`. Its functions
-  keep the implementation of the input list where the result has the element type of the input, and return an
-  `IndexedList` otherwise. `IIndexedList<'T>` is the abbreviation of `IImmutableList<'T>`, as `IndexedList<'T>` is the
+  functions, `binarySearch*`, `blit`, `revRange`, `sortRange*`, `sub` and `tryFindIndex*Range`. Its functions keep the
+  implementation of the input list where the result has the element type of the input, and return an `IndexedList`
+  otherwise. `IIndexedList<'T>` is the abbreviation of `IImmutableList<'T>`, as `IndexedList<'T>` is the
   abbreviation of `ImmutableList<'T>`.
 * `max`, `maxBy`, `min` and `minBy` of `IndexedList` and `IIndexedList` are inline, as the ones of `List` are, so that the
   comparison is compiled for the type of the elements and boxes nothing. `exists2`, `forall2` and `compareWith` stop at the
@@ -60,13 +60,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * The `FSharp.Collections.Immutable.Option` and `FSharp.Collections.Immutable.Tuple` namespaces have `IndexedList` and
   `IIndexedList` modules that repeat the functions that use value options or struct tuples with options and reference
   tuples.
-* The `IndexedListBuilder` module works on the builder of an indexed list, and `indexedList { }` builds an indexed list.
-  The module removes and replaces values (`remove`, `removeWith`, `removeAll`, `removeMany`, `removeManyAt`,
-  `removeManyWith`, `replace`, `replaceWith`), inserts values (`insertManyAt`), reverses, sorts and searches ranges
-  (`revRange`, `sortRange`, `sortRangeWith`, `sortRangeWithComparer`, `indexOfRange`, `indexOfRangeWith`,
-  `lastIndexOfRange`, `lastIndexOfRangeWith`, `binarySearch`, `binarySearchWithComparer`,
-  `binarySearchRangeWithComparer`) and copies elements into an array (`blit`). `replace` throws `ArgumentException` for a
-  value that no element equals, as the builder of an indexed list does.
+* `indexedList { }` builds an indexed list; its `yield!` and `for` take spans and memories too.
+* The `IndexedListBuilder` module works on the builder of an indexed list. The module removes and replaces values
+  (`remove`, `removeWith`, `removeAll`, `removeMany`, `removeManyAt`, `removeManyWith`, `replace`, `replaceWith`), inserts
+  values (`insertManyAt`), reverses, sorts and searches ranges (`revRange`, `sortRange`, `sortRangeWith`,
+  `sortRangeWithComparer`, `indexOfRange`, `indexOfRangeWith`, `lastIndexOfRange`, `lastIndexOfRangeWith`, `binarySearch`,
+  `binarySearchWithComparer`, `binarySearchRangeWithComparer`) and copies elements into an array (`blit`). `replace` throws
+  `ArgumentException` for a value that no element equals, as the builder of an indexed list does.
 
 ### Changed
 
@@ -156,7 +156,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `indexOfRange index (length list - index) item list`, and `lastIndexFrom index item list` is
   `lastIndexOfRange index (index + 1) item list`. `index`, `indexWith`, `indexFrom` and `indexFromWith` returned a function
   that took the list a second time, as in `index item list list`; the functions that replace them return the index.
-* `ImmutableList.clear`: use `IndexedList.empty`, or `IIndexedList.clear` to keep the implementation of an interface value.
 * `ImmutableList.skipUntil` and `takeUntil`: use `IndexedList.skipWhile` and `takeWhile` with the negated predicate. They
   returned each other's result in 1.0.0: `skipUntil p list` returned what `takeWhile (not << p) list` returns, and
   `takeUntil p list` returned what `skipWhile (not << p) list` returns.
