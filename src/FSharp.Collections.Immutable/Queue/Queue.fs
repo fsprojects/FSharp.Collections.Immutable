@@ -10,8 +10,8 @@ open FSharp.Collections.Immutable
 
 // The functions call a member of ImmutableQueue where it has the semantics of the List function, walk the elements with the
 // struct enumerator of the queue, here or in the walks of Queues that IQueue shares, or take a snapshot of the elements in
-// an array, apply an Array function or a shared algorithm and build a new queue from the fresh result (ADR 0001, D5). The
-// checks of ListChecks throw what the List functions throw (D6), with the names of the parameters of this module; the
+// an array, apply an Array function or a shared algorithm and build a new queue from the fresh result. The
+// checks of ListChecks throw what the List functions throw, with the names of the parameters of this module; the
 // lengths that they check come from Lengths.queueUpTo, which counts only as far as a check needs.
 
 /// A queue of the elements of a sequence that a Seq function sorts when it is read: the buffer reads it once, and the queue
@@ -37,7 +37,7 @@ let ofArray (array : 'T array) =
 
 [<CompiledName "OfList">]
 let ofList (list : 'T list) =
-    // List.toArray dereferences a null list without a check; a null input throws ArgumentNullException here (ADR 0001, D6)
+    // List.toArray dereferences a null list without a check; a null input throws ArgumentNullException here
     checkNotNull (nameof list) list
     List.toArray list |> Queues.ofFreshArray
 
@@ -46,7 +46,7 @@ let ofReadOnlySpan (span : ReadOnlySpan<'T>) = ImmutableQueue.Create<'T> span
 
 [<CompiledName "OfSeq">]
 let ofSeq (source : seq<'T>) =
-    // A default flat list given as a sequence is a null input; the BCL would fail while it enumerates it (ADR 0001, D6)
+    // A default flat list given as a sequence is a null input; the BCL would fail while it enumerates it
     checkNotNullOrDefaultSeq (nameof source) source
 
     match source with
@@ -363,7 +363,7 @@ let concat (queues : seq<Queue<'T>>) =
     let concatenated = ResizeArray<'T>()
 
     for queue in queues do
-        // A null queue is a null input, as a null indexed list is for IndexedList.concat (ADR 0001, D6)
+        // A null queue is a null input, as a null indexed list is for IndexedList.concat
         checkNotNull (nameof queues) queue
 
         for item in queue do
@@ -866,10 +866,10 @@ let truncate count (queue : Queue<'T>) =
 
 // ---- Sorting ----
 
-// The sorts are stable, as the sorts of List are (ADR 0001, D5). The functions that compare the elements, or that call the
+// The sorts are stable, as the sorts of List are. The functions that compare the elements, or that call the
 // projection in the comparison as List.sortByDescending does, sort with the Seq functions of FSharp.Core, which share the
 // stable sort of List: the same comparisons run in Array.Sort, which wraps the exception of a comparison in an
-// InvalidOperationException (D6). Seq.sortDescending and Seq.sortByDescending are inline and box the elements in every
+// InvalidOperationException. Seq.sortDescending and Seq.sortByDescending are inline and box the elements in every
 // comparison once they are compiled into a generic function, so the two descending sorts call Seq.sortWith through
 // DescendingSorts, with the cached comparer. sortBy and sortWithComparer sort with LINQ, which computes the keys first, as
 // List.sortBy does, and wraps the exception of a comparison as Array.Sort does. A queue of one element is returned

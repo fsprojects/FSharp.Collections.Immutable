@@ -4,7 +4,7 @@
 /// </summary>
 /// <remarks>
 /// After <c>open FSharp.Collections.Immutable.Tuple</c>, these functions shadow the default ones, and the other functions
-/// of the default module stay available (ADR 0001, D3). Optional values stay
+/// of the default module stay available. Optional values stay
 /// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1"/>; open the namespace
 /// <see cref="N:FSharp.Collections.Immutable.Option"/> after this one for the shapes of
 /// <see cref="T:Microsoft.FSharp.Collections.ListModule"/>. Each function has the checks and the exceptions of the default
@@ -18,13 +18,14 @@ open FSharp.Collections.Immutable
 // ---- Access ----
 
 /// <summary>
-/// Returns the first element and the other elements, or <c>ValueNone</c> when the queue is empty.
+/// Returns the first element and the other elements, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>
+/// when the queue is empty.
 /// </summary>
 /// <param name="queue">The input queue.</param>
-/// <returns>The first element and the elements after it, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// Amortized O(1).
-/// </remarks>
+/// <returns>
+/// The first element and the elements after it, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
+/// <remarks>Amortized O(1).</remarks>
 [<CompiledName "TryPeekDequeue">]
 val tryUncons : queue : IQueue<'T> -> ('T * IQueue<'T>) voption
 
@@ -40,7 +41,10 @@ val uncons : queue : IQueue<'T> -> 'T * IQueue<'T>
 /// Matches a queue with a first element, and returns that element and the other elements.
 /// </summary>
 /// <param name="queue">The input queue.</param>
-/// <returns>The first element and the elements after it, or <c>ValueNone</c> for an empty queue.</returns>
+/// <returns>
+/// The first element and the elements after it, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> for
+/// an empty queue.
+/// </returns>
 /// <remarks>
 /// Amortized O(1). A struct partial pattern, so that a match allocates no option.
 /// </remarks>
@@ -56,9 +60,7 @@ val (|Cons|_|) : queue : IQueue<'T> -> ('T * IQueue<'T>) voption
 /// <param name="queue1">The first queue.</param>
 /// <param name="queue2">The second queue.</param>
 /// <returns>The pairs, in the order of the first queue and then of the second one.</returns>
-/// <remarks>
-/// O(n × m).
-/// </remarks>
+/// <remarks>O(n × m).</remarks>
 [<CompiledName "AllPairs">]
 val allPairs : queue1 : IQueue<'T1> -> queue2 : IQueue<'T2> -> Queue<'T1 * 'T2>
 
@@ -118,9 +120,7 @@ val zip3 : queue1 : IQueue<'T1> -> queue2 : IQueue<'T2> -> queue3 : IQueue<'T3> 
 /// <param name="state">The initial state.</param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The results and the final state.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MapFold">]
 val mapFold : mapping : ('State -> 'T -> 'Result * 'State) -> state : 'State -> queue : IQueue<'T> -> Queue<'Result> * 'State
 
@@ -131,9 +131,7 @@ val mapFold : mapping : ('State -> 'T -> 'Result * 'State) -> state : 'State -> 
 /// <param name="queue">The input queue.</param>
 /// <param name="state">The initial state.</param>
 /// <returns>The results, in the order of the elements, and the final state.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MapFoldBack">]
 val mapFoldBack : mapping : ('T -> 'State -> 'Result * 'State) -> queue : IQueue<'T> -> state : 'State -> Queue<'Result> * 'State
 
@@ -169,12 +167,13 @@ val partition : predicate : ('T -> bool) -> queue : IQueue<'T> -> IQueue<'T> * I
 /// <summary>
 /// Splits the elements by the choice that a function returns for them.
 /// </summary>
-/// <param name="partitioner">The function that returns <c>Choice1Of2</c> or <c>Choice2Of2</c> for an element.</param>
+/// <param name="partitioner">
+/// The function that returns <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice1Of2"/> or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice2Of2"/> for an element.
+/// </param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The values of the first choices and of the second choices, both in the order of the elements.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "PartitionWith">]
 val partitionWith : partitioner : ('T -> Choice<'T1, 'T2>) -> queue : IQueue<'T> -> Queue<'T1> * Queue<'T2>
 
