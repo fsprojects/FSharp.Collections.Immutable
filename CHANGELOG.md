@@ -145,7 +145,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * The `FSharp.Collections.Immutable.Option.SortedSet` and `FSharp.Collections.Immutable.Tuple.SortedSet` modules repeat
   `choose`, `tryGetValue` and `tryItem` with options, and `partition` and `partitionWith` with reference tuples.
 * `sortedSet { }` builds a sorted set, and `SortedSetCE` created with a comparer builds sorted sets that order their
-  elements with it; a `null` comparer throws `ArgumentNullException`.
+  elements with it; a `null` comparer throws `ArgumentNullException`. Its `yield!` and `for` take spans and memories
+  too.
 
 ### Changed
 
