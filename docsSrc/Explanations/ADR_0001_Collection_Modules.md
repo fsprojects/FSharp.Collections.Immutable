@@ -67,7 +67,7 @@ and a range, `sortWithComparer`, `sortRange`/`sortRangeWith`/`sortRangeWithCompa
 `builderWith`, `ofBuilder`, `toBuilder`, `moveFromBuilder`, `build`, `update`) and the modules `FlatListBuilder` and
 `IndexedListBuilder`, which mirror the members of the BCL builders, `blit`, `copyTo`, `add`, `cons`/`uncons`/`tryUncons`,
 the struct partial patterns `(|Cons|_|)`/`(|Nil|_|)`, `tryTail`, `enqueue`/`enqueueMany`, `consMany`,
-`takeLast`/`skipLast`, `clear` on interface modules, `tryGetKey`/`tryGetValue`, `setItem`/`setItems`/`addRange`/
+`takeLast`/`skipLast`, `clear`, `tryGetKey`/`tryGetValue`, `setItem`/`setItems`/`addRange`/
 `removeRange`, `containsValue`, `containsBinding`, `symmetricDifference`, `overlaps`/`setEquals`, comparer accessors, the
 `CustomComparers*`/`CustomComparer*` structs that create collections with comparers and the
 `forComparers`/`forKeyComparer`/`forComparer` functions that create the structs (D12), and the map functions for every
@@ -75,9 +75,11 @@ binding shape (D13).
 
 Coverage rule (decided by the maintainer, 2026-10-18): a public member of the BCL type that a module wraps has a function
 in the module, unless one function of the module does the same work at the same cost without an extra copy (`RemoveAll
-(predicate)` is `filter` with the negated predicate, `Clear ()` is `empty`), or the member is enumeration plumbing, an
-explicit interface implementation, a `ref` return or a variance helper. The builder modules follow the rule for the
-members of the BCL builder. The map and set modules have no builder module: their builders are called directly (D2).
+(predicate)` is `filter` with the negated predicate), or the member is enumeration plumbing, an explicit interface
+implementation, a `ref` return or a variance helper. `Clear ()` is the exception: `FlatList`, `IndexedList`, `Queue` and
+`Stack` have `clear`, although `empty` does the same work (decided by the maintainer, 2026-11-30). The builder modules
+follow the rule for the members of the BCL builder. The map and set modules have no builder module: their builders are
+called directly (D2).
 
 Removed from the started branch: `iter3`/`iteri3`/`exists3`/`forall3`/`mapi3`/`foldBack3`, `foldi`/`foldi2`/`foldBacki`/
 `foldBacki2`, `findDup`/`findDupBy`, `pickBack`/`tryPickBack`/`chooseBack`, `fill`, `zeroCreate`, `copy`,
@@ -624,7 +626,7 @@ their element-type-changing transformations return the concrete type.
 | `blit` | | ✓ | ✓ | – | – | – | – | – | `CopyTo` |
 | `toArray` / `toList` / `toSeq` | | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
 | **Type-specific** | | | | | | | | | |
-| `clear` | | – | – | ᵇ | – | ᵇ | – | ᵇ | keeps the implementation |
+| `clear` | | ᵇ | ᵇ | ᵇ | ᵇ | ᵇ | ᵇ | ᵇ | the empty collection; the interface modules keep the implementation |
 | `isDefault` / `isDefaultOrEmpty` | | ᵇ | – | – | – | – | – | – | accept a default `FlatList` |
 | **Parallel** (nested module `FlatList.Parallel`, mirrors `Array.Parallel`; same category order inside) | | | | | | | | | |
 | `average` / `averageBy` / `max` / `maxBy` / `min` / `minBy` / `reduce` / `reduceBy` / `sum` / `sumBy` | | ✓ | – | – | – | – | – | – | Folding |
