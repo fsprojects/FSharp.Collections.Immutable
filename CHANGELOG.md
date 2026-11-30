@@ -32,7 +32,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * `FrozenSet`: the element that stays when the comparer finds two elements equal follows the BCL. `union` keeps the element of the first frozen set, `intersect` keeps the elements of the second one, as `ImmutableHashSet.Intersect` and `ImmutableSortedSet.Intersect` do, because `FrozenSet<'T>` has no such member, and the creation functions keep the first element of their input. `isProperSuperset` counts the elements of the second frozen set that the comparer of the first one finds equal once, as `FrozenSet<'T>.IsProperSupersetOf` does.
 * On `net10.0`, `FrozenSet.alternateLookup` and `FrozenSet.tryAlternateLookup` return the alternate lookup of a frozen set whose comparer compares the elements with values of another type. They are `GetAlternateLookup` and `TryGetAlternateLookup`. The alternate type comes first, as in `FrozenSet.alternateLookup<int, _> set`, and a lookup by a `ReadOnlySpan<char>` calls the BCL method directly, because an F# generic function cannot be instantiated with a byref-like type.
 * The `FSharp.Collections.Immutable.Option.FrozenSet` and `FSharp.Collections.Immutable.Tuple.FrozenSet` modules repeat `choose`, `tryGetValue` and `tryAlternateLookup` with options, and `partition` and `partitionWith` with reference tuples.
-* `frozenSet { }` builds a frozen set, and `FrozenSetCE` created with an equality comparer builds frozen sets that compare with it; a `null` comparer throws `ArgumentNullException`.
+* `frozenSet { }` builds a frozen set, and `FrozenSetCE` created with an equality comparer builds frozen sets that compare with it; a `null` comparer throws `ArgumentNullException`. Its `yield!` and `for` take spans and memories too.
 
 ### Changed
 
