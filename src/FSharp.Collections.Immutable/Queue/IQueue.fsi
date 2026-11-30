@@ -14,7 +14,9 @@
 /// with the members of the input, <see cref="M:System.Collections.Immutable.IImmutableQueue`1.Clear"/> followed by
 /// <see cref="M:System.Collections.Immutable.IImmutableQueue`1.Enqueue(`0)"/>, or
 /// <see cref="M:System.Collections.Immutable.IImmutableQueue`1.Dequeue"/>. A function that changes the element type, or
-/// that combines several queues into one, returns an <see cref="T:System.Collections.Immutable.ImmutableQueue`1"/>.
+/// that combines several queues into one, returns an <see cref="T:System.Collections.Immutable.ImmutableQueue`1"/>, except
+/// <see cref="M:FSharp.Collections.Immutable.IQueue.Append``1(System.Collections.Immutable.IImmutableQueue{``0},System.Collections.Immutable.IImmutableQueue{``0})"/>:
+/// it enqueues the second queue into the first one, so its result has the implementation of the first queue.
 /// </para>
 /// <para>
 /// Every function throws <see cref="T:System.ArgumentNullException"/> for a <see langword="null"/> queue. The
@@ -361,7 +363,9 @@ val tryPick : chooser : ('T -> 'U voption) -> queue : IQueue<'T> -> 'U voption
 /// <param name="queue1">The first queue.</param>
 /// <param name="queue2">The second queue.</param>
 /// <returns>The pairs, in the order of the first queue and then of the second one.</returns>
-/// <remarks>O(n × m).</remarks>
+/// <remarks>
+/// O(n + m + n × m): the function copies both queues first, also when one of them is empty.
+/// </remarks>
 [<CompiledName "AllPairs">]
 val allPairs : queue1 : IQueue<'T1> -> queue2 : IQueue<'T2> -> Queue<struct ('T1 * 'T2)>
 
@@ -423,7 +427,7 @@ val collect : mapping : ('T -> IQueue<'U>) -> queue : IQueue<'T> -> Queue<'U>
 /// <param name="queues">The queues.</param>
 /// <returns>The concatenation, in an immutable queue, because the queues can have different implementations.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="queues"/> is <see langword="null"/> or a default flat list, or one of its queues is <see langword="null"/>.</exception>
-/// <remarks>O(the total length).</remarks>
+/// <remarks>O(the number of the queues + the total length).</remarks>
 [<CompiledName "Concat">]
 val concat : queues : seq<IQueue<'T>> -> Queue<'T>
 
@@ -1054,7 +1058,10 @@ val truncate : count : int -> queue : IQueue<'T> -> IQueue<'T>
 /// <param name="queue">The input queue.</param>
 /// <returns>The sorted elements, in a queue of the implementation of the input.</returns>
 /// <exception cref="T:System.InvalidOperationException">
-/// Thrown when the comparison of two elements throws, as in <see cref="M:Microsoft.FSharp.Collections.ListModule.Sort``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>.
+/// Thrown when the comparison of two elements throws during the sort, as in
+/// <see cref="M:Microsoft.FSharp.Collections.ListModule.Sort``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>.
+/// The comparisons that follow the sort, which find the equal elements to restore their order, throw their exceptions
+/// unwrapped.
 /// </exception>
 /// <remarks>
 /// O(n log n). This is a stable sort, as <see cref="M:Microsoft.FSharp.Collections.ListModule.Sort``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>:
@@ -1082,8 +1089,11 @@ val sortBy : projection : ('T -> 'Key) -> queue : IQueue<'T> -> IQueue<'T> when 
 /// <param name="queue">The input queue.</param>
 /// <returns>The sorted elements, in a queue of the implementation of the input.</returns>
 /// <exception cref="T:System.InvalidOperationException">
-/// Thrown when the projection or the comparison of two keys throws: the projection runs in the comparison, as in
+/// Thrown when the projection or the comparison of two keys throws during the sort: the projection runs in the comparison,
+/// as in
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.SortByDescending``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},Microsoft.FSharp.Collections.FSharpList{``0})"/>.
+/// The comparisons that follow the sort, which find the elements with equal keys to restore their order, throw their
+/// exceptions unwrapped.
 /// </exception>
 /// <remarks>
 /// O(n log n). This is a stable sort: elements with equal keys keep their order.
@@ -1097,7 +1107,10 @@ val sortByDescending : projection : ('T -> 'Key) -> queue : IQueue<'T> -> IQueue
 /// <param name="queue">The input queue.</param>
 /// <returns>The sorted elements, in a queue of the implementation of the input.</returns>
 /// <exception cref="T:System.InvalidOperationException">
-/// Thrown when the comparison of two elements throws, as in <see cref="M:Microsoft.FSharp.Collections.ListModule.SortDescending``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>.
+/// Thrown when the comparison of two elements throws during the sort, as in
+/// <see cref="M:Microsoft.FSharp.Collections.ListModule.SortDescending``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>.
+/// The comparisons that follow the sort, which find the equal elements to restore their order, throw their exceptions
+/// unwrapped.
 /// </exception>
 /// <remarks>
 /// O(n log n). This is a stable sort: equal elements keep their order.
@@ -1110,8 +1123,10 @@ val sortDescending : queue : IQueue<'T> -> IQueue<'T> when 'T : comparison
 /// <param name="queue">The input queue.</param>
 /// <returns>The sorted elements, in a queue of the implementation of the input.</returns>
 /// <exception cref="T:System.InvalidOperationException">
-/// Thrown when the comparer throws, as in
+/// Thrown when the comparer throws during the sort, as in
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.SortWith``1(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``0,System.Int32}},Microsoft.FSharp.Collections.FSharpList{``0})"/>.
+/// The comparisons that follow the sort, which find the equal elements to restore their order, throw their exceptions
+/// unwrapped.
 /// </exception>
 /// <remarks>
 /// O(n log n). This is a stable sort: elements that compare equal keep their order.
