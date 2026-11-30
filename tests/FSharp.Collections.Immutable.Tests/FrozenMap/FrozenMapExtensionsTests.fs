@@ -6,7 +6,7 @@ open FSharp.Collections.Immutable
 open Microsoft.VisualStudio.TestTools.UnitTesting
 
 /// The static members of `FrozenMapExtensions`, which `FrozenMap.ofArray`, `FrozenMap.ofList` and `FrozenMap.ofSeq` reach
-/// through the abbreviation, called as user code calls them (ADR 0001, D13).
+/// through the abbreviation, called as user code calls them.
 [<TestClass; FrozenMapTestCategory>]
 type FrozenMapExtensionsTests () =
 
@@ -119,8 +119,8 @@ type FrozenMapExtensionsTests () =
     member _.``every shape keeps the earlier key and the later value of keys that the default comparer finds equal``
         (creation : string)
         =
-        // The indexer of the dictionary keeps the earlier key and replaces the value, and ToFrozenDictionary freezes both
-        // (ADR 0001, D14); the copies are equal in the default comparer and tell the two keys apart
+        // The indexer of the dictionary keeps the earlier key and replaces the value, and ToFrozenDictionary freezes both;
+        // the copies are equal in the default comparer and tell the two keys apart
         let firstKey = MapInputs.Copy "one"
         let secondValue = MapInputs.Copy "dos"
 

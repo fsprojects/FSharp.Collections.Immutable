@@ -298,7 +298,7 @@ type FrozenMapTests () =
 
     [<TestMethod; DynamicData(nameof FrozenMapTests.NullTableCalls)>]
     member _.``functions reject a null map`` (name : string) =
-        // Map throws NullReferenceException for a null map; this library checks its arguments (ADR 0001, D6)
+        // Map throws NullReferenceException for a null map; this library checks its arguments
         let ex =
             Assert.ThrowsExactly<ArgumentNullException>(Action nullTableCalls[name], $"FrozenMap.%s{name} must reject a null map")
 
@@ -384,7 +384,7 @@ type FrozenMapTests () =
             $"FrozenMap.%s{name} must compare the keys with the default comparer"
         )
 
-    // ToFrozenDictionary with a key selector rejects every repeated key, an equal element included (ADR 0001, D14)
+    // ToFrozenDictionary with a key selector rejects every repeated key, an equal element included
     [<TestMethod; DataRow([| 1; 3 |]); DataRow([| 1; 1 |])>]
     member _.``ofSeqBy rejects a repeated key, even of an equal element`` (values : int[]) =
         Assert.ThrowsExactly<ArgumentException>(
@@ -577,7 +577,7 @@ type FrozenMapTests () =
     member _.``the span creations keep the first key and the last value of keys that the default comparer finds equal``
         (name : string)
         =
-        // The copies are equal in the default comparer and tell the two bindings apart (ADR 0001, D14)
+        // The copies are equal in the default comparer and tell the two bindings apart
         let firstKey = MapInputs.Copy "one"
         let lastValue = MapInputs.Copy "dos"
 
@@ -706,7 +706,7 @@ type FrozenMapTests () =
         )
 
 #if NET10_0_OR_GREATER
-/// The alternate lookups of `FrozenMap`, which exist on `net10.0` only (ADR 0001, D11).
+/// The alternate lookups of `FrozenMap`, which exist on `net10.0` only.
 [<TestClass; FrozenMapTestCategory>]
 type FrozenMapAlternateLookupTests () =
 
@@ -809,7 +809,7 @@ type FrozenMapAlternateLookupTests () =
 
     [<TestMethod>]
     member _.``a span alternate key takes the method of the frozen map`` () =
-        // The functions of the module cannot take a span, so their documentation points to the method of the map (D11)
+        // The functions of the module cannot take a span, so their documentation points to the method of the map
         let table =
             (FrozenMap.forKeyComparer StringComparer.Ordinal).ofArray [| struct ("one", 1); struct ("two", 2) |]
 

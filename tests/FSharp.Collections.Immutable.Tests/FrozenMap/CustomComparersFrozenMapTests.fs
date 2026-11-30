@@ -6,8 +6,8 @@ open System.Globalization
 open FSharp.Collections.Immutable
 open Microsoft.VisualStudio.TestTools.UnitTesting
 
-/// The comparer struct of `FrozenMap`, `CustomComparersFrozenMap`, and the function of the module that creates it (ADR 0001,
-/// D12). The creation contract runs its members with a key comparer; these tests cover the comparer itself.
+/// The comparer struct of `FrozenMap`, `CustomComparersFrozenMap`, and the function of the module that creates it. The
+/// creation contract runs its members with a key comparer; these tests cover the comparer itself.
 [<TestClass; FrozenMapTestCategory>]
 type CustomComparersFrozenMapTests () =
 
@@ -293,7 +293,7 @@ type CustomComparersFrozenMapTests () =
     member _.``every shape keeps the first of the keys that the comparer makes equal with the value of the last one``
         (creation : string)
         =
-        // ToFrozenDictionary keeps the key of the earlier binding and the value of the later one (ADR 0001, D14)
+        // ToFrozenDictionary keeps the key of the earlier binding and the value of the later one
         CollectionAssert.AreEqual (
             [| "a", 3; "b", 2 |],
             sortedBindings (equalKeyCreations[creation](FrozenMap.forKeyComparer StringComparer.OrdinalIgnoreCase)),
@@ -311,7 +311,6 @@ type CustomComparersFrozenMapTests () =
         )
 
     // The first two rows hold equal comparers that are not the same instance, which ToFrozenDictionary accepts as well
-    // (ADR 0001, D14)
     [<TestMethod; DataRow(true, true, true); DataRow(false, false, true); DataRow(true, false, false); DataRow(false, true, false)>]
     member _.``ofSeq returns a frozen map itself only when its comparer equals the comparer of the struct``
         (mapIgnoresCase : bool, structIgnoresCase : bool, itself : bool)
@@ -379,7 +378,7 @@ type CustomComparersFrozenMapTests () =
     member _.``the span members keep the first key and the last value of the keys that the comparer makes equal``
         (name : string)
         =
-        // The copies tell the two bindings apart; the keys are equal in the comparer of the struct (ADR 0001, D14)
+        // The copies tell the two bindings apart; the keys are equal in the comparer of the struct
         let firstKey = MapInputs.Copy "one"
         let lastValue = MapInputs.Copy "dos"
 
