@@ -11,9 +11,7 @@ open Microsoft.VisualStudio.TestTools.UnitTesting
 /// An implementation of <see cref="T:System.Collections.Immutable.IImmutableQueue`1"/> that is not an immutable queue, to
 /// tell whether a function keeps the implementation of its input.
 /// </summary>
-/// <remarks>
-/// Every member that returns a queue returns a tagged queue.
-/// </remarks>
+/// <remarks>Every member that returns a queue returns a tagged queue.</remarks>
 type TaggedQueue<'T> (items : ImmutableQueue<'T>) =
 
     static let wrap (items : ImmutableQueue<'T>) = TaggedQueue items :> IImmutableQueue<'T>
@@ -36,9 +34,7 @@ type TaggedQueue<'T> (items : ImmutableQueue<'T>) =
 /// counts what its enumerators do, to tell how far a function reads a queue of another implementation and whether it
 /// disposes the enumerator.
 /// </summary>
-/// <remarks>
-/// The members that return a queue return an immutable queue.
-/// </remarks>
+/// <remarks>The members that return a queue return an immutable queue.</remarks>
 type CountingQueue<'T> (items : ImmutableQueue<'T>) =
 
     let mutable enumerators = 0
