@@ -66,7 +66,7 @@ let ofArray (array : 'T array) =
 
 [<CompiledName "OfList">]
 let ofList (list : 'T list) =
-    // List.toArray dereferences a null list without a check; a null input throws ArgumentNullException here (ADR 0001, D6)
+    // List.toArray dereferences a null list without a check; a null input throws ArgumentNullException here
     checkNotNull (nameof list) list
 
     // An F# list is an IReadOnlyList whose indexer walks the list from its head, and the BCL builds a tree by indexing a
