@@ -267,7 +267,11 @@ type FrozenMapComputationExpressionTests () =
     [<TestMethod>]
     member _.``what yield! gets holds the bindings that were set before`` () =
         let counts = ResizeArray<int>()
-        let probe (collected : Dictionary<int, string>) = counts.Add collected.Count
+        let targets = ResizeArray<Dictionary<int, string>>()
+
+        let probe (collected : Dictionary<int, string>) =
+            counts.Add collected.Count
+            targets.Add collected
 
         let table = frozenMap {
             yield! probe
@@ -279,6 +283,8 @@ type FrozenMapComputationExpressionTests () =
         }
 
         CollectionAssert.AreEqual ([| 0; 2; 4 |], counts.ToArray (), "each part must receive what the parts before it filled")
+        Assert.AreSame (targets[0], targets[1], "the second probe must get the instance that the first one got")
+        Assert.AreSame (targets[0], targets[2], "the third probe must get the instance that the first one got")
         Assert.HasCount (4, sortedBindings table, "the parts must not replace the bindings")
 
     [<TestMethod>]
