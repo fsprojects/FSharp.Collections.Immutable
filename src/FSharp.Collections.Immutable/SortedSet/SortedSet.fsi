@@ -1,10 +1,8 @@
-/// <summary>
-/// Functions for <see cref="T:FSharp.Collections.Immutable.SortedSet`1"/>, the immutable sorted set.
-/// </summary>
+/// <summary>Functions for <see cref="T:FSharp.Collections.Immutable.SortedSet`1"/>, the immutable sorted set.</summary>
 /// <remarks>
 /// <para>
 /// The module mirrors <see cref="T:Microsoft.FSharp.Collections.SetModule"/>: each function has the semantics, the
-/// argument order and the exceptions of the function with the same name in that module (ADR 0001). Functions that
+/// argument order and the exceptions of the function with the same name in that module. Functions that
 /// FSharp.Core lacks wrap a member of <see cref="T:System.Collections.Immutable.ImmutableSortedSet`1"/> and throw what that
 /// member throws. Every function throws <see cref="T:System.ArgumentNullException"/> for a <see langword="null"/> sorted set.
 /// </para>
@@ -14,7 +12,7 @@
 /// of the current culture.
 /// <see cref="M:FSharp.Collections.Immutable.SortedSet.ForComparer``1(System.Collections.Generic.IComparer{``0})"/>
 /// creates a <see cref="T:FSharp.Collections.Immutable.CustomComparerSortedSet`1"/>, whose members create sorted sets
-/// with another comparer (ADR 0001, D12).
+/// with another comparer.
 /// </para>
 /// <para>
 /// The functions that visit the elements visit them in ascending order of the comparer of the sorted set;
@@ -71,7 +69,7 @@ val empty<'T when 'T : comparison> : SortedSet<'T>
 /// O(1). Creating the struct allocates nothing. The element type needs no F# comparison, because the comparer orders the
 /// elements.
 /// <see cref="M:FSharp.Collections.Immutable.CustomComparerSortedSet`1.OfSeq(System.Collections.Generic.IEnumerable{`0})"/>
-/// also gives an existing sorted set the comparer (ADR 0001, D12).
+/// also gives an existing sorted set the comparer.
 /// </para>
 /// <para>
 /// A <see langword="null"/> comparer throws, where the BCL members <c>Create</c>, <c>CreateRange</c>,
@@ -91,9 +89,7 @@ val empty<'T when 'T : comparison> : SortedSet<'T>
 [<CompiledName "ForComparer">]
 val forComparer : comparer : IComparer<'T> -> CustomComparerSortedSet<'T>
 
-/// <summary>
-/// Creates a sorted set from the elements of an array.
-/// </summary>
+/// <summary>Creates a sorted set from the elements of an array.</summary>
 /// <param name="array">The input array.</param>
 /// <returns>The sorted set of the distinct elements of the array, which compares with F# generic comparison.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="array"/> is <see langword="null"/>.</exception>
@@ -105,9 +101,7 @@ val forComparer : comparer : IComparer<'T> -> CustomComparerSortedSet<'T>
 [<CompiledName "OfArray">]
 val ofArray : array : 'T array -> SortedSet<'T> when 'T : comparison
 
-/// <summary>
-/// Creates a sorted set from the elements of a list.
-/// </summary>
+/// <summary>Creates a sorted set from the elements of a list.</summary>
 /// <param name="elements">The input list.</param>
 /// <returns>The sorted set of the distinct elements of the list, which compares with F# generic comparison.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/>.</exception>
@@ -118,9 +112,7 @@ val ofArray : array : 'T array -> SortedSet<'T> when 'T : comparison
 [<CompiledName "OfList">]
 val ofList : elements : 'T list -> SortedSet<'T> when 'T : comparison
 
-/// <summary>
-/// Creates a sorted set from the elements of a read-only span.
-/// </summary>
+/// <summary>Creates a sorted set from the elements of a read-only span.</summary>
 /// <param name="span">The input span.</param>
 /// <returns>
 /// The sorted set of the distinct elements of the span, which compares with F# generic comparison; an empty span gives the
@@ -141,9 +133,7 @@ val ofList : elements : 'T list -> SortedSet<'T> when 'T : comparison
 [<CompiledName "OfReadOnlySpan">]
 val ofReadOnlySpan : span : ReadOnlySpan<'T> -> SortedSet<'T> when 'T : comparison
 
-/// <summary>
-/// Creates a sorted set from the elements of a sequence.
-/// </summary>
+/// <summary>Creates a sorted set from the elements of a sequence.</summary>
 /// <param name="elements">The input sequence.</param>
 /// <returns>The sorted set of the distinct elements of the sequence, which compares with F# generic comparison.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/> or a default flat list.</exception>
@@ -156,9 +146,7 @@ val ofReadOnlySpan : span : ReadOnlySpan<'T> -> SortedSet<'T> when 'T : comparis
 [<CompiledName "OfSeq">]
 val ofSeq : elements : seq<'T> -> SortedSet<'T> when 'T : comparison
 
-/// <summary>
-/// Creates a sorted set from the elements of a span.
-/// </summary>
+/// <summary>Creates a sorted set from the elements of a span.</summary>
 /// <param name="span">The input span.</param>
 /// <returns>
 /// The sorted set of the distinct elements of the span, which compares with F# generic comparison; an empty span gives the
@@ -181,9 +169,7 @@ val singleton : value : 'T -> SortedSet<'T> when 'T : comparison
 
 // ---- Builder ----
 
-/// <summary>
-/// Creates a sorted set with a builder that an action fills.
-/// </summary>
+/// <summary>Creates a sorted set with a builder that an action fills.</summary>
 /// <param name="action">
 /// The action that adds the elements to the builder, which compares with F# generic comparison.
 /// </param>
@@ -208,9 +194,7 @@ val build : action : (SortedSet<'T>.Builder -> unit) -> SortedSet<'T> when 'T : 
 [<CompiledName "CreateBuilder">]
 val builder : unit -> SortedSet<'T>.Builder when 'T : comparison
 
-/// <summary>
-/// Returns the contents of a builder as a sorted set.
-/// </summary>
+/// <summary>Returns the contents of a builder as a sorted set.</summary>
 /// <param name="builder">The builder, which stays usable.</param>
 /// <returns>The sorted set of the elements of the builder, with the comparer of the builder.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="builder"/> is <see langword="null"/>.</exception>
@@ -259,9 +243,7 @@ val update : action : (SortedSet<'T>.Builder -> unit) -> set : SortedSet<'T> -> 
 /// <param name="set">The input sorted set.</param>
 /// <returns>The comparer.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(1). The function wraps <see cref="P:System.Collections.Immutable.ImmutableSortedSet`1.KeyComparer"/>.
-/// </remarks>
+/// <remarks>O(1). The function wraps <see cref="P:System.Collections.Immutable.ImmutableSortedSet`1.KeyComparer"/>.</remarks>
 [<CompiledName "Comparer">]
 val comparer : set : SortedSet<'T> -> IComparer<'T>
 
@@ -300,9 +282,7 @@ val isEmpty : set : SortedSet<'T> -> bool
 [<CompiledName "IndexOf">]
 val indexOf : value : 'T -> set : SortedSet<'T> -> int
 
-/// <summary>
-/// Returns the element at an index, in ascending order.
-/// </summary>
+/// <summary>Returns the element at an index, in ascending order.</summary>
 /// <param name="index">The index of the element.</param>
 /// <param name="set">The input sorted set.</param>
 /// <returns>The element at the index.</returns>
@@ -353,11 +333,15 @@ val maxElement : set : SortedSet<'T> -> 'T
 val minElement : set : SortedSet<'T> -> 'T
 
 /// <summary>
-/// Returns the element of the sorted set that equals a value, or <c>ValueNone</c> when there is none.
+/// Returns the element of the sorted set that equals a value, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when there is none.
 /// </summary>
 /// <param name="value">The value to search for.</param>
 /// <param name="set">The input sorted set.</param>
-/// <returns>The element that the comparer of the sorted set considers equal to the value, or <c>ValueNone</c>.</returns>
+/// <returns>
+/// The element that the comparer of the sorted set considers equal to the value, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
 /// <remarks>
 /// O(log n). The function wraps <see cref="M:System.Collections.Immutable.ImmutableSortedSet`1.TryGetValue(`0,`0@)"/>. The
@@ -368,11 +352,12 @@ val minElement : set : SortedSet<'T> -> 'T
 val tryGetValue : value : 'T -> set : SortedSet<'T> -> 'T voption
 
 /// <summary>
-/// Returns the element at an index, in ascending order, or <c>ValueNone</c> when the index is out of range.
+/// Returns the element at an index, in ascending order, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when the index is out of range.
 /// </summary>
 /// <param name="index">The index of the element.</param>
 /// <param name="set">The input sorted set.</param>
-/// <returns>The element at the index, or <c>ValueNone</c>.</returns>
+/// <returns>The element at the index, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
 /// <remarks>
 /// O(log n). The function checks the index against the number of elements and wraps the indexer
@@ -390,15 +375,11 @@ val tryItem : index : int -> set : SortedSet<'T> -> 'T voption
 /// <param name="set">The input sorted set.</param>
 /// <returns><see langword="true"/> when an element equals the value.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(log n).
-/// </remarks>
+/// <remarks>O(log n).</remarks>
 [<CompiledName "Contains">]
 val contains : element : 'T -> set : SortedSet<'T> -> bool
 
-/// <summary>
-/// Returns whether any element satisfies the predicate.
-/// </summary>
+/// <summary>Returns whether any element satisfies the predicate.</summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="set">The input sorted set.</param>
 /// <returns><see langword="true"/> when an element satisfies the predicate.</returns>
@@ -409,9 +390,7 @@ val contains : element : 'T -> set : SortedSet<'T> -> bool
 [<CompiledName "Exists">]
 val exists : predicate : ('T -> bool) -> set : SortedSet<'T> -> bool
 
-/// <summary>
-/// Returns whether all elements satisfy the predicate.
-/// </summary>
+/// <summary>Returns whether all elements satisfy the predicate.</summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="set">The input sorted set.</param>
 /// <returns><see langword="true"/> when every element satisfies the predicate.</returns>
@@ -456,10 +435,11 @@ val isProperSubset : set1 : SortedSet<'T> -> set2 : SortedSet<'T> -> bool
 /// The function compares in the comparer of the first sorted set, with set semantics: elements of the second sorted set
 /// that this comparer finds equal count once, as the documentation of
 /// <see cref="M:System.Collections.Immutable.ImmutableSortedSet`1.IsProperSupersetOf(System.Collections.Generic.IEnumerable{`0})"/>
-/// says, while that member counts each of them (ADR 0001, D14). It wraps the member when both sorted sets have the same
-/// comparer, and otherwise answers with
+/// says, while that member counts each of them. It wraps the member when both sorted sets have the same comparer, and
+/// otherwise answers with
 /// <see cref="M:System.Collections.Immutable.ImmutableSortedSet`1.IsSupersetOf(System.Collections.Generic.IEnumerable{`0})"/>
-/// and <see cref="M:System.Collections.Immutable.ImmutableSortedSet`1.IsSubsetOf(System.Collections.Generic.IEnumerable{`0})"/>.
+/// and
+/// <see cref="M:System.Collections.Immutable.ImmutableSortedSet`1.IsSubsetOf(System.Collections.Generic.IEnumerable{`0})"/>.
 /// </para>
 /// </remarks>
 [<CompiledName "IsProperSuperset">]
@@ -495,9 +475,7 @@ val isSubset : set1 : SortedSet<'T> -> set2 : SortedSet<'T> -> bool
 [<CompiledName "IsSuperset">]
 val isSuperset : set1 : SortedSet<'T> -> set2 : SortedSet<'T> -> bool
 
-/// <summary>
-/// Returns whether the sorted sets have an element in common.
-/// </summary>
+/// <summary>Returns whether the sorted sets have an element in common.</summary>
 /// <param name="set1">The first sorted set.</param>
 /// <param name="set2">The second sorted set.</param>
 /// <returns><see langword="true"/> when an element of the second sorted set is in the first one.</returns>
@@ -510,9 +488,7 @@ val isSuperset : set1 : SortedSet<'T> -> set2 : SortedSet<'T> -> bool
 [<CompiledName "Overlaps">]
 val overlaps : set1 : SortedSet<'T> -> set2 : SortedSet<'T> -> bool
 
-/// <summary>
-/// Returns whether the sorted sets have the same elements.
-/// </summary>
+/// <summary>Returns whether the sorted sets have the same elements.</summary>
 /// <param name="set1">The first sorted set.</param>
 /// <param name="set2">The second sorted set.</param>
 /// <returns><see langword="true"/> when every element of each sorted set is in the other one.</returns>
@@ -539,9 +515,7 @@ val setEquals : set1 : SortedSet<'T> -> set2 : SortedSet<'T> -> bool
 [<CompiledName "Add">]
 val add : value : 'T -> set : SortedSet<'T> -> SortedSet<'T>
 
-/// <summary>
-/// Returns a sorted set with the elements of a sequence added.
-/// </summary>
+/// <summary>Returns a sorted set with the elements of a sequence added.</summary>
 /// <param name="elements">The elements to add.</param>
 /// <param name="set">The input sorted set.</param>
 /// <returns>
@@ -556,7 +530,7 @@ val add : value : 'T -> set : SortedSet<'T> -> SortedSet<'T>
 /// </para>
 /// <para>
 /// An element of the sequence that the comparer of the sorted set considers equal to an element of the sorted set does not
-/// replace it, and of several equal elements of the sequence the first one is added (ADR 0001, D14).
+/// replace it, and of several equal elements of the sequence the first one is added.
 /// </para>
 /// <para>
 /// The function does not wrap
@@ -576,7 +550,10 @@ val addRange : elements : seq<'T> -> set : SortedSet<'T> -> SortedSet<'T>
 /// <summary>
 /// Returns the values that the chooser returns for the elements.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>ValueNone</c> to skip the element.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to skip the
+/// element.
+/// </param>
 /// <param name="set">The input sorted set.</param>
 /// <returns>The sorted set of the distinct chosen values, which compares with F# generic comparison.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
@@ -588,15 +565,11 @@ val addRange : elements : seq<'T> -> set : SortedSet<'T> -> SortedSet<'T>
 [<CompiledName "Choose">]
 val choose : chooser : ('T -> 'U voption) -> set : SortedSet<'T> -> SortedSet<'U> when 'U : comparison
 
-/// <summary>
-/// Returns an empty sorted set with the comparer of the input.
-/// </summary>
+/// <summary>Returns an empty sorted set with the comparer of the input.</summary>
 /// <param name="set">The input sorted set.</param>
 /// <returns>The empty sorted set; the input itself when it is empty.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(1). The function wraps <see cref="M:System.Collections.Immutable.ImmutableSortedSet`1.Clear"/>.
-/// </remarks>
+/// <remarks>O(1). The function wraps <see cref="M:System.Collections.Immutable.ImmutableSortedSet`1.Clear"/>.</remarks>
 [<CompiledName "Clear">]
 val clear : set : SortedSet<'T> -> SortedSet<'T>
 
@@ -615,9 +588,7 @@ val clear : set : SortedSet<'T> -> SortedSet<'T>
 [<CompiledName "Difference">]
 val difference : set1 : SortedSet<'T> -> set2 : SortedSet<'T> -> SortedSet<'T>
 
-/// <summary>
-/// Returns the elements that satisfy the predicate.
-/// </summary>
+/// <summary>Returns the elements that satisfy the predicate.</summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="set">The input sorted set.</param>
 /// <returns>The sorted set of the elements that satisfy the predicate, with the comparer of the input.</returns>
@@ -628,9 +599,7 @@ val difference : set1 : SortedSet<'T> -> set2 : SortedSet<'T> -> SortedSet<'T>
 [<CompiledName "Filter">]
 val filter : predicate : ('T -> bool) -> set : SortedSet<'T> -> SortedSet<'T>
 
-/// <summary>
-/// Returns the elements that are in both sorted sets.
-/// </summary>
+/// <summary>Returns the elements that are in both sorted sets.</summary>
 /// <param name="set1">The first sorted set.</param>
 /// <param name="set2">The second sorted set.</param>
 /// <returns>The intersection, with the comparer of the first sorted set.</returns>
@@ -658,9 +627,7 @@ val intersect : set1 : SortedSet<'T> -> set2 : SortedSet<'T> -> SortedSet<'T>
 [<CompiledName "IntersectMany">]
 val intersectMany : sets : seq<SortedSet<'T>> -> SortedSet<'T>
 
-/// <summary>
-/// Returns the results of a function applied to each element.
-/// </summary>
+/// <summary>Returns the results of a function applied to each element.</summary>
 /// <param name="mapping">The function to transform the elements.</param>
 /// <param name="set">The input sorted set.</param>
 /// <returns>The sorted set of the distinct results, which compares with F# generic comparison.</returns>
@@ -704,9 +671,7 @@ val remove : value : 'T -> set : SortedSet<'T> -> SortedSet<'T>
 [<CompiledName "RemoveRange">]
 val removeRange : elements : seq<'T> -> set : SortedSet<'T> -> SortedSet<'T>
 
-/// <summary>
-/// Returns the elements in descending order.
-/// </summary>
+/// <summary>Returns the elements in descending order.</summary>
 /// <param name="set">The input sorted set.</param>
 /// <returns>The sequence of the elements, from the largest one to the smallest one.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
@@ -733,9 +698,7 @@ val rev : set : SortedSet<'T> -> seq<'T>
 [<CompiledName "SymmetricDifference">]
 val symmetricDifference : set1 : SortedSet<'T> -> set2 : SortedSet<'T> -> SortedSet<'T>
 
-/// <summary>
-/// Returns the elements that are in either sorted set.
-/// </summary>
+/// <summary>Returns the elements that are in either sorted set.</summary>
 /// <param name="set1">The first sorted set.</param>
 /// <param name="set2">The second sorted set.</param>
 /// <returns>The union, with the comparer of the first sorted set.</returns>
@@ -749,9 +712,9 @@ val symmetricDifference : set1 : SortedSet<'T> -> set2 : SortedSet<'T> -> Sorted
 /// <para>
 /// Where the comparer considers two different elements equal, the union holds the element of the first sorted set, or the
 /// element of the larger one when both have the same comparer, because the BCL member then adds the smaller sorted set to
-/// the larger one (ADR 0001, D14). When the second sorted set has another comparer and is much larger than the first one,
-/// the BCL member refills the tree from an unstable sort, and either element can stay. To add the elements of a sequence
-/// to a sorted set and keep the elements of the sorted set in every case, use
+/// the larger one. When the second sorted set has another comparer and is much larger than the first one, the BCL member
+/// refills the tree from an unstable sort, and either element can stay. To add the elements of a sequence to a sorted set
+/// and keep the elements of the sorted set in every case, use
 /// <see cref="M:FSharp.Collections.Immutable.SortedSet.AddRange``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Immutable.ImmutableSortedSet{``0})"/>.
 /// </para>
 /// </remarks>
@@ -784,9 +747,7 @@ val unionMany : sets : seq<SortedSet<'T>> -> SortedSet<'T> when 'T : comparison
 /// <param name="set">The input sorted set.</param>
 /// <returns>The final state.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Fold">]
 val fold : folder : ('State -> 'T -> 'State) -> state : 'State -> set : SortedSet<'T> -> 'State
 
@@ -816,9 +777,7 @@ val iter : action : ('T -> unit) -> set : SortedSet<'T> -> unit
 
 // ---- Partitioning ----
 
-/// <summary>
-/// Splits the elements by a predicate.
-/// </summary>
+/// <summary>Splits the elements by a predicate.</summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="set">The input sorted set.</param>
 /// <returns>
@@ -835,7 +794,10 @@ val partition : predicate : ('T -> bool) -> set : SortedSet<'T> -> struct (Sorte
 /// <summary>
 /// Splits the elements by the choice that a function returns for them.
 /// </summary>
-/// <param name="partitioner">The function that returns <c>Choice1Of2</c> or <c>Choice2Of2</c> for an element.</param>
+/// <param name="partitioner">
+/// The function that returns <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice1Of2"/> or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice2Of2"/> for an element.
+/// </param>
 /// <param name="set">The input sorted set.</param>
 /// <returns>
 /// The sorted set of the values of the first choices and the sorted set of the values of the second choices, which

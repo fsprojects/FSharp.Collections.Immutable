@@ -4,7 +4,7 @@
 /// </summary>
 /// <remarks>
 /// After <c>open FSharp.Collections.Immutable.Tuple</c>, these functions shadow the default ones, and the other functions
-/// of the default module stay available (ADR 0001, D3). Each function has the signature of the function with the same
+/// of the default module stay available. Each function has the signature of the function with the same
 /// name in <see cref="T:Microsoft.FSharp.Collections.SetModule"/>.
 /// </remarks>
 [<RequireQualifiedAccess>]
@@ -14,9 +14,7 @@ open FSharp.Collections.Immutable
 
 // ---- Partitioning ----
 
-/// <summary>
-/// Splits the elements by a predicate.
-/// </summary>
+/// <summary>Splits the elements by a predicate.</summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="set">The input sorted set.</param>
 /// <returns>
@@ -33,7 +31,10 @@ val partition : predicate : ('T -> bool) -> set : SortedSet<'T> -> SortedSet<'T>
 /// <summary>
 /// Splits the elements by the choice that a function returns for them.
 /// </summary>
-/// <param name="partitioner">The function that returns <c>Choice1Of2</c> or <c>Choice2Of2</c> for an element.</param>
+/// <param name="partitioner">
+/// The function that returns <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice1Of2"/> or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice2Of2"/> for an element.
+/// </param>
 /// <param name="set">The input sorted set.</param>
 /// <returns>
 /// The sorted set of the values of the first choices and the sorted set of the values of the second choices, which
