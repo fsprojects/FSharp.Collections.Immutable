@@ -619,10 +619,10 @@ val zip3 : queue1 : IQueue<'T1> -> queue2 : IQueue<'T2> -> queue3 : IQueue<'T3> 
 /// <remarks>O(n).</remarks>
 [<CompiledName "Average">]
 val inline average :
-    queue : IQueue< ^T > -> ^T
-        when ^T : (static member (+) : ^T * ^T -> ^T)
-        and ^T : (static member DivideByInt : ^T * int -> ^T)
-        and ^T : (static member Zero : ^T)
+    queue : IQueue<'T> -> 'T
+        when 'T : (static member (+) : 'T * 'T -> 'T)
+        and 'T : (static member DivideByInt : 'T * int -> 'T)
+        and 'T : (static member Zero : 'T)
 
 /// <summary>
 /// Returns the average of the results of a function applied to each element.
@@ -634,10 +634,10 @@ val inline average :
 /// <remarks>O(n).</remarks>
 [<CompiledName "AverageBy">]
 val inline averageBy :
-    projection : ('T -> ^U) -> queue : IQueue<'T> -> ^U
-        when ^U : (static member (+) : ^U * ^U -> ^U)
-        and ^U : (static member DivideByInt : ^U * int -> ^U)
-        and ^U : (static member Zero : ^U)
+    projection : ('T -> 'U) -> queue : IQueue<'T> -> 'U
+        when 'U : (static member (+) : 'U * 'U -> 'U)
+        and 'U : (static member DivideByInt : 'U * int -> 'U)
+        and 'U : (static member Zero : 'U)
 
 /// <summary>Compares two queues element by element with a comparer.</summary>
 /// <param name="comparer">The function that compares two elements.</param>
@@ -852,7 +852,7 @@ val scanBack : folder : ('T -> 'State -> 'State) -> queue : IQueue<'T> -> state 
 /// <returns>The sum; zero for an empty queue.</returns>
 /// <remarks>O(n).</remarks>
 [<CompiledName "Sum">]
-val inline sum : queue : IQueue< ^T > -> ^T when ^T : (static member (+) : ^T * ^T -> ^T) and ^T : (static member Zero : ^T)
+val inline sum : queue : IQueue<'T> -> 'T when 'T : (static member (+) : 'T * 'T -> 'T) and 'T : (static member Zero : 'T)
 
 /// <summary>
 /// Returns the sum of the results of a function applied to each element.
@@ -863,8 +863,8 @@ val inline sum : queue : IQueue< ^T > -> ^T when ^T : (static member (+) : ^T * 
 /// <remarks>O(n).</remarks>
 [<CompiledName "SumBy">]
 val inline sumBy :
-    projection : ('T -> ^U) -> queue : IQueue<'T> -> ^U
-        when ^U : (static member (+) : ^U * ^U -> ^U) and ^U : (static member Zero : ^U)
+    projection : ('T -> 'U) -> queue : IQueue<'T> -> 'U
+        when 'U : (static member (+) : 'U * 'U -> 'U) and 'U : (static member Zero : 'U)
 
 // ---- Partitioning and grouping ----
 

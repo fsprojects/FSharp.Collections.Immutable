@@ -521,38 +521,38 @@ let zip3 (queue1 : Queue<'T1>) (queue2 : Queue<'T2>) (queue3 : Queue<'T3>) =
 // The inline functions can use public members only, so they check the queue themselves and count its elements while
 // they add them; the empty queue throws what List.average and List.averageBy throw, with the name "source"
 [<CompiledName "Average">]
-let inline average (queue : Queue< ^T >) : ^T =
+let inline average (queue : Queue<'T>) : 'T =
     if obj.ReferenceEquals (queue, null) then
         nullArg (nameof queue)
 
     if queue.IsEmpty then
         invalidArg "source" ErrorStrings.InputSequenceEmpty
 
-    let mutable sum = LanguagePrimitives.GenericZero< ^T>
+    let mutable sum = LanguagePrimitives.GenericZero<'T>
     let mutable count = 0
 
     for item in queue do
         sum <- Checked.(+) sum item
         count <- count + 1
 
-    LanguagePrimitives.DivideByInt< ^T> sum count
+    LanguagePrimitives.DivideByInt<'T> sum count
 
 [<CompiledName "AverageBy">]
-let inline averageBy ([<InlineIfLambda>] projection : 'T -> ^U) (queue : Queue<'T>) : ^U =
+let inline averageBy ([<InlineIfLambda>] projection : 'T -> 'U) (queue : Queue<'T>) : 'U =
     if obj.ReferenceEquals (queue, null) then
         nullArg (nameof queue)
 
     if queue.IsEmpty then
         invalidArg "source" ErrorStrings.InputSequenceEmpty
 
-    let mutable sum = LanguagePrimitives.GenericZero< ^U>
+    let mutable sum = LanguagePrimitives.GenericZero<'U>
     let mutable count = 0
 
     for item in queue do
         sum <- Checked.(+) sum (projection item)
         count <- count + 1
 
-    LanguagePrimitives.DivideByInt< ^U> sum count
+    LanguagePrimitives.DivideByInt<'U> sum count
 
 [<CompiledName "CompareWith">]
 let compareWith (comparer : 'T -> 'T -> int) (queue1 : Queue<'T>) (queue2 : Queue<'T>) =
@@ -700,11 +700,11 @@ let scanBack (folder : 'T -> 'State -> 'State) (queue : Queue<'T>) (state : 'Sta
     |> Queues.ofFreshArray
 
 [<CompiledName "Sum">]
-let inline sum (queue : Queue< ^T >) : ^T =
+let inline sum (queue : Queue<'T>) : 'T =
     if obj.ReferenceEquals (queue, null) then
         nullArg (nameof queue)
 
-    let mutable sum = LanguagePrimitives.GenericZero< ^T>
+    let mutable sum = LanguagePrimitives.GenericZero<'T>
 
     for item in queue do
         sum <- Checked.(+) sum item
@@ -712,11 +712,11 @@ let inline sum (queue : Queue< ^T >) : ^T =
     sum
 
 [<CompiledName "SumBy">]
-let inline sumBy ([<InlineIfLambda>] projection : 'T -> ^U) (queue : Queue<'T>) : ^U =
+let inline sumBy ([<InlineIfLambda>] projection : 'T -> 'U) (queue : Queue<'T>) : 'U =
     if obj.ReferenceEquals (queue, null) then
         nullArg (nameof queue)
 
-    let mutable sum = LanguagePrimitives.GenericZero< ^U>
+    let mutable sum = LanguagePrimitives.GenericZero<'U>
 
     for item in queue do
         sum <- Checked.(+) sum (projection item)
