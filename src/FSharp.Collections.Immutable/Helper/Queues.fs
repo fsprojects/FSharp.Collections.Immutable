@@ -1,5 +1,5 @@
 /// <summary>
-/// The helpers that the queue modules share (ADR 0001, D5): the queues of a fresh array and of a buffer, and the walks that
+/// The helpers that the queue modules share: the queues of a fresh array and of a buffer, and the walks that
 /// read the elements of a queue only up to the ones that a function of <see cref="T:FSharp.Collections.Immutable.Queue"/>
 /// or <see cref="T:FSharp.Collections.Immutable.IQueue"/> needs.
 /// </summary>
@@ -176,13 +176,15 @@ let ofBuffer (buffer : ResizeArray<'T>) =
     ImmutableQueue.Create<'T>(Span<'T>.op_Implicit(CollectionsMarshal.AsSpan buffer))
 
 /// <summary>
-/// The index and the first element that satisfies the predicate, or <c>ValueNone</c>.
+/// The index and the first element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="queue">The queue, which the caller has checked for <see langword="null"/>.</param>
 /// <returns>
-/// The index and the first element for which the predicate returns true, or <c>ValueNone</c> if the predicate evaluates to
-/// false for each element.
+/// The index and the first element for which the predicate returns true, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> if the predicate evaluates to false for each
+/// element.
 /// </returns>
 /// <remarks>
 /// <para>
@@ -207,22 +209,26 @@ let firstMatch (predicate : 'T -> bool) (queue : IImmutableQueue<'T>) =
     walk (firstMatchLoop predicate) (firstMatchLoop predicate) queue
 
 /// <summary>
-/// The first value that the chooser returns for the elements, in their order, or <c>ValueNone</c>.
+/// The first value that the chooser returns for the elements, in their order, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
 /// <param name="chooser">The function to transform the elements into value options.</param>
 /// <param name="queue">The queue, which the caller has checked for <see langword="null"/>.</param>
-/// <returns>The first result that is a value, or <c>ValueNone</c> if the chooser returns <c>ValueNone</c> for each element.</returns>
+/// <returns>
+/// The first result that is a value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> if the chooser
+/// returns <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> for each element.
+/// </returns>
 /// <remarks>
 /// <para>
 /// This is an O(n) operation in the worst case, where n is the length of the queue. The walk stops at the first value.
 /// </para>
 /// <para>
 /// It exists because
-/// <see cref="M:Microsoft.FSharp.Collections.ListModule.Pick``2(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpOption{``1}},Microsoft.FSharp.Collections.FSharpList{``0})"/> and
+/// <see cref="M:Microsoft.FSharp.Collections.ListModule.Pick``2(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpOption{``1}},Microsoft.FSharp.Collections.FSharpList{``0})"/>
+/// and
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.TryPick``2(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpOption{``1}},Microsoft.FSharp.Collections.FSharpList{``0})"/>
-/// take a list and a function that returns an option, where the functions of
-/// the queue modules take a queue and a function that returns a value option (ADR 0001, D3). The walk serves both
-/// functions in both modules.
+/// take a list and a function that returns an option, where the functions of the queue modules take a queue and a function
+/// that returns a value option. The walk serves both functions in both modules.
 /// </para>
 /// </remarks>
 /// <seealso cref="M:FSharp.Collections.Immutable.Queue.TryPick``2(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpValueOption{``1}},System.Collections.Immutable.ImmutableQueue{``0})"/>
@@ -258,13 +264,15 @@ let firstChoice (chooser : 'T -> 'U voption) (queue : IImmutableQueue<'T>) =
 let front (count : int) (queue : IImmutableQueue<'T>) = walk (frontLoop count) (frontLoop count) queue
 
 /// <summary>
-/// The index and the last element that satisfies the predicate, or <c>ValueNone</c>.
+/// The index and the last element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="queue">The queue.</param>
 /// <returns>
-/// The index and the last element for which the predicate returns true, or <c>ValueNone</c> if the predicate evaluates to
-/// false for each element.
+/// The index and the last element for which the predicate returns true, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> if the predicate evaluates to false for each
+/// element.
 /// </returns>
 /// <exception cref="T:System.ArgumentNullException">The queue is <see langword="null"/>; the parameter name is <c>"queue"</c> in both modules.</exception>
 /// <remarks>

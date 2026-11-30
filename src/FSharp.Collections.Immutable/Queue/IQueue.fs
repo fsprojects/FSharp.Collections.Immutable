@@ -9,7 +9,7 @@ open System.Linq
 // walks of Queues that Queue shares, or take a snapshot of them, apply an Array function or a shared algorithm and build the
 // result. A result with the element type of the input keeps the implementation of the input: it comes from Clear and
 // Enqueue, or from Dequeue. A result of another element type is an ImmutableQueue. The checks of ListChecks throw what the
-// List functions throw (ADR 0001, D5 and D6); the lengths that they check come from Lengths.queueUpTo.
+// List functions throw; the lengths that they check come from Lengths.queueUpTo.
 //
 // The module does not open System.Collections.Generic: its Queue<T> would shadow the Queue<'T> of this namespace.
 
@@ -284,7 +284,7 @@ let concat (queues : seq<IQueue<'T>>) =
     let concatenated = ResizeArray<'T>()
 
     for queue in queues do
-        // A null queue is a null input, as a null queue is for Queue.concat (ADR 0001, D6)
+        // A null queue is a null input, as a null queue is for Queue.concat
         checkNotNull (nameof queues) queue
         concatenated.AddRange queue
 
@@ -778,10 +778,10 @@ let truncate count (queue : IQueue<'T>) =
 
 // ---- Sorting ----
 
-// The sorts are stable, as the sorts of List are (ADR 0001, D5). The functions that compare the elements, or that call the
+// The sorts are stable, as the sorts of List are. The functions that compare the elements, or that call the
 // projection in the comparison as List.sortByDescending does, sort with the Seq functions of FSharp.Core, which share the
 // stable sort of List: the same comparisons run in Array.Sort, which wraps the exception of a comparison in an
-// InvalidOperationException (D6). Seq.sortDescending and Seq.sortByDescending are inline and box the elements in every
+// InvalidOperationException. Seq.sortDescending and Seq.sortByDescending are inline and box the elements in every
 // comparison once they are compiled into a generic function, so the two descending sorts call Seq.sortWith through
 // DescendingSorts, with the cached comparer. sortBy and sortWithComparer sort with LINQ, which computes the keys first, as
 // List.sortBy does, and wraps the exception of a comparison as Array.Sort does. A queue of one element is returned

@@ -1,11 +1,9 @@
-/// <summary>
-/// Functions for the queue, the immutable queue <see cref="T:System.Collections.Immutable.ImmutableQueue`1"/>.
-/// </summary>
+/// <summary>Functions for the queue, the immutable queue <see cref="T:System.Collections.Immutable.ImmutableQueue`1"/>.</summary>
 /// <remarks>
 /// <para>
 /// The module mirrors <see cref="T:Microsoft.FSharp.Collections.ListModule"/> over the elements in the order in which they
 /// leave the queue, first in, first out: the head of the queue is the head of the list. Each function has the semantics,
-/// the argument checks and the exceptions of the function with the same name in that module (ADR 0001), and its sorting
+/// the argument checks and the exceptions of the function with the same name in that module, and its sorting
 /// functions are stable. The parameters that the list functions name after the list are named after the queue, and the
 /// exceptions report these names. Functions that FSharp.Core lacks wrap a member of
 /// <see cref="T:System.Collections.Immutable.ImmutableQueue`1"/> or follow the function of that module that they resemble.
@@ -36,12 +34,8 @@ open FSharp.Collections.Immutable
 
 // ---- Creation ----
 
-/// <summary>
-/// The empty queue.
-/// </summary>
-/// <remarks>
-/// O(1). The value is <see cref="P:System.Collections.Immutable.ImmutableQueue`1.Empty"/>.
-/// </remarks>
+/// <summary>The empty queue.</summary>
+/// <remarks>O(1). The value is <see cref="P:System.Collections.Immutable.ImmutableQueue`1.Empty"/>.</remarks>
 [<GeneralizableValue>]
 [<CompiledName "Empty">]
 val empty<'T> : Queue<'T>
@@ -55,9 +49,7 @@ val empty<'T> : Queue<'T>
 [<CompiledName "Initialize">]
 val init : length : int -> initializer : (int -> 'T) -> Queue<'T>
 
-/// <summary>
-/// Creates a queue from a copy of an array.
-/// </summary>
+/// <summary>Creates a queue from a copy of an array.</summary>
 /// <param name="array">The input array.</param>
 /// <returns>The queue of the elements of the array, whose first element is the first one of the array.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="array"/> is <see langword="null"/>.</exception>
@@ -76,9 +68,7 @@ val ofArray : array : 'T array -> Queue<'T>
 [<CompiledName "OfList">]
 val ofList : list : 'T list -> Queue<'T>
 
-/// <summary>
-/// Creates a queue from a copy of a read-only span.
-/// </summary>
+/// <summary>Creates a queue from a copy of a read-only span.</summary>
 /// <param name="span">The input span.</param>
 /// <returns>The queue of the elements of the span, whose first element is the first one of the span.</returns>
 /// <remarks>
@@ -87,9 +77,7 @@ val ofList : list : 'T list -> Queue<'T>
 [<CompiledName "OfReadOnlySpan">]
 val ofReadOnlySpan : span : ReadOnlySpan<'T> -> Queue<'T>
 
-/// <summary>
-/// Creates a queue from a sequence.
-/// </summary>
+/// <summary>Creates a queue from a sequence.</summary>
 /// <param name="source">The input sequence.</param>
 /// <returns>The queue of the elements of the sequence, whose first element is the first one of the sequence.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="source"/> is <see langword="null"/> or a default flat list.</exception>
@@ -100,9 +88,7 @@ val ofReadOnlySpan : span : ReadOnlySpan<'T> -> Queue<'T>
 [<CompiledName "OfSeq">]
 val ofSeq : source : seq<'T> -> Queue<'T>
 
-/// <summary>
-/// Creates a queue from a copy of a span.
-/// </summary>
+/// <summary>Creates a queue from a copy of a span.</summary>
 /// <param name="span">The input span.</param>
 /// <returns>The queue of the elements of the span, whose first element is the first one of the span.</returns>
 /// <remarks>
@@ -130,12 +116,13 @@ val singleton : value : 'T -> Queue<'T>
 /// <summary>
 /// Creates a queue from a generator, which returns the next element and the next state.
 /// </summary>
-/// <param name="generator">The function that returns the next element and state, or <c>ValueNone</c> to stop.</param>
+/// <param name="generator">
+/// The function that returns the next element and state, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to stop.
+/// </param>
 /// <param name="state">The initial state.</param>
 /// <returns>The generated queue, whose first element is the first generated one.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Unfold">]
 val unfold : generator : ('State -> struct ('T * 'State) voption) -> state : 'State -> Queue<'T>
 
@@ -148,9 +135,7 @@ val unfold : generator : ('State -> struct ('T * 'State) voption) -> state : 'St
 [<CompiledName "IsEmpty">]
 val isEmpty : queue : Queue<'T> -> bool
 
-/// <summary>
-/// Returns the number of elements of the queue.
-/// </summary>
+/// <summary>Returns the number of elements of the queue.</summary>
 /// <param name="queue">The input queue.</param>
 /// <returns>The length of the queue.</returns>
 /// <remarks>
@@ -175,9 +160,7 @@ val exactlyOne : queue : Queue<'T> -> 'T
 /// <param name="queue">The input queue.</param>
 /// <returns>The first element.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the queue is empty.</exception>
-/// <remarks>
-/// O(1). The function wraps <see cref="M:System.Collections.Immutable.ImmutableQueue`1.Peek"/>.
-/// </remarks>
+/// <remarks>O(1). The function wraps <see cref="M:System.Collections.Immutable.ImmutableQueue`1.Peek"/>.</remarks>
 [<CompiledName "Peek">]
 val head : queue : Queue<'T> -> 'T
 
@@ -193,9 +176,7 @@ val head : queue : Queue<'T> -> 'T
 [<CompiledName "Last">]
 val last : queue : Queue<'T> -> 'T
 
-/// <summary>
-/// Returns the queue without its first element.
-/// </summary>
+/// <summary>Returns the queue without its first element.</summary>
 /// <param name="queue">The input queue.</param>
 /// <returns>The elements after the first one.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the queue is empty.</exception>
@@ -207,43 +188,41 @@ val last : queue : Queue<'T> -> 'T
 val tail : queue : Queue<'T> -> Queue<'T>
 
 /// <summary>
-/// Returns the only element of the queue, or <c>ValueNone</c> when it does not have exactly one element.
+/// Returns the only element of the queue, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when it
+/// does not have exactly one element.
 /// </summary>
 /// <param name="queue">The input queue.</param>
-/// <returns>The only element, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// Amortized O(1).
-/// </remarks>
+/// <returns>The only element, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
+/// <remarks>Amortized O(1).</remarks>
 [<CompiledName "TryExactlyOne">]
 val tryExactlyOne : queue : Queue<'T> -> 'T voption
 
 /// <summary>
-/// Returns the first element of the queue, or <c>ValueNone</c> when it is empty.
+/// Returns the first element of the queue, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when it
+/// is empty.
 /// </summary>
 /// <param name="queue">The input queue.</param>
-/// <returns>The first element, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(1).
-/// </remarks>
+/// <returns>The first element, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
+/// <remarks>O(1).</remarks>
 [<CompiledName "TryPeek">]
 val tryHead : queue : Queue<'T> -> 'T voption
 
 /// <summary>
-/// Returns the last element of the queue, or <c>ValueNone</c> when it is empty.
+/// Returns the last element of the queue, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when it is
+/// empty.
 /// </summary>
 /// <param name="queue">The input queue.</param>
-/// <returns>The last element, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>The last element, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryLast">]
 val tryLast : queue : Queue<'T> -> 'T voption
 
 /// <summary>
-/// Returns the queue without its first element, or <c>ValueNone</c> when it is empty.
+/// Returns the queue without its first element, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when
+/// it is empty.
 /// </summary>
 /// <param name="queue">The input queue.</param>
-/// <returns>The elements after the first one, or <c>ValueNone</c>.</returns>
+/// <returns>The elements after the first one, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
 /// <remarks>
 /// Amortized O(1). The result shares its elements with the input.
 /// </remarks>
@@ -251,19 +230,18 @@ val tryLast : queue : Queue<'T> -> 'T voption
 val tryTail : queue : Queue<'T> -> Queue<'T> voption
 
 /// <summary>
-/// Returns the first element and the other elements, or <c>ValueNone</c> when the queue is empty.
+/// Returns the first element and the other elements, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>
+/// when the queue is empty.
 /// </summary>
 /// <param name="queue">The input queue.</param>
-/// <returns>The first element and the elements after it, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// Amortized O(1).
-/// </remarks>
+/// <returns>
+/// The first element and the elements after it, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
+/// <remarks>Amortized O(1).</remarks>
 [<CompiledName "TryPeekDequeue">]
 val tryUncons : queue : Queue<'T> -> struct ('T * Queue<'T>) voption
 
-/// <summary>
-/// Returns the first element and the other elements.
-/// </summary>
+/// <summary>Returns the first element and the other elements.</summary>
 /// <param name="queue">The input queue.</param>
 /// <returns>The first element and the elements after it.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the queue is empty.</exception>
@@ -278,7 +256,10 @@ val uncons : queue : Queue<'T> -> struct ('T * Queue<'T>)
 /// Matches a queue with a first element, and returns that element and the other elements.
 /// </summary>
 /// <param name="queue">The input queue.</param>
-/// <returns>The first element and the elements after it, or <c>ValueNone</c> for an empty queue.</returns>
+/// <returns>
+/// The first element and the elements after it, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> for
+/// an empty queue.
+/// </returns>
 /// <remarks>
 /// Amortized O(1). A struct partial pattern, so that a match allocates no option.
 /// </remarks>
@@ -301,9 +282,7 @@ val (|Nil|_|) : queue : Queue<'T> -> bool
 /// <param name="value">The value to find.</param>
 /// <param name="source">The input queue.</param>
 /// <returns><see langword="true"/> when an element equals the value.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Contains">]
 val contains : value : 'T -> source : Queue<'T> -> bool when 'T : equality
 
@@ -323,9 +302,7 @@ val exists : predicate : ('T -> bool) -> queue : Queue<'T> -> bool
 /// <param name="queue2">The second queue.</param>
 /// <returns><see langword="true"/> when a pair satisfies the predicate.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when no pair satisfies the predicate and the queues have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Exists2">]
 val exists2 : predicate : ('T1 -> 'T2 -> bool) -> queue1 : Queue<'T1> -> queue2 : Queue<'T2> -> bool
 
@@ -354,9 +331,7 @@ val findBack : predicate : ('T -> bool) -> queue : Queue<'T> -> 'T
 /// <param name="queue">The input queue.</param>
 /// <returns>The index of the first element that satisfies the predicate.</returns>
 /// <exception cref="T:System.Collections.Generic.KeyNotFoundException">Thrown when no element satisfies the predicate.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "FindIndex">]
 val findIndex : predicate : ('T -> bool) -> queue : Queue<'T> -> int
 
@@ -367,9 +342,7 @@ val findIndex : predicate : ('T -> bool) -> queue : Queue<'T> -> int
 /// <param name="queue">The input queue.</param>
 /// <returns>The index of the last element that satisfies the predicate.</returns>
 /// <exception cref="T:System.Collections.Generic.KeyNotFoundException">Thrown when no element satisfies the predicate.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "FindIndexBack">]
 val findIndexBack : predicate : ('T -> bool) -> queue : Queue<'T> -> int
 
@@ -389,82 +362,88 @@ val forall : predicate : ('T -> bool) -> queue : Queue<'T> -> bool
 /// <param name="queue2">The second queue.</param>
 /// <returns><see langword="true"/> when every pair satisfies the predicate.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when every pair satisfies the predicate and the queues have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "ForAll2">]
 val forall2 : predicate : ('T1 -> 'T2 -> bool) -> queue1 : Queue<'T1> -> queue2 : Queue<'T2> -> bool
 
 /// <summary>
 /// Returns the first value that the chooser returns for the elements.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>ValueNone</c> to go on.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to go on.
+/// </param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The first chosen value.</returns>
-/// <exception cref="T:System.Collections.Generic.KeyNotFoundException">Thrown when the chooser returns <c>ValueNone</c> for every element.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <exception cref="T:System.Collections.Generic.KeyNotFoundException">
+/// Thrown when the chooser returns <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> for every element.
+/// </exception>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Pick">]
 val pick : chooser : ('T -> 'U voption) -> queue : Queue<'T> -> 'U
 
 /// <summary>
-/// Returns the first element that satisfies the predicate, or <c>ValueNone</c>.
+/// Returns the first element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="queue">The input queue.</param>
-/// <returns>The first element that satisfies the predicate, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>
+/// The first element that satisfies the predicate, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryFind">]
 val tryFind : predicate : ('T -> bool) -> queue : Queue<'T> -> 'T voption
 
 /// <summary>
-/// Returns the last element that satisfies the predicate, or <c>ValueNone</c>.
+/// Returns the last element that satisfies the predicate, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="queue">The input queue.</param>
-/// <returns>The last element that satisfies the predicate, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>
+/// The last element that satisfies the predicate, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryFindBack">]
 val tryFindBack : predicate : ('T -> bool) -> queue : Queue<'T> -> 'T voption
 
 /// <summary>
-/// Returns the index of the first element that satisfies the predicate, or <c>ValueNone</c>.
+/// Returns the index of the first element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="queue">The input queue.</param>
-/// <returns>The index of the first element that satisfies the predicate, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>
+/// The index of the first element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryFindIndex">]
 val tryFindIndex : predicate : ('T -> bool) -> queue : Queue<'T> -> int voption
 
 /// <summary>
-/// Returns the index of the last element that satisfies the predicate, or <c>ValueNone</c>.
+/// Returns the index of the last element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="queue">The input queue.</param>
-/// <returns>The index of the last element that satisfies the predicate, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>
+/// The index of the last element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryFindIndexBack">]
 val tryFindIndexBack : predicate : ('T -> bool) -> queue : Queue<'T> -> int voption
 
 /// <summary>
-/// Returns the first value that the chooser returns for the elements, or <c>ValueNone</c>.
+/// Returns the first value that the chooser returns for the elements, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>ValueNone</c> to go on.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to go on.
+/// </param>
 /// <param name="queue">The input queue.</param>
-/// <returns>The first chosen value, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>The first chosen value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryPick">]
 val tryPick : chooser : ('T -> 'U voption) -> queue : Queue<'T> -> 'U voption
 
@@ -476,9 +455,7 @@ val tryPick : chooser : ('T -> 'U voption) -> queue : Queue<'T> -> 'U voption
 /// <param name="queue1">The first queue.</param>
 /// <param name="queue2">The second queue.</param>
 /// <returns>The pairs, in the order of the first queue and then of the second one.</returns>
-/// <remarks>
-/// O(n × m).
-/// </remarks>
+/// <remarks>O(n × m).</remarks>
 [<CompiledName "AllPairs">]
 val allPairs : queue1 : Queue<'T1> -> queue2 : Queue<'T2> -> Queue<struct ('T1 * 'T2)>
 
@@ -498,12 +475,13 @@ val append : queue1 : Queue<'T> -> queue2 : Queue<'T> -> Queue<'T>
 /// <summary>
 /// Returns the values that the chooser returns for the elements.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>ValueNone</c> to skip the element.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to skip the
+/// element.
+/// </param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The chosen values.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Choose">]
 val choose : chooser : ('T -> 'U voption) -> queue : Queue<'T> -> Queue<'U>
 
@@ -522,9 +500,7 @@ val chunkBySize : chunkSize : int -> queue : Queue<'T> -> Queue<Queue<'T>>
 /// <param name="mapping">The function that returns a queue for each element.</param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The concatenation of the returned queues.</returns>
-/// <remarks>
-/// O(n + the total length of the returned queues).
-/// </remarks>
+/// <remarks>O(n + the total length of the returned queues).</remarks>
 [<CompiledName "Collect">]
 val collect : mapping : ('T -> Queue<'U>) -> queue : Queue<'T> -> Queue<'U>
 
@@ -536,9 +512,7 @@ val collect : mapping : ('T -> Queue<'U>) -> queue : Queue<'T> -> Queue<'U>
 [<CompiledName "Concat">]
 val concat : queues : seq<Queue<'T>> -> Queue<'T>
 
-/// <summary>
-/// Returns a queue with a value added after the last element.
-/// </summary>
+/// <summary>Returns a queue with a value added after the last element.</summary>
 /// <param name="value">The value to add.</param>
 /// <param name="queue">The input queue.</param>
 /// <returns>A queue of the elements and the value, which leaves it last.</returns>
@@ -595,9 +569,7 @@ val map : mapping : ('T -> 'U) -> queue : Queue<'T> -> Queue<'U>
 /// <param name="queue2">The second queue.</param>
 /// <returns>The results.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the queues have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Map2">]
 val map2 : mapping : ('T1 -> 'T2 -> 'U) -> queue1 : Queue<'T1> -> queue2 : Queue<'T2> -> Queue<'U>
 
@@ -610,9 +582,7 @@ val map2 : mapping : ('T1 -> 'T2 -> 'U) -> queue1 : Queue<'T1> -> queue2 : Queue
 /// <param name="queue3">The third queue.</param>
 /// <returns>The results.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the queues have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Map3">]
 val map3 : mapping : ('T1 -> 'T2 -> 'T3 -> 'U) -> queue1 : Queue<'T1> -> queue2 : Queue<'T2> -> queue3 : Queue<'T3> -> Queue<'U>
 
@@ -622,9 +592,7 @@ val map3 : mapping : ('T1 -> 'T2 -> 'T3 -> 'U) -> queue1 : Queue<'T1> -> queue2 
 /// <param name="mapping">The function to transform the elements.</param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The results.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MapIndexed">]
 val mapi : mapping : (int -> 'T -> 'U) -> queue : Queue<'T> -> Queue<'U>
 
@@ -636,9 +604,7 @@ val mapi : mapping : (int -> 'T -> 'U) -> queue : Queue<'T> -> Queue<'U>
 /// <param name="queue2">The second queue.</param>
 /// <returns>The results.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the queues have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MapIndexed2">]
 val mapi2 : mapping : (int -> 'T1 -> 'T2 -> 'U) -> queue1 : Queue<'T1> -> queue2 : Queue<'T2> -> Queue<'U>
 
@@ -656,9 +622,7 @@ val pairwise : queue : Queue<'T> -> Queue<struct ('T * 'T)>
 /// <param name="queue">The input queue.</param>
 /// <returns>The permuted queue.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the function does not compute a permutation.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Permute">]
 val permute : indexMap : (int -> int) -> queue : Queue<'T> -> Queue<'T>
 
@@ -676,9 +640,7 @@ val rev : queue : Queue<'T> -> Queue<'T>
 /// <returns>A queue whose element i holds the element i of every input queue.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="queues"/> is <see langword="null"/> or a default flat list, or one of its queues is <see langword="null"/>.</exception>
 /// <exception cref="T:System.ArgumentException">Thrown when the queues have different lengths.</exception>
-/// <remarks>
-/// O(the total length).
-/// </remarks>
+/// <remarks>O(the total length).</remarks>
 [<CompiledName "Transpose">]
 val transpose : queues : seq<Queue<'T>> -> Queue<Queue<'T>>
 
@@ -696,9 +658,7 @@ val unzip : queue : Queue<struct ('T1 * 'T2)> -> struct (Queue<'T1> * Queue<'T2>
 [<CompiledName "Unzip3">]
 val unzip3 : queue : Queue<struct ('T1 * 'T2 * 'T3)> -> struct (Queue<'T1> * Queue<'T2> * Queue<'T3>)
 
-/// <summary>
-/// Returns the elements that satisfy the predicate.
-/// </summary>
+/// <summary>Returns the elements that satisfy the predicate.</summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The elements that satisfy the predicate, in their order.</returns>
@@ -715,9 +675,7 @@ val where : predicate : ('T -> bool) -> queue : Queue<'T> -> Queue<'T>
 /// <param name="queue">The input queue.</param>
 /// <returns>The windows; empty when the queue is shorter than a window.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when <paramref name="windowSize"/> is not positive.</exception>
-/// <remarks>
-/// O(n × windowSize).
-/// </remarks>
+/// <remarks>O(n × windowSize).</remarks>
 [<CompiledName "Windowed">]
 val windowed : windowSize : int -> queue : Queue<'T> -> Queue<Queue<'T>>
 
@@ -761,9 +719,7 @@ val inline average :
 /// <param name="queue">The input queue.</param>
 /// <returns>The average of the results.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the queue is empty.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "AverageBy">]
 val inline averageBy :
     projection : ('T -> ^U) -> queue : Queue<'T> -> ^U
@@ -789,9 +745,7 @@ val compareWith : comparer : ('T -> 'T -> int) -> queue1 : Queue<'T> -> queue2 :
 /// <param name="state">The initial state.</param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The final state.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Fold">]
 val fold : folder : ('State -> 'T -> 'State) -> state : 'State -> queue : Queue<'T> -> 'State
 
@@ -804,9 +758,7 @@ val fold : folder : ('State -> 'T -> 'State) -> state : 'State -> queue : Queue<
 /// <param name="queue2">The second queue.</param>
 /// <returns>The final state.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the queues have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Fold2">]
 val fold2 : folder : ('State -> 'T1 -> 'T2 -> 'State) -> state : 'State -> queue1 : Queue<'T1> -> queue2 : Queue<'T2> -> 'State
 
@@ -817,9 +769,7 @@ val fold2 : folder : ('State -> 'T1 -> 'T2 -> 'State) -> state : 'State -> queue
 /// <param name="queue">The input queue.</param>
 /// <param name="state">The initial state.</param>
 /// <returns>The final state.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "FoldBack">]
 val foldBack : folder : ('T -> 'State -> 'State) -> queue : Queue<'T> -> state : 'State -> 'State
 
@@ -832,9 +782,7 @@ val foldBack : folder : ('T -> 'State -> 'State) -> queue : Queue<'T> -> state :
 /// <param name="state">The initial state.</param>
 /// <returns>The final state.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the queues have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "FoldBack2">]
 val foldBack2 :
     folder : ('T1 -> 'T2 -> 'State -> 'State) -> queue1 : Queue<'T1> -> queue2 : Queue<'T2> -> state : 'State -> 'State
@@ -853,9 +801,7 @@ val iter : action : ('T -> unit) -> queue : Queue<'T> -> unit
 /// <param name="queue1">The first queue.</param>
 /// <param name="queue2">The second queue.</param>
 /// <exception cref="T:System.ArgumentException">Thrown when the queues have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Iterate2">]
 val iter2 : action : ('T1 -> 'T2 -> unit) -> queue1 : Queue<'T1> -> queue2 : Queue<'T2> -> unit
 
@@ -873,9 +819,7 @@ val iteri : action : (int -> 'T -> unit) -> queue : Queue<'T> -> unit
 /// <param name="queue1">The first queue.</param>
 /// <param name="queue2">The second queue.</param>
 /// <exception cref="T:System.ArgumentException">Thrown when the queues have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "IterateIndexed2">]
 val iteri2 : action : (int -> 'T1 -> 'T2 -> unit) -> queue1 : Queue<'T1> -> queue2 : Queue<'T2> -> unit
 
@@ -886,9 +830,7 @@ val iteri2 : action : (int -> 'T1 -> 'T2 -> unit) -> queue1 : Queue<'T1> -> queu
 /// <param name="state">The initial state.</param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The results and the final state.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MapFold">]
 val mapFold :
     mapping : ('State -> 'T -> struct ('Result * 'State)) ->
@@ -903,9 +845,7 @@ val mapFold :
 /// <param name="queue">The input queue.</param>
 /// <param name="state">The initial state.</param>
 /// <returns>The results, in the order of the elements, and the final state.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MapFoldBack">]
 val mapFoldBack :
     mapping : ('T -> 'State -> struct ('Result * 'State)) ->
@@ -928,9 +868,7 @@ val max : queue : Queue<'T> -> 'T when 'T : comparison
 /// <param name="queue">The input queue.</param>
 /// <returns>The first element with the greatest result.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the queue is empty.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MaxBy">]
 val maxBy : projection : ('T -> 'U) -> queue : Queue<'T> -> 'T when 'U : comparison
 
@@ -949,9 +887,7 @@ val min : queue : Queue<'T> -> 'T when 'T : comparison
 /// <param name="queue">The input queue.</param>
 /// <returns>The first element with the smallest result.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the queue is empty.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MinBy">]
 val minBy : projection : ('T -> 'U) -> queue : Queue<'T> -> 'T when 'U : comparison
 
@@ -962,9 +898,7 @@ val minBy : projection : ('T -> 'U) -> queue : Queue<'T> -> 'T when 'U : compari
 /// <param name="queue">The input queue.</param>
 /// <returns>The combined value.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the queue is empty.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Reduce">]
 val reduce : reduction : ('T -> 'T -> 'T) -> queue : Queue<'T> -> 'T
 
@@ -975,9 +909,7 @@ val reduce : reduction : ('T -> 'T -> 'T) -> queue : Queue<'T> -> 'T
 /// <param name="queue">The input queue.</param>
 /// <returns>The combined value.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the queue is empty.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "ReduceBack">]
 val reduceBack : reduction : ('T -> 'T -> 'T) -> queue : Queue<'T> -> 'T
 
@@ -988,9 +920,7 @@ val reduceBack : reduction : ('T -> 'T -> 'T) -> queue : Queue<'T> -> 'T
 /// <param name="state">The initial state.</param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The states; one more than the elements.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Scan">]
 val scan : folder : ('State -> 'T -> 'State) -> state : 'State -> queue : Queue<'T> -> Queue<'State>
 
@@ -1001,9 +931,7 @@ val scan : folder : ('State -> 'T -> 'State) -> state : 'State -> queue : Queue<
 /// <param name="queue">The input queue.</param>
 /// <param name="state">The initial state.</param>
 /// <returns>The states; one more than the elements.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "ScanBack">]
 val scanBack : folder : ('T -> 'State -> 'State) -> queue : Queue<'T> -> state : 'State -> Queue<'State>
 
@@ -1020,9 +948,7 @@ val inline sum : queue : Queue< ^T > -> ^T when ^T : (static member (+) : ^T * ^
 /// <param name="projection">The function to transform the elements.</param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The sum of the results; zero for an empty queue.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "SumBy">]
 val inline sumBy :
     projection : ('T -> ^U) -> queue : Queue<'T> -> ^U
@@ -1043,9 +969,7 @@ val countBy : projection : ('T -> 'Key) -> queue : Queue<'T> -> Queue<struct ('K
 /// </summary>
 /// <param name="queue">The input queue.</param>
 /// <returns>The first occurrence of each element, in their order.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Distinct">]
 val distinct : queue : Queue<'T> -> Queue<'T> when 'T : equality
 
@@ -1055,9 +979,7 @@ val distinct : queue : Queue<'T> -> Queue<'T> when 'T : equality
 /// <param name="projection">The function that returns the key of an element.</param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The first element of each key, in their order.</returns>
-/// <remarks>
-/// O(n). The keys compare in F# structural equality.
-/// </remarks>
+/// <remarks>O(n). The keys compare in F# structural equality.</remarks>
 [<CompiledName "DistinctBy">]
 val distinctBy : projection : ('T -> 'Key) -> queue : Queue<'T> -> Queue<'T> when 'Key : equality
 
@@ -1093,18 +1015,17 @@ val partition : predicate : ('T -> bool) -> queue : Queue<'T> -> struct (Queue<'
 /// <summary>
 /// Splits the elements by the choice that a function returns for them.
 /// </summary>
-/// <param name="partitioner">The function that returns <c>Choice1Of2</c> or <c>Choice2Of2</c> for an element.</param>
+/// <param name="partitioner">
+/// The function that returns <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice1Of2"/> or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice2Of2"/> for an element.
+/// </param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The values of the first choices and of the second choices, both in the order of the elements.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "PartitionWith">]
 val partitionWith : partitioner : ('T -> Choice<'T1, 'T2>) -> queue : Queue<'T> -> struct (Queue<'T1> * Queue<'T2>)
 
-/// <summary>
-/// Returns the queue without its first elements.
-/// </summary>
+/// <summary>Returns the queue without its first elements.</summary>
 /// <param name="count">The number of elements to skip; a negative count skips nothing.</param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The remaining elements.</returns>
@@ -1116,9 +1037,7 @@ val partitionWith : partitioner : ('T -> Choice<'T1, 'T2>) -> queue : Queue<'T> 
 [<CompiledName "Skip">]
 val skip : count : int -> queue : Queue<'T> -> Queue<'T>
 
-/// <summary>
-/// Returns the queue without its last elements.
-/// </summary>
+/// <summary>Returns the queue without its last elements.</summary>
 /// <param name="count">The number of elements to skip; a negative count skips nothing.</param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The remaining elements.</returns>
@@ -1143,9 +1062,7 @@ val skipLast : count : int -> queue : Queue<'T> -> Queue<'T>
 [<CompiledName "SkipWhile">]
 val skipWhile : predicate : ('T -> bool) -> queue : Queue<'T> -> Queue<'T>
 
-/// <summary>
-/// Splits the queue at an index.
-/// </summary>
+/// <summary>Splits the queue at an index.</summary>
 /// <param name="index">The index of the first element of the second part.</param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The elements before the index and the elements from the index.</returns>
@@ -1165,15 +1082,11 @@ val splitAt : index : int -> queue : Queue<'T> -> struct (Queue<'T> * Queue<'T>)
 /// <param name="queue">The input queue.</param>
 /// <returns>The parts; the first ones are one element longer when the length does not divide evenly.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when <paramref name="count"/> is not positive.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "SplitInto">]
 val splitInto : count : int -> queue : Queue<'T> -> Queue<Queue<'T>>
 
-/// <summary>
-/// Returns the first elements of the queue.
-/// </summary>
+/// <summary>Returns the first elements of the queue.</summary>
 /// <param name="count">The number of elements to take.</param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The first elements.</returns>
@@ -1185,9 +1098,7 @@ val splitInto : count : int -> queue : Queue<'T> -> Queue<Queue<'T>>
 [<CompiledName "Take">]
 val take : count : int -> queue : Queue<'T> -> Queue<'T>
 
-/// <summary>
-/// Returns the last elements of the queue.
-/// </summary>
+/// <summary>Returns the last elements of the queue.</summary>
 /// <param name="count">The number of elements to take.</param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The last elements.</returns>
@@ -1212,9 +1123,7 @@ val takeLast : count : int -> queue : Queue<'T> -> Queue<'T>
 [<CompiledName "TakeWhile">]
 val takeWhile : predicate : ('T -> bool) -> queue : Queue<'T> -> Queue<'T>
 
-/// <summary>
-/// Returns at most a given number of first elements.
-/// </summary>
+/// <summary>Returns at most a given number of first elements.</summary>
 /// <param name="count">The maximum number of elements; a count that is not positive returns an empty queue.</param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The first elements.</returns>
@@ -1226,9 +1135,7 @@ val truncate : count : int -> queue : Queue<'T> -> Queue<'T>
 
 // ---- Sorting ----
 
-/// <summary>
-/// Sorts the elements in the order of F# generic comparison.
-/// </summary>
+/// <summary>Sorts the elements in the order of F# generic comparison.</summary>
 /// <param name="queue">The input queue.</param>
 /// <returns>The sorted queue.</returns>
 /// <exception cref="T:System.InvalidOperationException">
@@ -1283,9 +1190,7 @@ val sortByDescending : projection : ('T -> 'Key) -> queue : Queue<'T> -> Queue<'
 [<CompiledName "SortDescending">]
 val sortDescending : queue : Queue<'T> -> Queue<'T> when 'T : comparison
 
-/// <summary>
-/// Sorts the elements with a comparison function.
-/// </summary>
+/// <summary>Sorts the elements with a comparison function.</summary>
 /// <param name="comparer">The function that compares two elements.</param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The sorted queue.</returns>
@@ -1299,9 +1204,7 @@ val sortDescending : queue : Queue<'T> -> Queue<'T> when 'T : comparison
 [<CompiledName "SortWith">]
 val sortWith : comparer : ('T -> 'T -> int) -> queue : Queue<'T> -> Queue<'T>
 
-/// <summary>
-/// Sorts the elements with a comparer.
-/// </summary>
+/// <summary>Sorts the elements with a comparer.</summary>
 /// <param name="comparer">The comparer.</param>
 /// <param name="queue">The input queue.</param>
 /// <returns>The sorted queue.</returns>
@@ -1314,15 +1217,11 @@ val sortWithComparer : comparer : IComparer<'T> -> queue : Queue<'T> -> Queue<'T
 
 // ---- Random ----
 
-/// <summary>
-/// Returns a random element, chosen with <see cref="P:System.Random.Shared"/>.
-/// </summary>
+/// <summary>Returns a random element, chosen with <see cref="P:System.Random.Shared"/>.</summary>
 /// <param name="source">The input queue.</param>
 /// <returns>A random element.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the queue is empty.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "RandomChoice">]
 val randomChoice : source : Queue<'T> -> 'T
 
@@ -1334,9 +1233,7 @@ val randomChoice : source : Queue<'T> -> 'T
 /// <returns>A random element.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the queue is empty.</exception>
 /// <exception cref="T:System.ArgumentOutOfRangeException">Thrown when the randomizer returns a number outside [0, 1).</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "RandomChoiceBy">]
 val randomChoiceBy : randomizer : (unit -> float) -> source : Queue<'T> -> 'T
 
@@ -1348,9 +1245,7 @@ val randomChoiceBy : randomizer : (unit -> float) -> source : Queue<'T> -> 'T
 /// <returns>A random element.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="random"/> is <see langword="null"/>.</exception>
 /// <exception cref="T:System.ArgumentException">Thrown when the queue is empty.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "RandomChoiceWith">]
 val randomChoiceWith : random : Random -> source : Queue<'T> -> 'T
 
@@ -1361,9 +1256,7 @@ val randomChoiceWith : random : Random -> source : Queue<'T> -> 'T
 /// <param name="source">The input queue.</param>
 /// <returns>The chosen elements.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the count is negative, or positive for an empty queue.</exception>
-/// <remarks>
-/// O(n + count).
-/// </remarks>
+/// <remarks>O(n + count).</remarks>
 [<CompiledName "RandomChoices">]
 val randomChoices : count : int -> source : Queue<'T> -> Queue<'T>
 
@@ -1376,9 +1269,7 @@ val randomChoices : count : int -> source : Queue<'T> -> Queue<'T>
 /// <returns>The chosen elements.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the count is negative, or positive for an empty queue.</exception>
 /// <exception cref="T:System.ArgumentOutOfRangeException">Thrown when the randomizer returns a number outside [0, 1).</exception>
-/// <remarks>
-/// O(n + count).
-/// </remarks>
+/// <remarks>O(n + count).</remarks>
 [<CompiledName "RandomChoicesBy">]
 val randomChoicesBy : randomizer : (unit -> float) -> count : int -> source : Queue<'T> -> Queue<'T>
 
@@ -1391,22 +1282,16 @@ val randomChoicesBy : randomizer : (unit -> float) -> count : int -> source : Qu
 /// <returns>The chosen elements.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="random"/> is <see langword="null"/>.</exception>
 /// <exception cref="T:System.ArgumentException">Thrown when the count is negative, or positive for an empty queue.</exception>
-/// <remarks>
-/// O(n + count).
-/// </remarks>
+/// <remarks>O(n + count).</remarks>
 [<CompiledName "RandomChoicesWith">]
 val randomChoicesWith : random : Random -> count : int -> source : Queue<'T> -> Queue<'T>
 
-/// <summary>
-/// Returns random elements at distinct indices, chosen with <see cref="P:System.Random.Shared"/>.
-/// </summary>
+/// <summary>Returns random elements at distinct indices, chosen with <see cref="P:System.Random.Shared"/>.</summary>
 /// <param name="count">The number of elements to choose.</param>
 /// <param name="source">The input queue.</param>
 /// <returns>The chosen elements.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the count is negative or exceeds the length.</exception>
-/// <remarks>
-/// O(n + count).
-/// </remarks>
+/// <remarks>O(n + count).</remarks>
 [<CompiledName "RandomSample">]
 val randomSample : count : int -> source : Queue<'T> -> Queue<'T>
 
@@ -1419,9 +1304,7 @@ val randomSample : count : int -> source : Queue<'T> -> Queue<'T>
 /// <returns>The chosen elements.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the count is negative or exceeds the length.</exception>
 /// <exception cref="T:System.ArgumentOutOfRangeException">Thrown when the randomizer returns a number outside [0, 1).</exception>
-/// <remarks>
-/// O(n + count).
-/// </remarks>
+/// <remarks>O(n + count).</remarks>
 [<CompiledName "RandomSampleBy">]
 val randomSampleBy : randomizer : (unit -> float) -> count : int -> source : Queue<'T> -> Queue<'T>
 
@@ -1434,20 +1317,14 @@ val randomSampleBy : randomizer : (unit -> float) -> count : int -> source : Que
 /// <returns>The chosen elements.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="random"/> is <see langword="null"/>.</exception>
 /// <exception cref="T:System.ArgumentException">Thrown when the count is negative or exceeds the length.</exception>
-/// <remarks>
-/// O(n + count).
-/// </remarks>
+/// <remarks>O(n + count).</remarks>
 [<CompiledName "RandomSampleWith">]
 val randomSampleWith : random : Random -> count : int -> source : Queue<'T> -> Queue<'T>
 
-/// <summary>
-/// Returns the elements in a random order, chosen with <see cref="P:System.Random.Shared"/>.
-/// </summary>
+/// <summary>Returns the elements in a random order, chosen with <see cref="P:System.Random.Shared"/>.</summary>
 /// <param name="source">The input queue.</param>
 /// <returns>The shuffled queue.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "RandomShuffle">]
 val randomShuffle : source : Queue<'T> -> Queue<'T>
 
@@ -1458,9 +1335,7 @@ val randomShuffle : source : Queue<'T> -> Queue<'T>
 /// <param name="source">The input queue.</param>
 /// <returns>The shuffled queue.</returns>
 /// <exception cref="T:System.ArgumentOutOfRangeException">Thrown when the randomizer returns a number outside [0, 1).</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "RandomShuffleBy">]
 val randomShuffleBy : randomizer : (unit -> float) -> source : Queue<'T> -> Queue<'T>
 
@@ -1471,9 +1346,7 @@ val randomShuffleBy : randomizer : (unit -> float) -> source : Queue<'T> -> Queu
 /// <param name="source">The input queue.</param>
 /// <returns>The shuffled queue.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="random"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "RandomShuffleWith">]
 val randomShuffleWith : random : Random -> source : Queue<'T> -> Queue<'T>
 
@@ -1484,9 +1357,7 @@ val randomShuffleWith : random : Random -> source : Queue<'T> -> Queue<'T>
 /// </summary>
 /// <param name="queue">The input queue.</param>
 /// <returns>A copy of the elements.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "ToArray">]
 val toArray : queue : Queue<'T> -> 'T array
 
@@ -1495,9 +1366,7 @@ val toArray : queue : Queue<'T> -> 'T array
 /// </summary>
 /// <param name="queue">The input queue.</param>
 /// <returns>The list of the elements.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "ToList">]
 val toList : queue : Queue<'T> -> 'T list
 
@@ -1506,8 +1375,6 @@ val toList : queue : Queue<'T> -> 'T list
 /// </summary>
 /// <param name="queue">The input queue.</param>
 /// <returns>The sequence of the elements.</returns>
-/// <remarks>
-/// O(1).
-/// </remarks>
+/// <remarks>O(1).</remarks>
 [<CompiledName "ToSeq">]
 val toSeq : queue : Queue<'T> -> seq<'T>

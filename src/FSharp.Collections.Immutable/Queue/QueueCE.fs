@@ -12,7 +12,7 @@ type QueueCE () =
     // The checks run before the buffer is touched and name the parameter of yield!: the buffer would name its own parameter, or
     // not check the argument at all (AddRange of a null array converts it to an empty span and adds nothing)
     member inline _.YieldFrom (items : seq<'T>) : QueueBuffer<'T> =
-        // A default flat list given as a sequence is a null input, as in Queue.ofSeq (ADR 0001, D6)
+        // A default flat list given as a sequence is a null input, as in Queue.ofSeq
         checkNotNullOrDefaultSeq (nameof items) items
         fun buffer -> buffer.AddRange items
 

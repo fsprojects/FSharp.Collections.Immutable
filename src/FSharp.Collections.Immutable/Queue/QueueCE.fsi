@@ -7,12 +7,10 @@ open System
 /// </summary>
 type QueueBuffer<'T> = ResizeArray<'T> -> unit
 
-/// <summary>
-/// The builder of the <c>queue { }</c> computation expression.
-/// </summary>
+/// <summary>The builder of the <c>queue { }</c> computation expression.</summary>
 /// <remarks>
 /// An immutable queue has no builder, so the expression collects its elements in a
-/// <see cref="T:System.Collections.Generic.List`1"/> and creates the queue from them when it ends (ADR 0001, D7). The first
+/// <see cref="T:System.Collections.Generic.List`1"/> and creates the queue from them when it ends. The first
 /// element of the expression is the first one to leave the queue.
 /// </remarks>
 [<Sealed>]
