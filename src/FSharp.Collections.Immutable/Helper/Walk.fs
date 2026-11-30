@@ -1,6 +1,6 @@
 /// <summary>
 /// The loops over the elements of an <see cref="T:System.Collections.Immutable.ImmutableList`1"/>, which walk it with the
-/// enumerator that is the faster one for the type of the elements (ADR 0001, D5).
+/// enumerator that is the faster one for the type of the elements.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -17,17 +17,15 @@
 /// The test <c>typeof&lt;'T&gt;.IsValueType</c> is a constant for the compiler of the run time, so each instantiation of a
 /// function keeps one of the two loops. The functions are inline, and the body of a loop is passed as a lambda that the
 /// compiler inlines into both loops, so that a body is written once. A body cannot capture a mutable local, which is why
-/// <see cref="M:FSharp.Collections.Immutable.Walk.iteri``1"/> and
-/// <see cref="M:FSharp.Collections.Immutable.Walk.fold``2"/> count and carry the state themselves.
+/// <see cref="M:FSharp.Collections.Immutable.Walk.iteri``1(Microsoft.FSharp.Core.FSharpFunc{System.Int32,Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.Unit}},System.Collections.Immutable.ImmutableList{``0})"/> and
+/// <see cref="M:FSharp.Collections.Immutable.Walk.fold``2(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,``0}},``0,System.Collections.Immutable.ImmutableList{``1})"/> count and carry the state themselves.
 /// </para>
 /// </remarks>
 module internal FSharp.Collections.Immutable.Walk
 
 open System.Collections.Immutable
 
-/// <summary>
-/// Calls an action for each element of a list, in order.
-/// </summary>
+/// <summary>Calls an action for each element of a list, in order.</summary>
 /// <param name="action">The action.</param>
 /// <param name="list">The list, which is not <see langword="null"/>.</param>
 let inline iter ([<InlineIfLambda>] action : 'T -> unit) (list : ImmutableList<'T>) =
@@ -55,9 +53,7 @@ let inline iteri ([<InlineIfLambda>] action : int -> 'T -> unit) (list : Immutab
             action index item
             index <- index + 1
 
-/// <summary>
-/// Threads a state through the elements of a list, in order.
-/// </summary>
+/// <summary>Threads a state through the elements of a list, in order.</summary>
 /// <param name="folder">The function that returns the next state for the state and the element.</param>
 /// <param name="state">The first state.</param>
 /// <param name="list">The list, which is not <see langword="null"/>.</param>
@@ -79,7 +75,7 @@ let inline fold ([<InlineIfLambda>] folder : 'State -> 'T -> 'State) (state : 'S
 /// </summary>
 /// <param name="chooser">The chooser.</param>
 /// <param name="list">The list, which is not <see langword="null"/>.</param>
-/// <returns>The first value, or <see langword="ValueNone"/>.</returns>
+/// <returns>The first value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
 let inline tryPick ([<InlineIfLambda>] chooser : 'T -> 'U voption) (list : ImmutableList<'T>) =
     let mutable result = ValueNone
 
