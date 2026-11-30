@@ -1295,7 +1295,7 @@ module Parallel =
     let collect (mapping : 'T -> FlatList<'U>) (array : FlatList<'T>) =
         // As in Array.Parallel.collect, the mapping runs in parallel, and the results are copied in their order into one
         // array of their total length. Array.Parallel.collect dereferences a null result; a default flat list from the
-        // mapping throws ArgumentNullException instead, as in the sequential collect (ADR 0001, D6).
+        // mapping throws ArgumentNullException instead, as in the sequential collect.
         joinFlatLists (nameof mapping) (Array.Parallel.map mapping (unwrapArray (nameof array) array))
 
     [<CompiledName "Filter">]
