@@ -171,7 +171,7 @@ type ISetTests () =
     /// </summary>
     /// <remarks>
     /// A default flat list converts to a sequence without a check and fails when the sequence is enumerated, so the other
-    /// inputs are valid and the function would enumerate the sequence (ADR 0001, D6).
+    /// inputs are valid and the function would enumerate the sequence.
     /// </remarks>
     static let sequenceRejections : Map<string, struct (string * (unit -> unit))> =
         let set = HashSet.ofArray Inputs.Several :> IImmutableSet<int>
@@ -287,7 +287,7 @@ type ISetTests () =
     [<TestMethod>]
     member _.``isProperSuperset of a sorted set counts the elements that its comparer finds equal once`` () =
         // The sorted set orders by remainders, so it holds one element of each of the five remainders of its input; the
-        // second set holds six elements with three remainders (ADR 0001, D14)
+        // second set holds six elements with three remainders
         let sorted =
             ImmutableSortedSet.CreateRange<int>(SetInputs.ByRemainder, Inputs.Other) :> IImmutableSet<int>
 
@@ -298,7 +298,7 @@ type ISetTests () =
 
     [<TestMethod>]
     member _.``addRange compares with the comparer of the set`` () =
-        // "APPLE" equals "apple" without case, so the set keeps "apple" (ADR 0001, D14)
+        // "APPLE" equals "apple" without case, so the set keeps "apple"
         CollectionAssert.AreEqual (
             [| "Banana"; "apple"; "cherry"; "date" |],
             Array.sort (ISet.toArray (ISet.addRange [| "APPLE"; "date" |] (words ()))),
@@ -314,7 +314,7 @@ type ISetTests () =
         )
 
     // The hash set answers an empty input that receives a hash set with the argument or a copy of it, and the interface
-    // promises no instance, so the function decides by the count (ADR 0001, D14)
+    // promises no instance, so the function decides by the count
     [<TestMethod>]
     member _.``addRange returns an empty input for an empty hash set`` () =
         let set = (HashSet.forComparer ignoreCase).empty :> IImmutableSet<string>

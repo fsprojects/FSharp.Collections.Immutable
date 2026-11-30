@@ -5,7 +5,7 @@ open Microsoft.VisualStudio.TestTools.UnitTesting
 
 /// <summary>
 /// The contract of the incremental changes of the set modules that have them: <c>HashSet</c>, <c>SortedSet</c> and
-/// <c>ISet</c> (ADR 0001, Appendix C).
+/// <c>ISet</c>.
 /// </summary>
 [<AbstractClass>]
 type SetMutationContract<'S> (ops : SetMutationOps<'S>) =
@@ -52,7 +52,7 @@ type SetMutationContract<'S> (ops : SetMutationOps<'S>) =
                 $"%s{ops.Name}.addRange of %s{shape} must add the elements that the set does not contain"
             )
 
-    // The elements of the set stay, and of the elements that are new to it the first one of each class is added (D14)
+    // The elements of the set stay, and of the elements that are new to it the first one of each class is added
     [<TestMethod; DynamicData(nameof SetInputs.Pairs, typeof<SetInputs>)>]
     member this.``addRange keeps the elements of the set that the comparer finds equal`` (first : int array, second : int array) =
         let set = ops.OfSeqByRemainder first
@@ -150,7 +150,7 @@ type SetMutationContract<'S> (ops : SetMutationOps<'S>) =
                 $"%s{ops.Name}.removeRange of %s{shape} must remove the elements that the sequence contains"
             )
 
-    // The comparer of the set decides which elements are equal to those of the sequence (D14)
+    // The comparer of the set decides which elements are equal to those of the sequence
     [<TestMethod; DynamicData(nameof SetInputs.Pairs, typeof<SetInputs>)>]
     member this.``removeRange removes the elements that the comparer finds equal`` (first : int array, second : int array) =
         let set = ops.OfSeqByRemainder first

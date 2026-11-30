@@ -3,7 +3,7 @@ namespace FSharp.Collections.Immutable.Tests
 open System.Collections.Immutable
 open Microsoft.VisualStudio.TestTools.UnitTesting
 
-// The interface module has no creation functions, so it has no creation contract (ADR 0001, Appendix C).
+// The interface module has no creation functions, so it has no creation contract.
 
 /// The reading contract for `ISet`, over hash sets behind the interface.
 [<TestClass; ISetTestCategory>]

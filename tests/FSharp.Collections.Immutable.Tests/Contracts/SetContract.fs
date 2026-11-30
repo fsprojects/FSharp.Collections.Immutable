@@ -9,7 +9,7 @@ open Microsoft.VisualStudio.TestTools.UnitTesting
 /// </summary>
 /// <remarks>
 /// <para>
-/// Every set module mirrors one FSharp.Core module, <c>Set</c> (ADR 0001, D6). The base therefore compares the exceptions
+/// Every set module mirrors one FSharp.Core module, <c>Set</c>. The base therefore compares the exceptions
 /// with the <c>Set</c> oracle through <c>ExceptionAssert.Same</c> and needs no case of <c>Mirror</c>, which keeps the
 /// contracts of the sequence-like modules unchanged.
 /// </para>
@@ -50,7 +50,7 @@ type SetContractBase<'S> (name : string, paramName : string -> string, ofSeq : s
 
 /// <summary>
 /// The contract of the reading functions that every set module provides: <c>HashSet</c>, <c>SortedSet</c>, <c>ISet</c> and
-/// <c>FrozenSet</c> (ADR 0001, Appendix C).
+/// <c>FrozenSet</c>.
 /// </summary>
 [<AbstractClass>]
 type SetContract<'S> (ops : SetOps<'S>) =
@@ -67,7 +67,7 @@ type SetContract<'S> (ops : SetOps<'S>) =
     /// </summary>
     /// <remarks>
     /// The first set compares by remainders and the second one with the default comparer, so that elements that the second
-    /// set tells apart can be one element for the first set (ADR 0001, D14).
+    /// set tells apart can be one element for the first set.
     /// </remarks>
     let createByRemainder (first : int array) (second : int array) = struct (ops.OfSeqByRemainder first, ops.OfSeq second)
 

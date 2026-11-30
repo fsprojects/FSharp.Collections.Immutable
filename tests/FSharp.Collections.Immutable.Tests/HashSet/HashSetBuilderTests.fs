@@ -5,8 +5,7 @@ open System.Collections.Generic
 open FSharp.Collections.Immutable
 open Microsoft.VisualStudio.TestTools.UnitTesting
 
-/// The builder functions of `HashSet` and the builder of its struct with a comparer; hash sets have no builder module
-/// (ADR 0001, Appendix C).
+/// The builder functions of `HashSet` and the builder of its struct with a comparer; hash sets have no builder module.
 [<TestClass; HashSetTestCategory; BuilderTestCategory>]
 type HashSetBuilderTests () =
 

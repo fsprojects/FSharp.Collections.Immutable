@@ -6,7 +6,7 @@ open Microsoft.VisualStudio.TestTools.UnitTesting
 
 /// <summary>
 /// The contract of the creation functions of the concrete set modules, <c>HashSet</c>, <c>SortedSet</c> and
-/// <c>FrozenSet</c> (ADR 0001, Appendix C), and of the members of the struct that creates their sets with a comparer (D12).
+/// <c>FrozenSet</c>, and of the members of the struct that creates their sets with a comparer.
 /// </summary>
 /// <remarks>
 /// A set is a sequence of its elements, so the struct can give an existing set its comparer: the contract needs the set
@@ -78,7 +78,7 @@ type SetCreationContract<'S when 'S :> seq<int>> (ops : SetCreationOps<'S>) =
             $"%s{ops.Name}.ofList must keep the distinct elements"
         )
 
-    // Set.ofList dereferences a null list without a check, so the function throws ArgumentNullException instead (D6)
+    // Set.ofList dereferences a null list without a check, so the function throws ArgumentNullException instead
     [<TestMethod>]
     member this.``ofList throws ArgumentNullException for a null list`` () =
         this.ThrowsArgumentNull (
@@ -117,7 +117,7 @@ type SetCreationContract<'S when 'S :> seq<int>> (ops : SetCreationOps<'S>) =
             $"%s{ops.Name}.ofSeq of a lazy sequence must keep the distinct elements"
         )
 
-    // Set.ofSeq dereferences a null sequence without a check, so the function throws ArgumentNullException instead (D6)
+    // Set.ofSeq dereferences a null sequence without a check, so the function throws ArgumentNullException instead
     [<TestMethod>]
     member this.``ofSeq throws ArgumentNullException for a null sequence`` () =
         this.ThrowsArgumentNull (
