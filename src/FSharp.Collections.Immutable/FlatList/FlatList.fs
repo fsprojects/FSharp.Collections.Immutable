@@ -7,7 +7,7 @@ open System.Collections.Immutable
 open System.Runtime.InteropServices
 
 // Most functions unwrap the underlying array without a copy, call the FSharp.Core Array function, and wrap its fresh
-// result without a copy (ADR 0001, D5), so that they have the semantics and the exceptions of the Array module (D6).
+// result without a copy, so that they have the semantics and the exceptions of the Array module.
 
 // ---- Creation ----
 
@@ -26,7 +26,7 @@ let ofArray (array : 'T array) = Array.copy array |> wrapArray
 
 [<CompiledName "OfList">]
 let ofList (list : 'T list) =
-    // Array.ofList dereferences a null list without a check; a null input throws ArgumentNullException here (ADR 0001, D6)
+    // Array.ofList dereferences a null list without a check; a null input throws ArgumentNullException here
     checkNotNull (nameof list) list
     Array.ofList list |> wrapArray
 
@@ -36,7 +36,7 @@ let ofReadOnlySpan (span : ReadOnlySpan<'T>) = ImmutableArray.Create<'T> span
 [<CompiledName "OfSeq">]
 let ofSeq (source : seq<'T>) =
     match source with
-    // An immutable array needs no copy; a default one is a default FlatList, which no function accepts (ADR 0001, D6)
+    // An immutable array needs no copy; a default one is a default FlatList, which no function accepts
     | :? ImmutableArray<'T> as array ->
         checkNotDefault (nameof source) array
         array
@@ -585,7 +585,7 @@ let zip3 (array1 : FlatList<'T1>) (array2 : FlatList<'T2>) (array3 : FlatList<'T
 
 // The inline functions can use public members only, so they check and unwrap the array themselves
 [<CompiledName "Average">]
-let inline average (array : FlatList< ^T >) : ^T =
+let inline average (array : FlatList<'T>) : 'T =
     if array.IsDefault then
         nullArg (nameof array)
 
@@ -595,7 +595,7 @@ let inline average (array : FlatList< ^T >) : ^T =
     )
 
 [<CompiledName "AverageBy">]
-let inline averageBy ([<InlineIfLambda>] projection : 'T -> ^U) (array : FlatList<'T>) : ^U =
+let inline averageBy ([<InlineIfLambda>] projection : 'T -> 'U) (array : FlatList<'T>) : 'U =
     if array.IsDefault then
         nullArg (nameof array)
 
@@ -693,7 +693,7 @@ let scanBack (folder : 'T -> 'State -> 'State) (array : FlatList<'T>) (state : '
     |> wrapArray
 
 [<CompiledName "Sum">]
-let inline sum (array : FlatList< ^T >) : ^T =
+let inline sum (array : FlatList<'T>) : 'T =
     if array.IsDefault then
         nullArg (nameof array)
 
@@ -703,7 +703,7 @@ let inline sum (array : FlatList< ^T >) : ^T =
     )
 
 [<CompiledName "SumBy">]
-let inline sumBy ([<InlineIfLambda>] projection : 'T -> ^U) (array : FlatList<'T>) : ^U =
+let inline sumBy ([<InlineIfLambda>] projection : 'T -> 'U) (array : FlatList<'T>) : 'U =
     if array.IsDefault then
         nullArg (nameof array)
 
@@ -752,7 +752,7 @@ let partitionWith (partitioner : 'T -> Choice<'T1, 'T2>) (array : FlatList<'T>) 
     struct (wrapArray first, wrapArray second)
 
 // The range functions repeat the checks of Array.skip, Array.take and Array.splitAt and then slice: a slice copies the
-// selected elements, unless the range is empty or covers the whole array (ADR 0001, D5)
+// selected elements, unless the range is empty or covers the whole array
 
 [<CompiledName "Skip">]
 let skip count (array : FlatList<'T>) =
@@ -990,7 +990,7 @@ let asSpan (array : FlatList<'T>) =
 [<CompiledName "CopyTo">]
 let blit (source : FlatList<'T>) sourceIndex (target : 'T array) targetIndex count =
     let items = unwrapArray (nameof source) source
-    // Array.blit reports a null target under the name of the BCL, destinationArray; the name is the parameter's here (D6)
+    // Array.blit reports a null target under the name of the BCL, destinationArray; the name is the parameter's here
     checkNotNull (nameof target) target
     Array.blit items sourceIndex target targetIndex count
 
@@ -1007,6 +1007,11 @@ let toSeq (array : FlatList<'T>) =
 
 // ---- Type-specific ----
 
+[<CompiledName "Clear">]
+let clear (array : FlatList<'T>) =
+    checkNotDefault (nameof array) array
+    array.Clear ()
+
 [<CompiledName "IsDefault">]
 let isDefault (array : FlatList<'T>) = array.IsDefault
 
@@ -1014,7 +1019,7 @@ let isDefault (array : FlatList<'T>) = array.IsDefault
 let isDefaultOrEmpty (array : FlatList<'T>) = array.IsDefaultOrEmpty
 
 // Most functions unwrap the underlying array without a copy, call the Array.Parallel function, and wrap its fresh result
-// without a copy (ADR 0001, D11), so that they have the semantics and the exceptions of Array.Parallel. Where the
+// without a copy, so that they have the semantics and the exceptions of Array.Parallel. Where the
 // Array.Parallel function takes or returns options or builds a tuple per element or per group (choose, tryFind,
 // tryFindIndex, tryPick, zip, groupBy), an algorithm of ParallelArrays with value options and struct tuples runs instead.
 // Array.Parallel sorts a copy of its input, so the shared array is never changed.
@@ -1101,7 +1106,7 @@ module Parallel =
 
     // The inline functions can use public members only, so they check and unwrap the array themselves
     [<CompiledName "Average">]
-    let inline average (array : FlatList< ^T >) : ^T =
+    let inline average (array : FlatList<'T>) : 'T =
         if array.IsDefault then
             nullArg (nameof array)
 
@@ -1111,7 +1116,7 @@ module Parallel =
         )
 
     [<CompiledName "AverageBy">]
-    let inline averageBy ([<InlineIfLambda>] projection : 'T -> ^U) (array : FlatList<'T>) : ^U =
+    let inline averageBy ([<InlineIfLambda>] projection : 'T -> 'U) (array : FlatList<'T>) : 'U =
         if array.IsDefault then
             nullArg (nameof array)
 
@@ -1148,7 +1153,7 @@ module Parallel =
     // Array.Parallel.sum dereferences a null array without a check; a default flat list throws ArgumentNullException,
     // which its documentation promises
     [<CompiledName "Sum">]
-    let inline sum (array : FlatList< ^T >) : ^T =
+    let inline sum (array : FlatList<'T>) : 'T =
         if array.IsDefault then
             nullArg (nameof array)
 
@@ -1158,7 +1163,7 @@ module Parallel =
         )
 
     [<CompiledName "SumBy">]
-    let inline sumBy ([<InlineIfLambda>] projection : 'T -> ^U) (array : FlatList<'T>) : ^U =
+    let inline sumBy ([<InlineIfLambda>] projection : 'T -> 'U) (array : FlatList<'T>) : 'U =
         if array.IsDefault then
             nullArg (nameof array)
 

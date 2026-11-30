@@ -1,7 +1,6 @@
 /// <summary>
 /// Parallel algorithms over arrays for the functions of
-/// <see cref="T:Microsoft.FSharp.Collections.ArrayModule.Parallel"/> that take or return options or reference tuples
-/// (ADR 0001, D3 and D11).
+/// <see cref="T:Microsoft.FSharp.Collections.ArrayModule.Parallel"/> that take or return options or reference tuples.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -20,9 +19,11 @@
 /// <para>
 /// The summary of each function that mirrors a function of the FSharp.Core
 /// <see cref="T:Microsoft.FSharp.Collections.ArrayModule.Parallel"/> module is the summary of that function word for word
-/// (FSharp.Core 10.1), with <c>ValueSome</c> and <c>ValueNone</c> where it says <c>Some</c> and <c>None</c>, and so are the
-/// descriptions of the parameters and of the result where the signatures agree. The remarks say what differs and why the
-/// function exists.
+/// (FSharp.Core 10.1), with <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueSome"/> and
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> where it says
+/// <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.Some"/> and <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>,
+/// and so are the descriptions of the parameters and of the result where the signatures agree. The remarks say what differs
+/// and why the function exists.
 /// </para>
 /// </remarks>
 module internal FSharp.Collections.Immutable.ParallelArrays
@@ -139,9 +140,7 @@ let choose (chooser : 'T -> 'U voption) (array : 'T array) : 'U array =
 
     result
 
-/// <summary>
-/// The comparer of the keys of a parallel grouping.
-/// </summary>
+/// <summary>The comparer of the keys of a parallel grouping.</summary>
 /// <returns>
 /// The comparer of F# structural equality, except that the keys of the types <see cref="T:System.Double"/> and
 /// <see cref="T:System.Single"/> compare with <see cref="M:Microsoft.FSharp.Core.LanguagePrimitives.GenericEqualityER``1(``0,``0)"/>.
@@ -226,12 +225,15 @@ let inline groupBy
     result
 
 /// <summary>
-/// Returns the index of the first element in the array that satisfies the given predicate. Returns <c>ValueNone</c> if no
-/// such element exists.
+/// Returns the index of the first element in the array that satisfies the given predicate. Returns
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> if no such element exists.
 /// </summary>
 /// <param name="predicate">The function to test the input elements.</param>
 /// <param name="array">The input array.</param>
-/// <returns>The index of the first element that satisfies the predicate, or <c>ValueNone</c>.</returns>
+/// <returns>
+/// The index of the first element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
 /// <remarks>
 /// <para>
 /// This is an O(n) operation in the worst case, where n is the length of the array.
@@ -265,8 +267,8 @@ let tryFindIndex (predicate : 'T -> bool) (array : 'T array) : int voption =
 
 /// <summary>
 /// Applies the given function to successive elements, returning the first result where the function returns
-/// <c>ValueSome x</c> for some <c>x</c>. If the function never returns <c>ValueSome x</c> then <c>ValueNone</c> is
-/// returned.
+/// <c>ValueSome x</c> for some <c>x</c>. If the function never returns <c>ValueSome x</c> then
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> is returned.
 /// </summary>
 /// <param name="chooser">The function to transform the array elements into value options.</param>
 /// <param name="array">The input array.</param>

@@ -1,6 +1,6 @@
 /// <summary>
 /// Algorithms over arrays that the default modules and the modules of the
-/// <see cref="N:FSharp.Collections.Immutable.Tuple"/> namespace share (ADR 0001, D3).
+/// <see cref="N:FSharp.Collections.Immutable.Tuple"/> namespace share.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -71,9 +71,7 @@ let inline allPairs ([<InlineIfLambda>] tuple : 'T1 -> 'T2 -> 'R) (array1 : 'T1 
 
     result
 
-/// <summary>
-/// A key that may be <see langword="null"/>, for a dictionary, which rejects <see langword="null"/> keys.
-/// </summary>
+/// <summary>A key that may be <see langword="null"/>, for a dictionary, which rejects <see langword="null"/> keys.</summary>
 /// <remarks>
 /// <para>
 /// FSharp.Core has no such type in its public API.
@@ -268,9 +266,7 @@ let inline pairwise ([<InlineIfLambda>] tuple : 'T -> 'T -> 'R) (array : 'T arra
 
         result
 
-/// <summary>
-/// Splits an array of pairs into two arrays.
-/// </summary>
+/// <summary>Splits an array of pairs into two arrays.</summary>
 /// <param name="split">The function that reads a pair as a struct tuple.</param>
 /// <param name="array">The input array.</param>
 /// <returns>The two arrays, as a struct tuple.</returns>
@@ -300,9 +296,7 @@ let inline unzip ([<InlineIfLambda>] split : 'P -> struct ('T1 * 'T2)) (array : 
 
     struct (result1, result2)
 
-/// <summary>
-/// Splits an array of triples into three arrays.
-/// </summary>
+/// <summary>Splits an array of triples into three arrays.</summary>
 /// <param name="split">The function that reads a triple as a struct tuple.</param>
 /// <param name="array">The input array.</param>
 /// <returns>The struct tuple of three arrays.</returns>

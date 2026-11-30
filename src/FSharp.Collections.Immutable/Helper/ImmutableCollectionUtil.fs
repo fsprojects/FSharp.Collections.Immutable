@@ -1,5 +1,5 @@
 /// Argument checks shared by the collection modules.
-/// The module keeps its old name, so that the modules written before ADR 0001 compile unchanged until they are replaced.
+/// The module keeps its old name, so that the old modules compile unchanged until they are replaced.
 [<AutoOpen>]
 module internal FSharp.Collections.Immutable.ImmutableCollectionUtil
 
@@ -18,7 +18,7 @@ let inline checkNotNull name (arg : _ | null) =
 /// </summary>
 /// <remarks>
 /// A default immutable array has no underlying array. The collection modules treat it as FSharp.Core treats a
-/// <see langword="null"/> array (ADR 0001, D6).
+/// <see langword="null"/> array.
 /// </remarks>
 let inline checkNotDefault name (array : ImmutableArray<'T>) =
     if array.IsDefault then
@@ -63,9 +63,9 @@ let inline isDefaultImmutableArray (source : obj) : bool =
 /// <remarks>
 /// <para>
 /// A default immutable array converts to a sequence without a check, and the sequence fails with
-/// <see cref="T:System.InvalidOperationException"/> when a function enumerates it. A function that takes a sequence
-/// calls this check, which treats a default immutable array as FSharp.Core treats a <see langword="null"/> sequence
-/// (ADR 0001, D6). Any other sequence passes.
+/// <see cref="T:System.InvalidOperationException"/> when a function enumerates it. A function that takes a sequence calls
+/// this check, which treats a default immutable array as FSharp.Core treats a <see langword="null"/> sequence. Any other
+/// sequence passes.
 /// </para>
 /// <para>
 /// An immutable array of the element type is recognized by its type, without reflection. A default immutable array of
@@ -82,9 +82,7 @@ let inline checkNotNullOrDefaultSeq name (source : seq<'T>) =
         if isDefaultImmutableArray source then
             nullArg name
 
-/// <summary>
-/// The array under an immutable array, without a copy (ADR 0001, D5).
-/// </summary>
+/// <summary>The array under an immutable array, without a copy.</summary>
 /// <remarks>
 /// The caller reads the array and never writes to it: the immutable array and every value that shares it see the same
 /// memory. A default immutable array throws <see cref="T:System.ArgumentNullException"/> for <paramref name="name"/>.
@@ -95,9 +93,7 @@ let inline unwrapArray name (array : ImmutableArray<'T>) : 'T array =
     ImmutableCollectionsMarshal.AsArray array
     |> Unchecked.nonNull
 
-/// <summary>
-/// An immutable array over an array, without a copy (ADR 0001, D5).
-/// </summary>
+/// <summary>An immutable array over an array, without a copy.</summary>
 /// <remarks>
 /// Only an array that nobody can write to any more may be wrapped: a fresh result of a computation.
 /// </remarks>

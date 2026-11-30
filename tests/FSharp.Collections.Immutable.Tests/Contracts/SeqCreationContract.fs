@@ -5,7 +5,7 @@ open Microsoft.VisualStudio.TestTools.UnitTesting
 
 /// <summary>
 /// The contract of the creation functions of the concrete sequence-like modules: <c>FlatList</c>, <c>IndexedList</c>,
-/// <c>Queue</c> and <c>Stack</c> (ADR 0001, Appendix A).
+/// <c>Queue</c> and <c>Stack</c>.
 /// </summary>
 [<AbstractClass>]
 type SeqCreationContract<'C> (ops : SeqCreationOps<'C>) =

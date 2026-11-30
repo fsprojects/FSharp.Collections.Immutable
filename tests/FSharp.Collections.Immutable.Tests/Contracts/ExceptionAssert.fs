@@ -4,7 +4,7 @@ open System
 open System.Globalization
 open Microsoft.VisualStudio.TestTools.UnitTesting
 
-/// Compares the exception of a function with the exception of the FSharp.Core function that it mirrors (ADR 0001, D8).
+/// Compares the exception of a function with the exception of the FSharp.Core function that it mirrors.
 [<AbstractClass; Sealed>]
 type ExceptionAssert =
 

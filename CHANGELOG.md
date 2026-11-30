@@ -10,12 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 * `FlatList` has every function of the FSharp.Core `Array` module that applies to an immutable array, with its semantics
-  and exceptions, plus `add`, `asMemory`, `asSpan`, `binarySearch`, `binarySearchRange`, `binarySearchRangeWithComparer`,
-  `binarySearchWithComparer`, `indexOf`, `indexOfRange`, `indexOfRangeWith`, `indexOfWith`, `lastIndexOf`,
-  `lastIndexOfRange`, `lastIndexOfRangeWith`, `lastIndexOfWith`, `ofReadOnlySpan`, `ofSpan`, `remove`, `removeMany`,
-  `removeManyWith`, `removeWith`, `replace`, `replaceWith`, `skipLast` and `takeLast`. `remove` and `removeMany` remove by
-  value in `EqualityComparer<'T>.Default`, and the `With` variants take an equality comparer. The functions that wrap a
-  member of `ImmutableArray<'T>` throw what the member throws.
+  and exceptions, plus `add`, `asMemory`, `asSpan`, `binarySearch`, `binarySearchRange`,
+  `binarySearchRangeWithComparer`, `binarySearchWithComparer`, `clear`, `indexOf`, `indexOfRange`, `indexOfRangeWith`,
+  `indexOfWith`, `lastIndexOf`, `lastIndexOfRange`, `lastIndexOfRangeWith`, `lastIndexOfWith`, `ofReadOnlySpan`,
+  `ofSpan`, `remove`, `removeMany`, `removeManyWith`, `removeWith`, `replace`, `replaceWith`, `skipLast` and `takeLast`.
+  `remove` and `removeMany` remove by value in `EqualityComparer<'T>.Default`, and the `With` variants take an equality
+  comparer. The functions that wrap a member of `ImmutableArray<'T>` throw what the member throws.
 * The `FSharp.Collections.Immutable.Option.FlatList` and `FSharp.Collections.Immutable.Tuple.FlatList` modules repeat the
   functions that use value options or struct tuples with options and reference tuples.
 * The `FlatListBuilder` module works on the builder of a flat list: `add`, `addRange`, `blit`, `capacity`, `clear`,

@@ -648,7 +648,7 @@ let checkFormatCode ctx =
     else
         Trace.logf "Errors while formatting: %A" result.Errors
 
-/// Checks the category banners and the alphabetical order of the functions in the signature files (ADR 0001, D4)
+/// Checks the category banners and the alphabetical order of the functions in the signature files
 let checkOrder _ =
     let struct (fileCount, violations) = CheckOrder.check (rootDirectory </> "src")
 

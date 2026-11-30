@@ -1,6 +1,5 @@
 /// <summary>
-/// Checks the order of the functions in the signature files of the library and in their implementation files
-/// (ADR 0001, D4).
+/// Checks the order of the functions in the signature files of the library and in their implementation files.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -30,7 +29,7 @@ open Fantomas.FCS.Text
 [<Struct>]
 type Violation = { Path : string; Line : int; Message : string }
 
-/// The canonical category sequence of ADR 0001, D4.
+/// The canonical category sequence.
 let private categories = [|
     "Creation"
     "Builder"

@@ -4,7 +4,7 @@ open System
 open System.Reflection
 open Microsoft.VisualStudio.TestTools.UnitTesting
 
-/// Enforces the category rules of `.github/instructions/test-categories.instructions.md` and of ADR 0001, D8.
+/// Enforces the category rules of `.github/instructions/test-categories.instructions.md`.
 [<TestClass; ConventionTestCategory>]
 type TestCategoriesTests () =
 

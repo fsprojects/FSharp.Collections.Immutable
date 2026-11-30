@@ -1,6 +1,6 @@
 namespace FSharp.Collections.Immutable.Tests
 
-/// The FSharp.Core module whose argument checks a collection module mirrors (ADR 0001, D6).
+/// The FSharp.Core module whose argument checks a collection module mirrors.
 type Mirror =
     /// `FlatList` mirrors `Array`.
     | ArrayMirror

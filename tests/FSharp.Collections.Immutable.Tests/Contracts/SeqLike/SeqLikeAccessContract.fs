@@ -8,7 +8,7 @@ open Microsoft.VisualStudio.TestTools.UnitTesting
 /// </summary>
 /// <remarks>
 /// The contract tests compute their expectations with the FSharp.Core <c>Array</c> module over the elements in the order
-/// in which the collection enumerates them, so one test body serves FIFO, LIFO and indexed collections (ADR 0001, D8).
+/// in which the collection enumerates them, so one test body serves FIFO, LIFO and indexed collections.
 /// </remarks>
 [<AbstractClass>]
 type SeqContractBase<'C> (ops : SeqOps<'C>) =

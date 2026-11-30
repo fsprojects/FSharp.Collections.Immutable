@@ -1,6 +1,4 @@
-/// <summary>
-/// The computation expressions of the collections (ADR 0001, D7).
-/// </summary>
+/// <summary>The computation expressions of the collections.</summary>
 [<AutoOpen>]
 module FSharp.Collections.Immutable.ComputationExpressions
 

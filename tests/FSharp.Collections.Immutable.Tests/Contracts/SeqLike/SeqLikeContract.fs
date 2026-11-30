@@ -5,7 +5,7 @@ open Microsoft.VisualStudio.TestTools.UnitTesting
 
 /// <summary>
 /// The contract of the functions that every sequence-like module provides: <c>FlatList</c>, <c>IndexedList</c>,
-/// <c>IIndexedList</c>, <c>Queue</c>, <c>IQueue</c>, <c>Stack</c> and <c>IStack</c> (ADR 0001, Appendix A).
+/// <c>IIndexedList</c>, <c>Queue</c>, <c>IQueue</c>, <c>Stack</c> and <c>IStack</c>.
 /// </summary>
 /// <remarks>
 /// The facet is a chain of abstract classes, one file per category; a collection derives one test class from this last one.

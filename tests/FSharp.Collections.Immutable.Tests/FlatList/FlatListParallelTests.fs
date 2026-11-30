@@ -66,7 +66,7 @@ type ParallelPredicate =
         | ParallelPredicate.IsAboveNineHundred -> if item > 900 then ValueSome (item * 2) else ValueNone
         | ParallelPredicate.Never -> ValueNone
 
-/// The `FlatList.Parallel` module, compared with the sequential functions of `FlatList` (ADR 0001, D11).
+/// The `FlatList.Parallel` module, compared with the sequential functions of `FlatList`.
 /// Every function runs on the inputs of the contracts and on a larger input, which is long enough for the functions to split
 /// their work among several threads. Results whose order the module leaves open are compared after sorting, and exceptions
 /// are compared with those of `Array.Parallel`, which the module mirrors.
