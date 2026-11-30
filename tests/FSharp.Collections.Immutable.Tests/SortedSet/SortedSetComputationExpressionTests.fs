@@ -381,20 +381,24 @@ type SortedSetComputationExpressionTests () =
     [<TestMethod>]
     member _.``try finally runs the compensation`` () =
         let mutable compensated = false
+        let mutable compensatedInBody = false
 
         let set = sortedSet {
             try
                 yield 1
+                compensatedInBody <- compensated
             finally
                 compensated <- true
         }
 
+        Assert.IsFalse (compensatedInBody, "sortedSet must not run the compensation of try finally before the end of the body")
         Assert.IsTrue (compensated, "sortedSet must run the compensation of try finally")
         CollectionAssert.AreEqual ([| 1 |], SortedSet.toArray set, "sortedSet must keep the elements of the body of try finally")
 
     [<TestMethod>]
     member _.``use disposes the resource after the body`` () =
         let mutable disposed = false
+        let mutable disposedInBody = false
 
         let set = sortedSet {
             use _resource = {
@@ -403,8 +407,10 @@ type SortedSetComputationExpressionTests () =
             }
 
             yield 1
+            disposedInBody <- disposed
         }
 
+        Assert.IsFalse (disposedInBody, "sortedSet must not dispose the resource of use before the end of the body")
         Assert.IsTrue (disposed, "sortedSet must dispose the resource of use")
         CollectionAssert.AreEqual ([| 1 |], SortedSet.toArray set, "sortedSet must keep the elements of the body of use")
 
