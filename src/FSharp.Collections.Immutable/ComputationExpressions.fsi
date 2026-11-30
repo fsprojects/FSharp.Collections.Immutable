@@ -20,14 +20,12 @@ module FSharp.Collections.Immutable.ComputationExpressions
 /// </example>
 val flatList : FlatListCE
 
-/// <summary>
-/// Builds a frozen map with the default key comparer.
-/// </summary>
+/// <summary>Builds a frozen map with the default key comparer.</summary>
 /// <remarks>
 /// A later binding of a key replaces the value of an earlier one, and the key of the earlier binding stays, as in
-/// <see cref="M:System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary``2(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}},System.Collections.Generic.IEqualityComparer{``0})"/>
-/// (ADR 0001, D14). The expression freezes its bindings once, when it runs. The instance is generic in the type of the
-/// keys, which each expression infers; <see cref="T:FSharp.Collections.Immutable.FrozenMapCE`1"/> takes a key comparer.
+/// <see cref="M:System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary``2(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}},System.Collections.Generic.IEqualityComparer{``0})"/>.
+/// The expression freezes its bindings once, when it runs. The instance is generic in the type of the keys, which each
+/// expression infers; <see cref="T:FSharp.Collections.Immutable.FrozenMapCE`1"/> takes a key comparer.
 /// </remarks>
 /// <example id="frozenMap-1">
 /// <code lang="fsharp">

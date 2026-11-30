@@ -5,10 +5,10 @@ open System
 open System.Collections.Frozen
 open System.Collections.Generic
 
-// The functions call the members of FrozenDictionary where it has them (ADR 0001, D5) and visit the bindings with the
+// The functions call the members of FrozenDictionary where it has them and visit the bindings with the
 // algorithms that the map modules share (`Dictionaries` in Helper.fs). A frozen map has no builder, so the transformations
 // collect the bindings in a Dictionary with the key comparer of the input and freeze it once. The functions that create a
-// map from bindings are the members of CustomComparersFrozenMap (D12) and the static members of FrozenMapExtensions (D13);
+// map from bindings are the members of CustomComparersFrozenMap and the static members of FrozenMapExtensions;
 // the module has none of their names, so that `FrozenMap.ofSeq` reaches the overloads of the extensions.
 
 /// Freezes the bindings of a dictionary. ToFrozenDictionary reads a dictionary whose comparer equals the given one
@@ -26,8 +26,8 @@ let empty<'Key, 'Value when 'Key : not null> : FrozenMap<'Key, 'Value> =
 [<CompiledName "ForKeyComparer">]
 let forKeyComparer (keyComparer : IEqualityComparer<'Key>) = CustomComparersFrozenMap<'Key, 'Value> keyComparer
 
-// A span has one shape, so there are no extension overloads (D13); the member of the struct with the default comparer wraps
-// FrozenDictionary.Create (D12)
+// A span has one shape, so there are no extension overloads; the member of the struct with the default comparer wraps
+// FrozenDictionary.Create
 [<CompiledName "OfReadOnlySpan">]
 let ofReadOnlySpan (span : ReadOnlySpan<KeyValuePair<'Key, 'Value>>) : FrozenMap<'Key, 'Value> =
     (CustomComparersFrozenMap<'Key, 'Value> EqualityComparer<'Key>.Default).ofReadOnlySpan span
@@ -256,7 +256,7 @@ let toSeq (table : FrozenMap<'Key, 'Value>) =
 // ---- Type-specific ----
 
 // The type of the alternate keys comes first, so that `alternateLookup<int, _, _>` names it alone.
-// An F# type parameter cannot declare `allows ref struct`, so these functions cannot take a span alternate (ADR 0001, D11).
+// An F# type parameter cannot declare `allows ref struct`, so these functions cannot take a span alternate.
 
 [<CompiledName "AlternateLookup">]
 let alternateLookup<'Alternate, 'Key, 'Value when 'Key : not null and 'Alternate : not null>

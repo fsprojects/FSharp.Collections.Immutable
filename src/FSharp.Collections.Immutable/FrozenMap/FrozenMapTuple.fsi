@@ -5,11 +5,11 @@
 /// <remarks>
 /// <para>
 /// After <c>open FSharp.Collections.Immutable.Tuple</c>, these functions shadow the default ones, and the other functions
-/// of the default module stay available (ADR 0001, D3). Each function has the signature of the function with the same
+/// of the default module stay available. Each function has the signature of the function with the same
 /// name in <see cref="T:Microsoft.FSharp.Collections.MapModule"/>.
 /// </para>
 /// <para>
-/// The functions that take bindings take every shape without this module (D13): <c>FrozenMap.ofSeq</c> is overloaded for
+/// The functions that take bindings take every shape without this module: <c>FrozenMap.ofSeq</c> is overloaded for
 /// reference tuples.
 /// </para>
 /// </remarks>
@@ -20,9 +20,7 @@ open FSharp.Collections.Immutable
 
 // ---- Partitioning ----
 
-/// <summary>
-/// Splits the bindings by a predicate.
-/// </summary>
+/// <summary>Splits the bindings by a predicate.</summary>
 /// <param name="predicate">The function to test the bindings.</param>
 /// <param name="table">The input frozen map.</param>
 /// <returns>
@@ -45,9 +43,7 @@ val partition :
 /// <param name="table">The input frozen map.</param>
 /// <returns>The array of key/value pairs.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "ToArray">]
 val toArray : table : FrozenMap<'Key, 'Value> -> ('Key * 'Value) array
 
@@ -65,8 +61,6 @@ val toList : table : FrozenMap<'Key, 'Value> -> ('Key * 'Value) list
 /// <param name="table">The input frozen map.</param>
 /// <returns>The sequence of key/value pairs, computed on demand.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(1); O(n) to enumerate.
-/// </remarks>
+/// <remarks>O(1); O(n) to enumerate.</remarks>
 [<CompiledName "ToSeq">]
 val toSeq : table : FrozenMap<'Key, 'Value> -> seq<'Key * 'Value>

@@ -5,7 +5,7 @@ open System.Collections.Generic
 
 /// <summary>
 /// The equality comparer of the keys of frozen maps, with the creation functions of
-/// <see cref="T:FSharp.Collections.Immutable.FrozenMap"/> that create frozen maps with it (ADR 0001, D12).
+/// <see cref="T:FSharp.Collections.Immutable.FrozenMap"/> that create frozen maps with it.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -15,20 +15,20 @@ open System.Collections.Generic
 /// <c>builder</c>.
 /// </para>
 /// <para>
-/// <c>ofArray</c>, <c>ofList</c> and <c>ofSeq</c> take the bindings as key/value pairs, reference tuples or struct
-/// tuples (ADR 0001, D13); <c>ofReadOnlySpan</c> and <c>ofSpan</c> take a span of key/value pairs. A later binding of a
-/// key replaces the value of an earlier one, as in
+/// <c>ofArray</c>, <c>ofList</c> and <c>ofSeq</c> take the bindings as key/value pairs, reference tuples or struct tuples;
+/// <c>ofReadOnlySpan</c> and <c>ofSpan</c> take a span of key/value pairs. A later binding of a key replaces the value of
+/// an earlier one, as in
 /// <see cref="M:Microsoft.FSharp.Collections.MapModule.OfSeq``2(System.Collections.Generic.IEnumerable{System.Tuple{``0,``1}})"/>,
 /// and the key of the earlier binding stays, as in
-/// <see cref="M:System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary``2(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}},System.Collections.Generic.IEqualityComparer{``0})"/>
-/// (ADR 0001, D14). The kept key shows when the comparer of the struct finds two distinct keys equal. <c>ofSeq</c> also
-/// takes an existing map, because a map is a sequence of key/value pairs, and gives its bindings the key comparer of the
-/// struct; a frozen map whose comparer equals that comparer comes back itself, as in <c>ToFrozenDictionary</c>.
+/// <see cref="M:System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary``2(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}},System.Collections.Generic.IEqualityComparer{``0})"/>.
+/// The kept key shows when the comparer of the struct finds two distinct keys equal. <c>ofSeq</c> also takes an existing
+/// map, because a map is a sequence of key/value pairs, and gives its bindings the key comparer of the struct; a frozen map
+/// whose comparer equals that comparer comes back itself, as in <c>ToFrozenDictionary</c>.
 /// </para>
 /// <para>
 /// The struct only holds the comparer, so creating it allocates nothing. Its default value holds no comparer and stands for
 /// the default comparer, <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>, which the BCL takes for a
-/// <see langword="null"/> comparer (ADR 0001, D14).
+/// <see langword="null"/> comparer.
 /// </para>
 /// </remarks>
 /// <example id="customComparersFrozenMap-1">
@@ -49,9 +49,7 @@ type CustomComparersFrozenMap<'Key, 'Value when 'Key : not null> =
 
     // ---- Creation ----
 
-    /// <summary>
-    /// The empty frozen map with the key comparer.
-    /// </summary>
+    /// <summary>The empty frozen map with the key comparer.</summary>
     /// <remarks>
     /// O(1). The property wraps
     /// <see cref="M:System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary``2(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}},System.Collections.Generic.IEqualityComparer{``0})"/>,
@@ -67,7 +65,7 @@ type CustomComparersFrozenMap<'Key, 'Value when 'Key : not null> =
     /// <returns>The frozen map of the bindings.</returns>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/>.</exception>
     /// <remarks>
-    /// O(n). A later binding of a key replaces the value of an earlier one, whose key stays (ADR 0001, D14).
+    /// O(n). A later binding of a key replaces the value of an earlier one, whose key stays.
     /// </remarks>
     [<CompiledName "OfArray">]
     member ofArray : elements : KeyValuePair<'Key, 'Value> array -> FrozenMap<'Key, 'Value>
@@ -79,7 +77,7 @@ type CustomComparersFrozenMap<'Key, 'Value when 'Key : not null> =
     /// <returns>The frozen map of the bindings.</returns>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/>.</exception>
     /// <remarks>
-    /// O(n). A later binding of a key replaces the value of an earlier one, whose key stays (ADR 0001, D14).
+    /// O(n). A later binding of a key replaces the value of an earlier one, whose key stays.
     /// </remarks>
     [<CompiledName "OfArray">]
     member ofArray : elements : ('Key * 'Value) array -> FrozenMap<'Key, 'Value>
@@ -91,7 +89,7 @@ type CustomComparersFrozenMap<'Key, 'Value when 'Key : not null> =
     /// <returns>The frozen map of the bindings.</returns>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/>.</exception>
     /// <remarks>
-    /// O(n). A later binding of a key replaces the value of an earlier one, whose key stays (ADR 0001, D14).
+    /// O(n). A later binding of a key replaces the value of an earlier one, whose key stays.
     /// </remarks>
     [<CompiledName "OfArray">]
     member ofArray : elements : struct ('Key * 'Value) array -> FrozenMap<'Key, 'Value>
@@ -102,7 +100,7 @@ type CustomComparersFrozenMap<'Key, 'Value when 'Key : not null> =
     /// <param name="elements">The input list of key/value pairs.</param>
     /// <returns>The frozen map of the bindings.</returns>
     /// <remarks>
-    /// O(n). A later binding of a key replaces the value of an earlier one, whose key stays (ADR 0001, D14).
+    /// O(n). A later binding of a key replaces the value of an earlier one, whose key stays.
     /// </remarks>
     [<CompiledName "OfList">]
     member ofList : elements : KeyValuePair<'Key, 'Value> list -> FrozenMap<'Key, 'Value>
@@ -113,7 +111,7 @@ type CustomComparersFrozenMap<'Key, 'Value when 'Key : not null> =
     /// <param name="elements">The input list of key/value tuples.</param>
     /// <returns>The frozen map of the bindings.</returns>
     /// <remarks>
-    /// O(n). A later binding of a key replaces the value of an earlier one, whose key stays (ADR 0001, D14).
+    /// O(n). A later binding of a key replaces the value of an earlier one, whose key stays.
     /// </remarks>
     [<CompiledName "OfList">]
     member ofList : elements : ('Key * 'Value) list -> FrozenMap<'Key, 'Value>
@@ -124,7 +122,7 @@ type CustomComparersFrozenMap<'Key, 'Value when 'Key : not null> =
     /// <param name="elements">The input list of key/value tuples.</param>
     /// <returns>The frozen map of the bindings.</returns>
     /// <remarks>
-    /// O(n). A later binding of a key replaces the value of an earlier one, whose key stays (ADR 0001, D14).
+    /// O(n). A later binding of a key replaces the value of an earlier one, whose key stays.
     /// </remarks>
     [<CompiledName "OfList">]
     member ofList : elements : struct ('Key * 'Value) list -> FrozenMap<'Key, 'Value>
@@ -142,10 +140,10 @@ type CustomComparersFrozenMap<'Key, 'Value when 'Key : not null> =
     /// first.
     /// </para>
     /// <para>
-    /// A repeated key never throws. A later binding of a key replaces the value of an earlier one, whose key stays (ADR 0001,
-    /// D14). A <see cref="T:System.Span`1"/> or an array converts to the parameter only when the type arguments of the struct
-    /// are known; where the call leaves them to inference, F# reports FS0001. <c>ofSpan</c> and <c>ofArray</c> take a span
-    /// and an array whatever the call leaves to inference.
+    /// A repeated key never throws. A later binding of a key replaces the value of an earlier one, whose key stays. A
+    /// <see cref="T:System.Span`1"/> or an array converts to the parameter only when the type arguments of the struct are
+    /// known; where the call leaves them to inference, F# reports FS0001. <c>ofSpan</c> and <c>ofArray</c> take a span and
+    /// an array whatever the call leaves to inference.
     /// </para>
     /// </remarks>
     [<CompiledName "OfReadOnlySpan">]
@@ -158,14 +156,13 @@ type CustomComparersFrozenMap<'Key, 'Value when 'Key : not null> =
     /// <returns>
     /// The frozen map of the bindings. A frozen map whose comparer equals the key comparer of the struct comes back itself,
     /// as in
-    /// <see cref="M:System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary``2(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}},System.Collections.Generic.IEqualityComparer{``0})"/>
-    /// (ADR 0001, D14).
+    /// <see cref="M:System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary``2(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}},System.Collections.Generic.IEqualityComparer{``0})"/>.
     /// </returns>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/> or a default flat list.</exception>
     /// <remarks>
     /// O(n); O(1) for a frozen map whose comparer equals the key comparer of the struct, because its keys are distinct in
     /// that comparer. A later binding of a key replaces the value of an earlier one, and the key of the earlier binding
-    /// stays (ADR 0001, D14): of the keys that only the comparer of the struct considers equal, the map keeps the first one
+    /// stays: of the keys that only the comparer of the struct considers equal, the map keeps the first one
     /// in the order of enumeration with the value of the last one.
     /// </remarks>
     [<CompiledName "OfSeq">]
@@ -178,7 +175,7 @@ type CustomComparersFrozenMap<'Key, 'Value when 'Key : not null> =
     /// <returns>The frozen map of the bindings.</returns>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/> or a default flat list.</exception>
     /// <remarks>
-    /// O(n). A later binding of a key replaces the value of an earlier one, whose key stays (ADR 0001, D14).
+    /// O(n). A later binding of a key replaces the value of an earlier one, whose key stays.
     /// </remarks>
     [<CompiledName "OfSeq">]
     member ofSeq : elements : seq<'Key * 'Value> -> FrozenMap<'Key, 'Value>
@@ -190,7 +187,7 @@ type CustomComparersFrozenMap<'Key, 'Value when 'Key : not null> =
     /// <returns>The frozen map of the bindings.</returns>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/> or a default flat list.</exception>
     /// <remarks>
-    /// O(n). A later binding of a key replaces the value of an earlier one, whose key stays (ADR 0001, D14).
+    /// O(n). A later binding of a key replaces the value of an earlier one, whose key stays.
     /// </remarks>
     [<CompiledName "OfSeq">]
     member ofSeq : elements : seq<struct ('Key * 'Value)> -> FrozenMap<'Key, 'Value>
@@ -209,7 +206,7 @@ type CustomComparersFrozenMap<'Key, 'Value when 'Key : not null> =
     /// <remarks>
     /// O(n). The member wraps
     /// <see cref="M:System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Collections.Generic.IEqualityComparer{``1})"/>,
-    /// which rejects every repeated key (ADR 0001, D14).
+    /// which rejects every repeated key.
     /// </remarks>
     [<CompiledName "OfSeqBy">]
     member ofSeqBy : projection : ('Value -> 'Key) -> source : seq<'Value> -> FrozenMap<'Key, 'Value>
@@ -221,7 +218,7 @@ type CustomComparersFrozenMap<'Key, 'Value when 'Key : not null> =
     /// <returns>The frozen map of the bindings.</returns>
     /// <remarks>
     /// O(n). The member is <c>ofReadOnlySpan</c> for a <see cref="T:System.Span`1"/>. A repeated key never throws. A later
-    /// binding of a key replaces the value of an earlier one, whose key stays (ADR 0001, D14).
+    /// binding of a key replaces the value of an earlier one, whose key stays.
     /// </remarks>
     [<CompiledName "OfSpan">]
     member ofSpan : span : Span<KeyValuePair<'Key, 'Value>> -> FrozenMap<'Key, 'Value>
@@ -236,12 +233,10 @@ type CustomComparersFrozenMap<'Key, 'Value when 'Key : not null> =
 
     // ---- Properties ----
 
-    /// <summary>
-    /// The equality comparer of the keys.
-    /// </summary>
+    /// <summary>The equality comparer of the keys.</summary>
     /// <remarks>
     /// O(1). The default value of the struct holds no comparer and returns
     /// <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>, the comparer that the BCL takes for a
-    /// <see langword="null"/> comparer (ADR 0001, D14).
+    /// <see langword="null"/> comparer.
     /// </remarks>
     member KeyComparer : IEqualityComparer<'Key>
