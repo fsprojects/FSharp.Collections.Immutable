@@ -206,6 +206,7 @@ type SortedSetComputationExpressionTests () =
 
     /// The places of yield! of another body, as the rows of their test.
     static member Bodies = bodies.Keys
+
     /// The names of the expressions that reject their input, as rows.
     static member Rejections = rejections.Keys
 
@@ -232,7 +233,11 @@ type SortedSetComputationExpressionTests () =
     [<TestMethod>]
     member _.``what yield! gets holds the elements that were added before`` () =
         let counts = ResizeArray<int>()
-        let probe (collected : SortedSet<int>.Builder) = counts.Add collected.Count
+        let targets = ResizeArray<SortedSet<int>.Builder>()
+
+        let probe (collected : SortedSet<int>.Builder) =
+            counts.Add collected.Count
+            targets.Add collected
 
         let result = sortedSet {
             yield! probe
@@ -244,6 +249,8 @@ type SortedSetComputationExpressionTests () =
         }
 
         CollectionAssert.AreEqual ([| 0; 2; 5 |], counts.ToArray (), "each part must receive what the parts before it filled")
+        Assert.AreSame (targets[0], targets[1], "the second probe must get the instance that the first one got")
+        Assert.AreSame (targets[0], targets[2], "the third probe must get the instance that the first one got")
         CollectionAssert.AreEqual (
             [| 1; 2; 3; 4; 5 |],
             SortedSet.toArray result |> Array.sort,
