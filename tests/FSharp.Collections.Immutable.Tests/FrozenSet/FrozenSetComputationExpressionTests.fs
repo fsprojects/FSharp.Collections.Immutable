@@ -371,20 +371,24 @@ type FrozenSetComputationExpressionTests () =
     [<TestMethod>]
     member _.``try finally runs the compensation`` () =
         let mutable compensated = false
+        let mutable compensatedInBody = false
 
         let set = frozenSet {
             try
                 yield 1
+                compensatedInBody <- compensated
             finally
                 compensated <- true
         }
 
+        Assert.IsFalse (compensatedInBody, "frozenSet must not run the compensation of try finally before the end of the body")
         Assert.IsTrue (compensated, "frozenSet must run the compensation of try finally")
         CollectionAssert.AreEqual ([| 1 |], sorted set, "frozenSet must keep the elements of the body of try finally")
 
     [<TestMethod>]
     member _.``use disposes the resource after the body`` () =
         let mutable disposed = false
+        let mutable disposedInBody = false
 
         let set = frozenSet {
             use _resource = {
@@ -393,8 +397,10 @@ type FrozenSetComputationExpressionTests () =
             }
 
             yield 1
+            disposedInBody <- disposed
         }
 
+        Assert.IsFalse (disposedInBody, "frozenSet must not dispose the resource of use before the end of the body")
         Assert.IsTrue (disposed, "frozenSet must dispose the resource of use")
         CollectionAssert.AreEqual ([| 1 |], sorted set, "frozenSet must keep the elements of the body of use")
 
