@@ -829,19 +829,17 @@ type StackTests () =
     member _.``the functions of two stacks walk the common prefix before they throw, as List does`` (name : string) =
         let struct (oracle, actual) = commonPrefixWalks[name]
 
-        let walk (run : (int -> int -> unit) -> unit) =
+        let walk (run : (int -> int -> unit) -> unit) (message : string) =
             let visited = ResizeArray<struct (int * int)>()
 
-            try
-                run (fun a b -> visited.Add (struct (a, b)))
-            with :? ArgumentException ->
-                ()
+            Assert.ThrowsExactly<ArgumentException>(Action (fun () -> run (fun a b -> visited.Add (struct (a, b)))), message)
+            |> ignore
 
             visited.ToArray ()
 
         CollectionAssert.AreEqual (
-            walk oracle,
-            walk actual,
+            walk oracle $"List.%s{name} must throw for lists of different lengths",
+            walk actual $"Stack.%s{name} must throw for stacks of different lengths",
             $"Stack.%s{name} must call its function for the pairs that List calls it for"
         )
 
