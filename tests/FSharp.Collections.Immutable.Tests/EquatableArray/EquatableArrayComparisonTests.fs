@@ -49,7 +49,7 @@ type EquatableArrayComparisonTests () =
 
     [<TestMethod; DataRow "tr-TR"; DataRow "en-US"; DataRow "de-DE"; DataRow "invariant">]
     member _.``strings compare ordinally in every culture`` (culture : string) =
-        // Comparer<string>.Default would put "a" before "B" and order "i" and "ı" by culture (ADR 0002 §3)
+        // Comparer<string>.Default would put "a" before "B" and order "i" and "ı" by culture
         let info =
             if culture = "invariant" then
                 CultureInfo.InvariantCulture
@@ -82,7 +82,7 @@ type EquatableArrayComparisonTests () =
 
     [<TestMethod>]
     member _.``NaN comes before every number, unlike in F# lists`` () =
-        // Pinned on purpose: the comparison operators follow CompareTo, which orders NaN first (ADR 0002 §2)
+        // Pinned on purpose: the comparison operators follow CompareTo, which orders NaN first
         Assert.IsTrue (ea [| nan |] < ea [| 1.0 |], "EquatableArray orders NaN before every number")
         Assert.IsFalse ([ nan ] < [ 1.0 ], "the F# list operators treat NaN as unordered")
         Assert.AreEqual (0, compare (ea [| nan |]) (ea [| nan |]), "NaN must compare equal to NaN")
@@ -113,7 +113,7 @@ type EquatableArrayComparisonTests () =
     [<TestMethod>]
     member _.``ImmutableArray elements of different lengths throw ArgumentException`` () =
         // The element comparison is the F# comparison of the element type; for ImmutableArray it throws on different
-        // lengths, and EquatableArray passes that on (ADR 0002 §2)
+        // lengths, and EquatableArray passes that on
         Assert.ThrowsExactly<ArgumentException>(
             (fun () ->
                 compare (ea [| ImmutableArray.Create 1 |]) (ea [| ImmutableArray.Create (1, 2) |])

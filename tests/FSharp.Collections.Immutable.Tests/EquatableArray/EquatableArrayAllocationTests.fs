@@ -1,7 +1,7 @@
 namespace FSharp.Collections.Immutable.Tests
 
 // Release only: a Debug build does not optimize F# equality and the loops that these tests measure, so their counts
-// would not show the costs of ADR 0002 §3. CI runs both configurations.
+// would not show the costs of the optimized code. CI runs both configurations.
 #if !DEBUG
 
 open System
@@ -40,7 +40,7 @@ type EquatableArrayAllocationTests () =
         )
 
     [<TestMethod>]
-    member _.``F# equality allocates nothing for the elements of ADR 0002 §3`` () =
+    member _.``F# equality allocates nothing for int, string, union, struct tuple and struct record elements`` () =
         let leftInts, rightInts = pair id
         let leftStrings, rightStrings = pair string
         let leftUnions, rightUnions = pair Leaf

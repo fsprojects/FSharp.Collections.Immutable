@@ -83,7 +83,7 @@ type EquatableArrayEqualityTests () =
 
     [<TestMethod>]
     member _.``NaN elements are equal, unlike in F# lists`` () =
-        // Pinned on purpose: the elements are compared with EqualityComparer.Default, where NaN equals NaN (ADR 0002 §2)
+        // Pinned on purpose: the elements are compared with EqualityComparer.Default, where NaN equals NaN
         Assert.IsTrue ((ea [| nan |] = ea [| nan |]), "EquatableArray compares NaN elements with Double.Equals")
         Assert.IsFalse (([ nan ] = [ nan ]), "an F# list compares NaN elements with F# equality, where NaN is not equal to NaN")
 

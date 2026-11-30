@@ -6,8 +6,8 @@ open System.Text.Json
 open Microsoft.VisualStudio.TestTools.UnitTesting
 open FSharp.Collections.Immutable
 
-/// Decision 2 of ADR 0002: the default value is the empty array, and the default state of ImmutableArray is never
-/// observable. Unchecked.defaultof, Array.zeroCreate and a missing JSON member produce the default value.
+/// The default value is the empty array, and the default state of ImmutableArray is never observable.
+/// Unchecked.defaultof, Array.zeroCreate and a missing JSON member produce the default value.
 [<TestClass; EquatableArrayTestCategory; DefaultValueTestCategory>]
 type EquatableArrayDefaultValueTests () =
 
