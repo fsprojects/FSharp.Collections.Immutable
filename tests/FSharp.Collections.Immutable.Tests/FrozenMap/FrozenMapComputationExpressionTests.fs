@@ -120,6 +120,121 @@ type FrozenMapComputationExpressionTests () =
                         |> ignore)
         |]
 
+    /// The bindings of a map of integer keys, sorted by key.
+    static let sortedBindings (table : FrozenMap<int, string>) =
+        FrozenMap.toArray table
+        |> Array.sortBy (fun (struct (key, _)) -> key)
+
+    /// The sources of yield! and for that the compiler does not see as a sequence, an array or a frozen map, by the construct and
+    /// the shape of the source, with the bindings that the expression sets. The rows of the test are the names: a function
+    /// has no readable name in a row.
+    static let spanSources : Map<string, struct (struct (int * string) array * (unit -> FrozenMap<int, string>))> =
+        let structs = [| struct (1, "a"); struct (2, "b"); struct (3, "c") |]
+        let pairs =
+            structs
+            |> Array.map (fun (struct (key, value)) -> KeyValuePair (key, value))
+        let lastTwo = [| struct (2, "b"); struct (3, "c") |]
+
+        Map.ofArray [|
+            "yield! of a span of struct pairs", struct (lastTwo, (fun () -> frozenMap { yield! structs.AsSpan (1, 2) }))
+            "yield! of a read-only span of struct pairs",
+            struct (lastTwo, (fun () -> frozenMap { yield! ReadOnlySpan<struct (int * string)>(structs, 1, 2) }))
+            "yield! of a memory of struct pairs", struct (lastTwo, (fun () -> frozenMap { yield! structs.AsMemory (1, 2) }))
+            "yield! of a read-only memory of struct pairs",
+            struct (lastTwo, (fun () -> frozenMap { yield! ReadOnlyMemory<struct (int * string)>(structs, 1, 2) }))
+            "yield! of a span of key/value pairs", struct (lastTwo, (fun () -> frozenMap { yield! pairs.AsSpan (1, 2) }))
+            "yield! of a read-only span of key/value pairs",
+            struct (lastTwo, (fun () -> frozenMap { yield! ReadOnlySpan<KeyValuePair<int, string>>(pairs, 1, 2) }))
+            "yield! of a memory of key/value pairs", struct (lastTwo, (fun () -> frozenMap { yield! pairs.AsMemory (1, 2) }))
+            "yield! of a read-only memory of key/value pairs",
+            struct (lastTwo, (fun () -> frozenMap { yield! ReadOnlyMemory<KeyValuePair<int, string>>(pairs, 1, 2) }))
+            "yield! of an empty span of struct pairs",
+            struct ([||], (fun () -> frozenMap { yield! Span<struct (int * string)>.Empty }))
+            "yield! of an empty memory of key/value pairs",
+            struct ([||], (fun () -> frozenMap { yield! Memory<KeyValuePair<int, string>>.Empty }))
+            "for over a span",
+            struct (lastTwo,
+                    (fun () -> frozenMap {
+                        for struct (key, value) in structs.AsSpan (1, 2) do
+                            yield struct (key, value)
+                    }))
+            "for over a read-only span",
+            struct (lastTwo,
+                    (fun () -> frozenMap {
+                        for struct (key, value) in ReadOnlySpan<struct (int * string)>(structs, 1, 2) do
+                            yield struct (key, value)
+                    }))
+            "for over a memory",
+            struct (lastTwo,
+                    (fun () -> frozenMap {
+                        for pair in pairs.AsMemory (1, 2) do
+                            yield pair
+                    }))
+            "for over a read-only memory",
+            struct (lastTwo,
+                    (fun () -> frozenMap {
+                        for pair in ReadOnlyMemory<KeyValuePair<int, string>>(pairs, 1, 2) do
+                            yield pair
+                    }))
+            "yield! of a memory between other bindings",
+            struct ([| struct (0, "z"); struct (2, "b"); struct (3, "c"); struct (9, "y") |],
+                    (fun () -> frozenMap {
+                        yield struct (0, "z")
+                        yield! structs.AsMemory (1, 2)
+                        yield struct (9, "y")
+                    }))
+            "yield! of a span between other bindings",
+            struct ([| struct (0, "z"); struct (2, "b"); struct (3, "c"); struct (9, "y") |],
+                    (fun () -> frozenMap {
+                        yield struct (0, "z")
+                        yield! structs.AsSpan (1, 2)
+                        yield struct (9, "y")
+                    }))
+        |]
+
+    /// The expressions that add the body of another expression, by the place of yield!, with the bindings of the result. A
+    /// body is a function of what the expression collects in: it sets its bindings beside the ones that are there already.
+    static let bodies : Map<string, struct (struct (int * string) array * (unit -> FrozenMap<int, string>))> =
+        let ce = FrozenMapCE<int>()
+        let body = ce.YieldFrom [| struct (10, "x"); struct (11, "y") |]
+
+        Map.ofArray [|
+            "alone", struct ([| struct (10, "x"); struct (11, "y") |], (fun () -> frozenMap { yield! body }))
+            "between two bindings",
+            struct ([| struct (1, "a"); struct (2, "b"); struct (10, "x"); struct (11, "y") |],
+                    (fun () -> frozenMap {
+                        yield struct (1, "a")
+                        yield! body
+                        yield struct (2, "b")
+                    }))
+            "in the branch of a condition",
+            struct ([| struct (5, "e"); struct (10, "x"); struct (11, "y") |],
+                    (fun () -> frozenMap {
+                        yield struct (5, "e")
+
+                        if true then
+                            yield! body
+                    }))
+            "in try with, before another binding",
+            struct ([| struct (1, "a"); struct (2, "b"); struct (10, "x"); struct (11, "y") |],
+                    (fun () -> frozenMap {
+                        yield struct (1, "a")
+
+                        try
+                            yield! body
+                        with _ ->
+                            yield struct (-1, "n")
+
+                        yield struct (2, "b")
+                    }))
+        |]
+
+    /// The sources that are not a sequence for the compiler, as the rows of their test.
+    static member SpanSources = spanSources.Keys
+
+    /// The places of yield! of another body, as the rows of their test.
+    static member Bodies = bodies.Keys
+
     /// The names of the members that set a binding, as the rows of the test of the keys that the default comparer finds
     /// equal.
     static member EqualKeyExpressions = equalKeyExpressions.Keys
@@ -132,6 +247,39 @@ type FrozenMapComputationExpressionTests () =
 
     /// The names of the expressions that take an array or a frozen map and are given a null one, as the rows of their test.
     static member NullCollectionExpressions = nullCollectionExpressions.Keys
+
+    [<TestMethod; DynamicData(nameof FrozenMapComputationExpressionTests.SpanSources)>]
+    member _.``yield! and for take spans and memories`` (name : string) =
+        let struct (expected, expression) = spanSources[name]
+
+        CollectionAssert.AreEqual (expected, sortedBindings (expression ()), $"frozenMap must set the bindings with %s{name}")
+
+    [<TestMethod; DynamicData(nameof FrozenMapComputationExpressionTests.Bodies)>]
+    member _.``yield! of another body adds to the bindings that the expression has`` (place : string) =
+        let struct (expected, expression) = bodies[place]
+
+        CollectionAssert.AreEqual (
+            expected,
+            sortedBindings (expression ()),
+            $"yield! of another body %s{place} must keep the bindings of the expression"
+        )
+
+    [<TestMethod>]
+    member _.``what yield! gets holds the bindings that were set before`` () =
+        let counts = ResizeArray<int>()
+        let probe (collected : Dictionary<int, string>) = counts.Add collected.Count
+
+        let table = frozenMap {
+            yield! probe
+            yield struct (1, "a")
+            yield struct (2, "b")
+            yield! probe
+            yield! [| struct (3, "c"); struct (4, "d") |]
+            yield! probe
+        }
+
+        CollectionAssert.AreEqual ([| 0; 2; 4 |], counts.ToArray (), "each part must receive what the parts before it filled")
+        Assert.HasCount (4, sortedBindings table, "the parts must not replace the bindings")
 
     [<TestMethod>]
     member _.``an expression without bindings is empty`` () =
@@ -178,8 +326,8 @@ type FrozenMapComputationExpressionTests () =
     member _.``a key that the default comparer finds equal keeps the earlier key and takes the later value``
         (expression : string)
         =
-        // The indexer of the dictionary keeps the earlier key and replaces the value, and ToFrozenDictionary freezes both
-        // (ADR 0001, D14); the copies are equal in the default comparer and tell the two keys apart
+        // The indexer of the dictionary keeps the earlier key and replaces the value, and ToFrozenDictionary freezes both;
+        // the copies are equal in the default comparer and tell the two keys apart
         let firstKey = MapInputs.Copy "one"
         let value = MapInputs.Copy "dos"
         let table = equalKeyExpressions[expression] firstKey (MapInputs.Copy "one") value
