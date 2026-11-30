@@ -1315,10 +1315,10 @@ val zip3 :
 /// <remarks>O(n).</remarks>
 [<CompiledName "Average">]
 val inline average :
-    list : IndexedList< ^T > -> ^T
-        when ^T : (static member (+) : ^T * ^T -> ^T)
-        and ^T : (static member DivideByInt : ^T * int -> ^T)
-        and ^T : (static member Zero : ^T)
+    list : IndexedList<'T> -> 'T
+        when 'T : (static member (+) : 'T * 'T -> 'T)
+        and 'T : (static member DivideByInt : 'T * int -> 'T)
+        and 'T : (static member Zero : 'T)
 
 /// <summary>
 /// Returns the average of the results of a function applied to each element.
@@ -1330,10 +1330,10 @@ val inline average :
 /// <remarks>O(n).</remarks>
 [<CompiledName "AverageBy">]
 val inline averageBy :
-    projection : ('T -> ^U) -> list : IndexedList<'T> -> ^U
-        when ^U : (static member (+) : ^U * ^U -> ^U)
-        and ^U : (static member DivideByInt : ^U * int -> ^U)
-        and ^U : (static member Zero : ^U)
+    projection : ('T -> 'U) -> list : IndexedList<'T> -> 'U
+        when 'U : (static member (+) : 'U * 'U -> 'U)
+        and 'U : (static member DivideByInt : 'U * int -> 'U)
+        and 'U : (static member Zero : 'U)
 
 /// <summary>
 /// Compares two indexed lists element by element with a comparer.
@@ -1566,7 +1566,7 @@ val scanBack : folder : ('T -> 'State -> 'State) -> list : IndexedList<'T> -> st
 /// <returns>The sum; zero for an empty indexed list.</returns>
 /// <remarks>O(n).</remarks>
 [<CompiledName "Sum">]
-val inline sum : list : IndexedList< ^T > -> ^T when ^T : (static member (+) : ^T * ^T -> ^T) and ^T : (static member Zero : ^T)
+val inline sum : list : IndexedList<'T> -> 'T when 'T : (static member (+) : 'T * 'T -> 'T) and 'T : (static member Zero : 'T)
 
 /// <summary>
 /// Returns the sum of the results of a function applied to each element.
@@ -1577,8 +1577,8 @@ val inline sum : list : IndexedList< ^T > -> ^T when ^T : (static member (+) : ^
 /// <remarks>O(n).</remarks>
 [<CompiledName "SumBy">]
 val inline sumBy :
-    projection : ('T -> ^U) -> list : IndexedList<'T> -> ^U
-        when ^U : (static member (+) : ^U * ^U -> ^U) and ^U : (static member Zero : ^U)
+    projection : ('T -> 'U) -> list : IndexedList<'T> -> 'U
+        when 'U : (static member (+) : 'U * 'U -> 'U) and 'U : (static member Zero : 'U)
 
 // ---- Partitioning and grouping ----
 
