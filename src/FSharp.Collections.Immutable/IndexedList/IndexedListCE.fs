@@ -13,7 +13,7 @@ type IndexedListCE () =
     member inline _.Yield (item : 'T) : IndexedListBuffer<'T> = fun builder -> builder.Add item
 
     member inline _.YieldFrom (items : seq<'T>) : IndexedListBuffer<'T> =
-        // A default flat list given as a sequence is a null input, as in IndexedList.ofSeq (ADR 0001, D6)
+        // A default flat list given as a sequence is a null input, as in IndexedList.ofSeq
         checkNotNullOrDefaultSeq (nameof items) items
         fun builder -> builder.AddRange items
 

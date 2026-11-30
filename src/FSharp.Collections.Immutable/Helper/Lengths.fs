@@ -1,7 +1,7 @@
 /// <summary>
 /// The lengths of the queues and the stacks, <see cref="T:System.Collections.Immutable.IImmutableQueue`1"/> and
 /// <see cref="T:System.Collections.Immutable.IImmutableStack`1"/>, which do not store their length, counted only as far as
-/// a caller needs them (ADR 0001, D5 and D6).
+/// a caller needs them.
 /// </summary>
 /// <remarks>
 /// <para>

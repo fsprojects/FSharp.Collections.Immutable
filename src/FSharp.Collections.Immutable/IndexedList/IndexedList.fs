@@ -8,7 +8,7 @@ open System.Linq
 
 // The functions call a member of ImmutableList where it has the semantics of the List function, and otherwise take a
 // snapshot of the elements in an array, apply an Array function or a shared algorithm and build a new tree from the fresh
-// result (ADR 0001, D5). The checks of ListChecks throw what the List functions throw (D6).
+// result. The checks of ListChecks throw what the List functions throw.
 
 /// An indexed list of the elements of a fresh array that nobody changes any more; the tree copies the elements.
 let inline private ofFreshArray (array : 'T array) = ImmutableList.CreateRange array
@@ -42,7 +42,7 @@ let private firstChoice (chooser : 'T -> 'U voption) (list : IndexedList<'T>) =
         enumerator.Dispose ()
 
 /// A range of an indexed list sorted stably: the range is sorted in a copy, with LINQ, which sorts stably, and put back
-/// in place of the range. ImmutableList.Sort(Int32, Int32, IComparer) is not stable (ADR 0001, D5).
+/// in place of the range. ImmutableList.Sort(Int32, Int32, IComparer) is not stable.
 let private sortRangeStably (comparer : IComparer<'T>) index count (list : IndexedList<'T>) =
     checkNotNull (nameof list) list
     ListRanges.forward (nameof index) index (nameof count) count (nameof count) list.Count
@@ -77,7 +77,7 @@ let ofArray (array : 'T array) =
 
 [<CompiledName "OfList">]
 let ofList (list : 'T list) =
-    // The BCL reports a null list under the name of its own parameter, items; the name is the parameter's here (D6)
+    // The BCL reports a null list under the name of its own parameter, items; the name is the parameter's here
     checkNotNull (nameof list) list
     ImmutableList.CreateRange list
 
@@ -86,7 +86,7 @@ let ofReadOnlySpan (span : ReadOnlySpan<'T>) = ImmutableList.Create<'T> span
 
 [<CompiledName "OfSeq">]
 let ofSeq (source : seq<'T>) =
-    // A default flat list given as a sequence is a null input; the BCL would fail while it enumerates it (ADR 0001, D6)
+    // A default flat list given as a sequence is a null input; the BCL would fail while it enumerates it
     checkNotNullOrDefaultSeq (nameof source) source
     ImmutableList.CreateRange source
 
@@ -290,7 +290,7 @@ let exists (predicate : 'T -> bool) (list : IndexedList<'T>) =
 // the elements up to the pair that decides. ListArrays copies both lists first, which takes O(n) when the first pair
 // decides (about 4 ms and 800 KB against 0.006 ms and nothing for two lists of 100 000 integers), and an enumerator
 // reached through an interface takes more than twice as long as the copy on a walk to the end, so the struct
-// enumerators of the lists are used here. The lengths are checked as ListArrays checks them (ADR 0001, D6).
+// enumerators of the lists are used here. The lengths are checked as ListArrays checks them.
 
 [<CompiledName "Exists2">]
 let exists2 predicate (list1 : IndexedList<'T1>) (list2 : IndexedList<'T2>) =
@@ -552,7 +552,7 @@ let concat (lists : seq<IndexedList<'T>>) =
     let collector = Collectors.ListCollector<'T>()
 
     for list in lists do
-        // A null element is a null input, as a default element is for FlatList.concat (ADR 0001, D6)
+        // A null element is a null input, as a default element is for FlatList.concat
         checkNotNull (nameof lists) list
         collector.Add list
 
@@ -705,7 +705,7 @@ let rev (list : IndexedList<'T>) =
     // of the library take O(n log n) time, so the copy stays: measure again when the library targets net12.0.
 
     // A copy reversed in place and a new balanced tree are about 8 times faster than ImmutableList.Reverse at 100 000
-    // integers (about 3 ms against 23 ms), and the copy is the only extra allocation (ADR 0001, D5); the copy is fresh,
+    // integers (about 3 ms against 23 ms), and the copy is the only extra allocation; the copy is fresh,
     // so nobody else sees it change
     let array = Snapshot.ofSeq (nameof list) list
     Array.Reverse array
@@ -1223,10 +1223,10 @@ let truncate count (list : IndexedList<'T>) =
 
 // ---- Sorting ----
 
-// The sorts are stable, as the sorts of List are, and ImmutableList.Sort is not (ADR 0001, D5). The functions that compare
+// The sorts are stable, as the sorts of List are, and ImmutableList.Sort is not. The functions that compare
 // the elements, or that call the projection in the comparison as List.sortByDescending does, sort with the Seq functions
 // of FSharp.Core, which share the stable sort of List: the same comparisons run in Array.Sort, which wraps the exception
-// of a comparison in an InvalidOperationException (D6). Seq.sortDescending and Seq.sortByDescending are inline and box the
+// of a comparison in an InvalidOperationException. Seq.sortDescending and Seq.sortByDescending are inline and box the
 // elements in every comparison once they are compiled into a generic function, so the two descending sorts call
 // Seq.sortWith through DescendingSorts, with the cached comparer. sortBy and sortWithComparer sort with LINQ, which
 // computes the keys first, as List.sortBy does, and wraps the exception of a comparison as Array.Sort does. A list of one
@@ -1395,7 +1395,7 @@ let blit (source : IndexedList<'T>) sourceIndex (target : 'T array) targetIndex 
     checkNotNull (nameof source) source
     checkNotNull (nameof target) target
 
-    // The checks of ImmutableList.CopyTo, with the names of the parameters of this function (ADR 0001, D6)
+    // The checks of ImmutableList.CopyTo, with the names of the parameters of this function
     ListRanges.blit
         (nameof sourceIndex)
         sourceIndex

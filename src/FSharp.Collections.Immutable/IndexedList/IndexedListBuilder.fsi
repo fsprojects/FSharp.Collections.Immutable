@@ -76,7 +76,7 @@ val binarySearch : value : 'T -> builder : IndexedList<'T>.Builder -> int when '
 /// </para>
 /// <para>
 /// That member does not check that the range lies in the builder, although its documentation says that it throws
-/// <see cref="T:System.ArgumentException"/>. The function throws, as the documentation says (ADR 0001, D14).
+/// <see cref="T:System.ArgumentException"/>. The function throws, as the documentation says.
 /// </para>
 /// </remarks>
 [<CompiledName "BinarySearchRangeWithComparer">]
@@ -191,7 +191,7 @@ val lastIndexOf : value : 'T -> builder : IndexedList<'T>.Builder -> int
 /// <para>
 /// That member accepts a last element at or after the length and answers with an index that does not belong to the equal
 /// element, and it throws a plain <see cref="T:System.ArgumentException"/> for a range that starts before the first
-/// element. The function throws <see cref="T:System.ArgumentOutOfRangeException"/> for both (ADR 0001, D14).
+/// element. The function throws <see cref="T:System.ArgumentOutOfRangeException"/> for both.
 /// </para>
 /// </remarks>
 [<CompiledName "LastIndexOfRange">]
@@ -220,7 +220,7 @@ val lastIndexOfRange : startIndex : int -> count : int -> value : 'T -> builder 
 /// <para>
 /// That member accepts a last element at or after the length and answers with an index that does not belong to the equal
 /// element, and it throws a plain <see cref="T:System.ArgumentException"/> for a range that starts before the first
-/// element. The function throws <see cref="T:System.ArgumentOutOfRangeException"/> for both (ADR 0001, D14).
+/// element. The function throws <see cref="T:System.ArgumentOutOfRangeException"/> for both.
 /// </para>
 /// </remarks>
 [<CompiledName "LastIndexOfRangeWith">]
@@ -259,9 +259,7 @@ val clear : builder : IndexedList<'T>.Builder -> IndexedList<'T>.Builder
 [<CompiledName "InsertAt">]
 val insertAt : index : int -> value : 'T -> builder : IndexedList<'T>.Builder -> IndexedList<'T>.Builder
 
-/// <summary>
-/// Inserts values at an index.
-/// </summary>
+/// <summary>Inserts values at an index.</summary>
 /// <param name="index">The index of the first inserted value, from 0 to the count.</param>
 /// <param name="values">The values to insert.</param>
 /// <param name="builder">The builder.</param>
@@ -285,9 +283,7 @@ val insertManyAt : index : int -> values : seq<'T> -> builder : IndexedList<'T>.
 [<CompiledName "Remove">]
 val remove : value : 'T -> builder : IndexedList<'T>.Builder -> bool
 
-/// <summary>
-/// Removes the elements that satisfy a predicate.
-/// </summary>
+/// <summary>Removes the elements that satisfy a predicate.</summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="builder">The builder.</param>
 /// <returns>The same builder.</returns>
@@ -323,9 +319,7 @@ val removeAt : index : int -> builder : IndexedList<'T>.Builder -> IndexedList<'
 [<CompiledName "RemoveMany">]
 val removeMany : items : seq<'T> -> builder : IndexedList<'T>.Builder -> IndexedList<'T>.Builder
 
-/// <summary>
-/// Removes a range of elements.
-/// </summary>
+/// <summary>Removes a range of elements.</summary>
 /// <param name="index">The index of the first removed element.</param>
 /// <param name="count">The number of removed elements.</param>
 /// <param name="builder">The builder.</param>
@@ -422,9 +416,7 @@ val replaceWith :
 [<CompiledName "Reverse">]
 val rev : builder : IndexedList<'T>.Builder -> IndexedList<'T>.Builder
 
-/// <summary>
-/// Reverses the order of the elements of a range.
-/// </summary>
+/// <summary>Reverses the order of the elements of a range.</summary>
 /// <param name="index">The index of the first element of the range.</param>
 /// <param name="count">The number of elements of the range.</param>
 /// <param name="builder">The builder.</param>
@@ -451,9 +443,7 @@ val updateAt : index : int -> value : 'T -> builder : IndexedList<'T>.Builder ->
 
 // ---- Sorting ----
 
-/// <summary>
-/// Sorts the elements in the order of F# generic comparison.
-/// </summary>
+/// <summary>Sorts the elements in the order of F# generic comparison.</summary>
 /// <param name="builder">The builder.</param>
 /// <returns>The same builder.</returns>
 /// <remarks>
@@ -484,9 +474,7 @@ val sort : builder : IndexedList<'T>.Builder -> IndexedList<'T>.Builder when 'T 
 [<CompiledName "SortRange">]
 val sortRange : index : int -> count : int -> builder : IndexedList<'T>.Builder -> IndexedList<'T>.Builder when 'T : comparison
 
-/// <summary>
-/// Sorts a range of the elements with a comparison function.
-/// </summary>
+/// <summary>Sorts a range of the elements with a comparison function.</summary>
 /// <param name="comparison">The function that compares two elements.</param>
 /// <param name="index">The index of the first element of the range.</param>
 /// <param name="count">The number of elements of the range.</param>
@@ -505,9 +493,7 @@ val sortRange : index : int -> count : int -> builder : IndexedList<'T>.Builder 
 val sortRangeWith :
     comparison : ('T -> 'T -> int) -> index : int -> count : int -> builder : IndexedList<'T>.Builder -> IndexedList<'T>.Builder
 
-/// <summary>
-/// Sorts a range of the elements with a comparer.
-/// </summary>
+/// <summary>Sorts a range of the elements with a comparer.</summary>
 /// <param name="comparer">The comparer.</param>
 /// <param name="index">The index of the first element of the range.</param>
 /// <param name="count">The number of elements of the range.</param>
@@ -526,9 +512,7 @@ val sortRangeWith :
 val sortRangeWithComparer :
     comparer : IComparer<'T> -> index : int -> count : int -> builder : IndexedList<'T>.Builder -> IndexedList<'T>.Builder
 
-/// <summary>
-/// Sorts the elements with a comparison function.
-/// </summary>
+/// <summary>Sorts the elements with a comparison function.</summary>
 /// <param name="comparer">The function that compares two elements.</param>
 /// <param name="builder">The builder.</param>
 /// <returns>The same builder.</returns>
@@ -538,9 +522,7 @@ val sortRangeWithComparer :
 [<CompiledName "SortWith">]
 val sortWith : comparer : ('T -> 'T -> int) -> builder : IndexedList<'T>.Builder -> IndexedList<'T>.Builder
 
-/// <summary>
-/// Sorts the elements with a comparer.
-/// </summary>
+/// <summary>Sorts the elements with a comparer.</summary>
 /// <param name="comparer">The comparer.</param>
 /// <param name="builder">The builder.</param>
 /// <returns>The same builder.</returns>
@@ -552,9 +534,7 @@ val sortWithComparer : comparer : IComparer<'T> -> builder : IndexedList<'T>.Bui
 
 // ---- Conversion ----
 
-/// <summary>
-/// Copies a range of the elements of the builder into an array.
-/// </summary>
+/// <summary>Copies a range of the elements of the builder into an array.</summary>
 /// <param name="source">The builder.</param>
 /// <param name="sourceIndex">The index of the first copied element in the builder.</param>
 /// <param name="target">The array to copy into.</param>

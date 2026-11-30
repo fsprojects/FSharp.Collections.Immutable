@@ -7,12 +7,10 @@ open System
 /// </summary>
 type IndexedListBuffer<'T> = IndexedList<'T>.Builder -> unit
 
-/// <summary>
-/// The builder of the <c>indexedList { }</c> computation expression.
-/// </summary>
+/// <summary>The builder of the <c>indexedList { }</c> computation expression.</summary>
 /// <remarks>
 /// The expression collects its elements in an <see cref="T:System.Collections.Immutable.ImmutableList`1.Builder"/> and
-/// returns its tree without a copy (ADR 0001, D7).
+/// returns its tree without a copy.
 /// </remarks>
 [<Sealed>]
 type IndexedListCE =

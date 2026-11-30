@@ -5,7 +5,7 @@
 /// <para>
 /// The module mirrors <see cref="T:Microsoft.FSharp.Collections.ListModule"/> as
 /// <see cref="T:FSharp.Collections.Immutable.IndexedList"/> does: each function has the semantics, the parameter names,
-/// the argument checks and the exceptions of the function with the same name in that module (ADR 0001), and its sorting
+/// the argument checks and the exceptions of the function with the same name in that module, and its sorting
 /// functions are stable. The module has no creation and no builder functions, because an interface cannot create a list.
 /// </para>
 /// <para>
@@ -87,9 +87,7 @@ val item : index : int -> list : IIndexedList<'T> -> 'T
 [<CompiledName "Last">]
 val last : list : IIndexedList<'T> -> 'T
 
-/// <summary>
-/// Returns the list without its first element.
-/// </summary>
+/// <summary>Returns the list without its first element.</summary>
 /// <param name="list">The input list.</param>
 /// <returns>The elements after the first one, in a list of the implementation of the input.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the list is empty.</exception>
@@ -100,75 +98,71 @@ val last : list : IIndexedList<'T> -> 'T
 val tail : list : IIndexedList<'T> -> IIndexedList<'T>
 
 /// <summary>
-/// Returns the only element of the list, or <c>ValueNone</c> when it does not have exactly one element.
+/// Returns the only element of the list, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when it
+/// does not have exactly one element.
 /// </summary>
 /// <param name="list">The input list.</param>
-/// <returns>The only element, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(1).
-/// </remarks>
+/// <returns>The only element, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
+/// <remarks>O(1).</remarks>
 [<CompiledName "TryExactlyOne">]
 val tryExactlyOne : list : IIndexedList<'T> -> 'T voption
 
 /// <summary>
-/// Returns the first element of the list, or <c>ValueNone</c> when it is empty.
+/// Returns the first element of the list, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when it is
+/// empty.
 /// </summary>
 /// <param name="list">The input list.</param>
-/// <returns>The first element, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(log n).
-/// </remarks>
+/// <returns>The first element, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
+/// <remarks>O(log n).</remarks>
 [<CompiledName "TryHead">]
 val tryHead : list : IIndexedList<'T> -> 'T voption
 
 /// <summary>
-/// Returns the element at an index, or <c>ValueNone</c> when the index is out of range.
+/// Returns the element at an index, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when the index
+/// is out of range.
 /// </summary>
 /// <param name="index">The index of the element.</param>
 /// <param name="list">The input list.</param>
-/// <returns>The element at the index, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(log n).
-/// </remarks>
+/// <returns>The element at the index, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
+/// <remarks>O(log n).</remarks>
 [<CompiledName "TryItem">]
 val tryItem : index : int -> list : IIndexedList<'T> -> 'T voption
 
 /// <summary>
-/// Returns the last element of the list, or <c>ValueNone</c> when it is empty.
+/// Returns the last element of the list, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when it is empty.
 /// </summary>
 /// <param name="list">The input list.</param>
-/// <returns>The last element, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(log n).
-/// </remarks>
+/// <returns>The last element, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
+/// <remarks>O(log n).</remarks>
 [<CompiledName "TryLast">]
 val tryLast : list : IIndexedList<'T> -> 'T voption
 
 /// <summary>
-/// Returns the list without its first element, or <c>ValueNone</c> when it is empty.
+/// Returns the list without its first element, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when
+/// it is empty.
 /// </summary>
 /// <param name="list">The input list.</param>
-/// <returns>The elements after the first one, in a list of the implementation of the input, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(log n).
-/// </remarks>
+/// <returns>
+/// The elements after the first one, in a list of the implementation of the input, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
+/// <remarks>O(log n).</remarks>
 [<CompiledName "TryTail">]
 val tryTail : list : IIndexedList<'T> -> IIndexedList<'T> voption
 
 /// <summary>
-/// Returns the first element and the other elements, or <c>ValueNone</c> when the list is empty.
+/// Returns the first element and the other elements, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>
+/// when the list is empty.
 /// </summary>
 /// <param name="list">The input list.</param>
-/// <returns>The first element and the elements after it, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(log n).
-/// </remarks>
+/// <returns>
+/// The first element and the elements after it, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
+/// <remarks>O(log n).</remarks>
 [<CompiledName "TryUncons">]
 val tryUncons : list : IIndexedList<'T> -> struct ('T * IIndexedList<'T>) voption
 
-/// <summary>
-/// Returns the first element and the other elements.
-/// </summary>
+/// <summary>Returns the first element and the other elements.</summary>
 /// <param name="list">The input list.</param>
 /// <returns>The first element and the elements after it, in a list of the implementation of the input.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the list is empty.</exception>
@@ -183,7 +177,10 @@ val uncons : list : IIndexedList<'T> -> struct ('T * IIndexedList<'T>)
 /// Matches a list with a first element, and returns that element and the other elements.
 /// </summary>
 /// <param name="list">The input list.</param>
-/// <returns>The first element and the elements after it, or <c>ValueNone</c> for an empty list.</returns>
+/// <returns>
+/// The first element and the elements after it, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> for
+/// an empty list.
+/// </returns>
 /// <remarks>
 /// O(log n). A struct partial pattern, so that a match allocates no option.
 /// </remarks>
@@ -206,9 +203,7 @@ val (|Nil|_|) : list : IIndexedList<'T> -> bool
 /// <param name="value">The value to find.</param>
 /// <param name="source">The input list.</param>
 /// <returns><see langword="true"/> when an element equals the value.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Contains">]
 val contains : value : 'T -> source : IIndexedList<'T> -> bool when 'T : equality
 
@@ -244,9 +239,7 @@ val exists2 : predicate : ('T1 -> 'T2 -> bool) -> list1 : IIndexedList<'T1> -> l
 [<CompiledName "Find">]
 val find : predicate : ('T -> bool) -> list : IIndexedList<'T> -> 'T
 
-/// <summary>
-/// Returns the last element that satisfies the predicate.
-/// </summary>
+/// <summary>Returns the last element that satisfies the predicate.</summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="list">The input list.</param>
 /// <returns>The last element that satisfies the predicate.</returns>
@@ -264,9 +257,7 @@ val findBack : predicate : ('T -> bool) -> list : IIndexedList<'T> -> 'T
 /// <param name="list">The input list.</param>
 /// <returns>The index of the first element that satisfies the predicate.</returns>
 /// <exception cref="T:System.Collections.Generic.KeyNotFoundException">Thrown when no element satisfies the predicate.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "FindIndex">]
 val findIndex : predicate : ('T -> bool) -> list : IIndexedList<'T> -> int
 
@@ -451,34 +442,39 @@ val lastIndexOfWith : comparer : IEqualityComparer<'T> -> value : 'T -> list : I
 /// <summary>
 /// Returns the first value that the chooser returns for the elements.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>ValueNone</c> to go on.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to go on.
+/// </param>
 /// <param name="list">The input list.</param>
 /// <returns>The first chosen value.</returns>
-/// <exception cref="T:System.Collections.Generic.KeyNotFoundException">Thrown when the chooser returns <c>ValueNone</c> for every element.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <exception cref="T:System.Collections.Generic.KeyNotFoundException">
+/// Thrown when the chooser returns <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> for every element.
+/// </exception>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Pick">]
 val pick : chooser : ('T -> 'U voption) -> list : IIndexedList<'T> -> 'U
 
 /// <summary>
-/// Returns the first element that satisfies the predicate, or <c>ValueNone</c>.
+/// Returns the first element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="list">The input list.</param>
-/// <returns>The first element that satisfies the predicate, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>
+/// The first element that satisfies the predicate, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryFind">]
 val tryFind : predicate : ('T -> bool) -> list : IIndexedList<'T> -> 'T voption
 
 /// <summary>
-/// Returns the last element that satisfies the predicate, or <c>ValueNone</c>.
+/// Returns the last element that satisfies the predicate, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="list">The input list.</param>
-/// <returns>The last element that satisfies the predicate, or <c>ValueNone</c>.</returns>
+/// <returns>
+/// The last element that satisfies the predicate, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
 /// <remarks>
 /// O(n). An indexed list is searched from its end, and the other implementations in a copy.
 /// </remarks>
@@ -486,23 +482,29 @@ val tryFind : predicate : ('T -> bool) -> list : IIndexedList<'T> -> 'T voption
 val tryFindBack : predicate : ('T -> bool) -> list : IIndexedList<'T> -> 'T voption
 
 /// <summary>
-/// Returns the index of the first element that satisfies the predicate, or <c>ValueNone</c>.
+/// Returns the index of the first element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="list">The input list.</param>
-/// <returns>The index of the first element that satisfies the predicate, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>
+/// The index of the first element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryFindIndex">]
 val tryFindIndex : predicate : ('T -> bool) -> list : IIndexedList<'T> -> int voption
 
 /// <summary>
-/// Returns the index of the last element that satisfies the predicate, or <c>ValueNone</c>.
+/// Returns the index of the last element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="list">The input list.</param>
-/// <returns>The index of the last element that satisfies the predicate, or <c>ValueNone</c>.</returns>
+/// <returns>
+/// The index of the last element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
 /// <remarks>
 /// O(n). An indexed list is searched from its end, and the other implementations in a copy.
 /// </remarks>
@@ -510,28 +512,25 @@ val tryFindIndex : predicate : ('T -> bool) -> list : IIndexedList<'T> -> int vo
 val tryFindIndexBack : predicate : ('T -> bool) -> list : IIndexedList<'T> -> int voption
 
 /// <summary>
-/// Returns the first value that the chooser returns for the elements, or <c>ValueNone</c>.
+/// Returns the first value that the chooser returns for the elements, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>ValueNone</c> to go on.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to go on.
+/// </param>
 /// <param name="list">The input list.</param>
-/// <returns>The first chosen value, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>The first chosen value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryPick">]
 val tryPick : chooser : ('T -> 'U voption) -> list : IIndexedList<'T> -> 'U voption
 
 // ---- Transformation ----
 
-/// <summary>
-/// Returns a list with a value added after the last element.
-/// </summary>
+/// <summary>Returns a list with a value added after the last element.</summary>
 /// <param name="value">The value to add.</param>
 /// <param name="list">The input list.</param>
 /// <returns>A list of the implementation of the input with the elements and the value.</returns>
-/// <remarks>
-/// O(log n). The function wraps <see cref="M:System.Collections.Immutable.IImmutableList`1.Add(`0)"/>.
-/// </remarks>
+/// <remarks>O(log n). The function wraps <see cref="M:System.Collections.Immutable.IImmutableList`1.Add(`0)"/>.</remarks>
 [<CompiledName "Add">]
 val add : value : 'T -> list : IIndexedList<'T> -> IIndexedList<'T>
 
@@ -541,9 +540,7 @@ val add : value : 'T -> list : IIndexedList<'T> -> IIndexedList<'T>
 /// <param name="list1">The first list.</param>
 /// <param name="list2">The second list.</param>
 /// <returns>The pairs, in the order of the first list and then of the second one.</returns>
-/// <remarks>
-/// O(n × m).
-/// </remarks>
+/// <remarks>O(n × m).</remarks>
 [<CompiledName "AllPairs">]
 val allPairs : list1 : IIndexedList<'T1> -> list2 : IIndexedList<'T2> -> IndexedList<struct ('T1 * 'T2)>
 
@@ -564,12 +561,13 @@ val append : list1 : IIndexedList<'T> -> list2 : IIndexedList<'T> -> IIndexedLis
 /// <summary>
 /// Returns the values that the chooser returns for the elements.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>ValueNone</c> to skip the element.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to skip the
+/// element.
+/// </param>
 /// <param name="list">The input list.</param>
 /// <returns>The chosen values.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Choose">]
 val choose : chooser : ('T -> 'U voption) -> list : IIndexedList<'T> -> IndexedList<'U>
 
@@ -595,9 +593,7 @@ val chunkBySize : chunkSize : int -> list : IIndexedList<'T> -> IndexedList<Inde
 [<CompiledName "Collect">]
 val collect : mapping : ('T -> IIndexedList<'U>) -> list : IIndexedList<'T> -> IndexedList<'U>
 
-/// <summary>
-/// Concatenates a sequence of lists.
-/// </summary>
+/// <summary>Concatenates a sequence of lists.</summary>
 /// <param name="lists">The lists.</param>
 /// <returns>The concatenation, in an indexed list, because the lists can have different implementations.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="lists"/> is <see langword="null"/> or a default flat list, or one of its lists is <see langword="null"/> or a default flat list.</exception>
@@ -609,9 +605,7 @@ val collect : mapping : ('T -> IIndexedList<'U>) -> list : IIndexedList<'T> -> I
 [<CompiledName "Concat">]
 val concat : lists : seq<IIndexedList<'T>> -> IndexedList<'T>
 
-/// <summary>
-/// Returns a list with a value added before the first element.
-/// </summary>
+/// <summary>Returns a list with a value added before the first element.</summary>
 /// <param name="value">The value to add.</param>
 /// <param name="list">The input list.</param>
 /// <returns>A list of the implementation of the input with the value and the elements.</returns>
@@ -636,9 +630,7 @@ val filter : predicate : ('T -> bool) -> list : IIndexedList<'T> -> IIndexedList
 [<CompiledName "Indexed">]
 val indexed : list : IIndexedList<'T> -> IndexedList<struct (int * 'T)>
 
-/// <summary>
-/// Returns a list with a value inserted at an index.
-/// </summary>
+/// <summary>Returns a list with a value inserted at an index.</summary>
 /// <param name="index">The index of the inserted value, from 0 to the length.</param>
 /// <param name="value">The value to insert.</param>
 /// <param name="source">The input list.</param>
@@ -650,9 +642,7 @@ val indexed : list : IIndexedList<'T> -> IndexedList<struct (int * 'T)>
 [<CompiledName "InsertAt">]
 val insertAt : index : int -> value : 'T -> source : IIndexedList<'T> -> IIndexedList<'T>
 
-/// <summary>
-/// Returns a list with values inserted at an index.
-/// </summary>
+/// <summary>Returns a list with values inserted at an index.</summary>
 /// <param name="index">The index of the first inserted value, from 0 to the length.</param>
 /// <param name="values">The values to insert.</param>
 /// <param name="source">The input list.</param>
@@ -682,9 +672,7 @@ val map : mapping : ('T -> 'U) -> list : IIndexedList<'T> -> IndexedList<'U>
 /// <param name="list2">The second list.</param>
 /// <returns>The results.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the lists have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Map2">]
 val map2 : mapping : ('T1 -> 'T2 -> 'U) -> list1 : IIndexedList<'T1> -> list2 : IIndexedList<'T2> -> IndexedList<'U>
 
@@ -697,9 +685,7 @@ val map2 : mapping : ('T1 -> 'T2 -> 'U) -> list1 : IIndexedList<'T1> -> list2 : 
 /// <param name="list3">The third list.</param>
 /// <returns>The results.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the lists have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Map3">]
 val map3 :
     mapping : ('T1 -> 'T2 -> 'T3 -> 'U) ->
@@ -714,9 +700,7 @@ val map3 :
 /// <param name="mapping">The function to transform the elements.</param>
 /// <param name="list">The input list.</param>
 /// <returns>The results.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MapIndexed">]
 val mapi : mapping : (int -> 'T -> 'U) -> list : IIndexedList<'T> -> IndexedList<'U>
 
@@ -728,9 +712,7 @@ val mapi : mapping : (int -> 'T -> 'U) -> list : IIndexedList<'T> -> IndexedList
 /// <param name="list2">The second list.</param>
 /// <returns>The results.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the lists have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MapIndexed2">]
 val mapi2 : mapping : (int -> 'T1 -> 'T2 -> 'U) -> list1 : IIndexedList<'T1> -> list2 : IIndexedList<'T2> -> IndexedList<'U>
 
@@ -748,9 +730,7 @@ val pairwise : list : IIndexedList<'T> -> IndexedList<struct ('T * 'T)>
 /// <param name="list">The input list.</param>
 /// <returns>The permuted elements, in a list of the implementation of the input.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the function does not compute a permutation.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Permute">]
 val permute : indexMap : (int -> int) -> list : IIndexedList<'T> -> IIndexedList<'T>
 
@@ -780,9 +760,7 @@ val permute : indexMap : (int -> int) -> list : IIndexedList<'T> -> IIndexedList
 [<CompiledName "Remove">]
 val remove : item : 'T -> list : IIndexedList<'T> -> IIndexedList<'T>
 
-/// <summary>
-/// Returns a list without the element at an index.
-/// </summary>
+/// <summary>Returns a list without the element at an index.</summary>
 /// <param name="index">The index of the removed element.</param>
 /// <param name="source">The input list.</param>
 /// <returns>A list of the implementation of the input without the element.</returns>
@@ -817,9 +795,7 @@ val removeAt : index : int -> source : IIndexedList<'T> -> IIndexedList<'T>
 [<CompiledName "RemoveMany">]
 val removeMany : items : seq<'T> -> list : IIndexedList<'T> -> IIndexedList<'T>
 
-/// <summary>
-/// Returns a list without a range of elements.
-/// </summary>
+/// <summary>Returns a list without a range of elements.</summary>
 /// <param name="index">The index of the first removed element.</param>
 /// <param name="count">
 /// The number of removed elements. A count that is not positive removes nothing, and so does a count whose sum with the
@@ -912,9 +888,7 @@ val replace : oldValue : 'T -> newValue : 'T -> list : IIndexedList<'T> -> IInde
 val replaceWith :
     comparer : IEqualityComparer<'T> -> oldValue : 'T -> newValue : 'T -> list : IIndexedList<'T> -> IIndexedList<'T>
 
-/// <summary>
-/// Returns the elements in reverse order.
-/// </summary>
+/// <summary>Returns the elements in reverse order.</summary>
 /// <param name="list">The input list.</param>
 /// <returns>The reversed elements, in a list of the implementation of the input.</returns>
 /// <remarks>
@@ -935,9 +909,7 @@ val rev : list : IIndexedList<'T> -> IIndexedList<'T>
 /// <returns>An indexed list whose element i holds the element i of every input list.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="lists"/> is <see langword="null"/> or a default flat list, or one of its lists is <see langword="null"/> or a default flat list.</exception>
 /// <exception cref="T:System.ArgumentException">Thrown when the lists have different lengths.</exception>
-/// <remarks>
-/// O(the total length).
-/// </remarks>
+/// <remarks>O(the total length).</remarks>
 [<CompiledName "Transpose">]
 val transpose : lists : seq<IIndexedList<'T>> -> IndexedList<IndexedList<'T>>
 
@@ -969,9 +941,7 @@ val unzip3 : list : IIndexedList<struct ('T1 * 'T2 * 'T3)> -> struct (IndexedLis
 [<CompiledName "UpdateAt">]
 val updateAt : index : int -> value : 'T -> source : IIndexedList<'T> -> IIndexedList<'T>
 
-/// <summary>
-/// Returns the elements that satisfy the predicate.
-/// </summary>
+/// <summary>Returns the elements that satisfy the predicate.</summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="list">The input list.</param>
 /// <returns>The elements that satisfy the predicate, in their order, in a list of the implementation of the input.</returns>
@@ -988,9 +958,7 @@ val where : predicate : ('T -> bool) -> list : IIndexedList<'T> -> IIndexedList<
 /// <param name="list">The input list.</param>
 /// <returns>The windows; empty when the list is shorter than a window.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when <paramref name="windowSize"/> is not positive.</exception>
-/// <remarks>
-/// O(n × windowSize).
-/// </remarks>
+/// <remarks>O(n × windowSize).</remarks>
 [<CompiledName "Windowed">]
 val windowed : windowSize : int -> list : IIndexedList<'T> -> IndexedList<IndexedList<'T>>
 
@@ -1035,9 +1003,7 @@ val inline average :
 /// <param name="list">The input list.</param>
 /// <returns>The average of the results.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the list is empty.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "AverageBy">]
 val inline averageBy :
     projection : ('T -> ^U) -> list : IIndexedList<'T> -> ^U
@@ -1045,9 +1011,7 @@ val inline averageBy :
         and ^U : (static member DivideByInt : ^U * int -> ^U)
         and ^U : (static member Zero : ^U)
 
-/// <summary>
-/// Compares two lists element by element with a comparer.
-/// </summary>
+/// <summary>Compares two lists element by element with a comparer.</summary>
 /// <param name="comparer">The function that compares two elements.</param>
 /// <param name="list1">The first list.</param>
 /// <param name="list2">The second list.</param>
@@ -1068,9 +1032,7 @@ val compareWith : comparer : ('T -> 'T -> int) -> list1 : IIndexedList<'T> -> li
 /// <param name="state">The initial state.</param>
 /// <param name="list">The input list.</param>
 /// <returns>The final state.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Fold">]
 val fold : folder : ('State -> 'T -> 'State) -> state : 'State -> list : IIndexedList<'T> -> 'State
 
@@ -1083,9 +1045,7 @@ val fold : folder : ('State -> 'T -> 'State) -> state : 'State -> list : IIndexe
 /// <param name="list2">The second list.</param>
 /// <returns>The final state.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the lists have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Fold2">]
 val fold2 :
     folder : ('State -> 'T1 -> 'T2 -> 'State) ->
@@ -1101,9 +1061,7 @@ val fold2 :
 /// <param name="list">The input list.</param>
 /// <param name="state">The initial state.</param>
 /// <returns>The final state.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "FoldBack">]
 val foldBack : folder : ('T -> 'State -> 'State) -> list : IIndexedList<'T> -> state : 'State -> 'State
 
@@ -1116,9 +1074,7 @@ val foldBack : folder : ('T -> 'State -> 'State) -> list : IIndexedList<'T> -> s
 /// <param name="state">The initial state.</param>
 /// <returns>The final state.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the lists have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "FoldBack2">]
 val foldBack2 :
     folder : ('T1 -> 'T2 -> 'State -> 'State) ->
@@ -1141,9 +1097,7 @@ val iter : action : ('T -> unit) -> list : IIndexedList<'T> -> unit
 /// <param name="list1">The first list.</param>
 /// <param name="list2">The second list.</param>
 /// <exception cref="T:System.ArgumentException">Thrown when the lists have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Iterate2">]
 val iter2 : action : ('T1 -> 'T2 -> unit) -> list1 : IIndexedList<'T1> -> list2 : IIndexedList<'T2> -> unit
 
@@ -1161,9 +1115,7 @@ val iteri : action : (int -> 'T -> unit) -> list : IIndexedList<'T> -> unit
 /// <param name="list1">The first list.</param>
 /// <param name="list2">The second list.</param>
 /// <exception cref="T:System.ArgumentException">Thrown when the lists have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "IterateIndexed2">]
 val iteri2 : action : (int -> 'T1 -> 'T2 -> unit) -> list1 : IIndexedList<'T1> -> list2 : IIndexedList<'T2> -> unit
 
@@ -1174,9 +1126,7 @@ val iteri2 : action : (int -> 'T1 -> 'T2 -> unit) -> list1 : IIndexedList<'T1> -
 /// <param name="state">The initial state.</param>
 /// <param name="list">The input list.</param>
 /// <returns>The results and the final state.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MapFold">]
 val mapFold :
     mapping : ('State -> 'T -> struct ('Result * 'State)) ->
@@ -1191,9 +1141,7 @@ val mapFold :
 /// <param name="list">The input list.</param>
 /// <param name="state">The initial state.</param>
 /// <returns>The results, in the order of the elements, and the final state.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MapFoldBack">]
 val mapFoldBack :
     mapping : ('T -> 'State -> struct ('Result * 'State)) ->
@@ -1201,9 +1149,7 @@ val mapFoldBack :
     state : 'State ->
         struct (IndexedList<'Result> * 'State)
 
-/// <summary>
-/// Returns the greatest element, in F# generic comparison.
-/// </summary>
+/// <summary>Returns the greatest element, in F# generic comparison.</summary>
 /// <param name="list">The input list.</param>
 /// <returns>The greatest element.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the list is empty.</exception>
@@ -1228,9 +1174,7 @@ val inline max : list : IIndexedList<'T> -> 'T when 'T : comparison
 [<CompiledName "MaxBy">]
 val inline maxBy : projection : ('T -> 'U) -> list : IIndexedList<'T> -> 'T when 'U : comparison
 
-/// <summary>
-/// Returns the smallest element, in F# generic comparison.
-/// </summary>
+/// <summary>Returns the smallest element, in F# generic comparison.</summary>
 /// <param name="list">The input list.</param>
 /// <returns>The smallest element.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the list is empty.</exception>
@@ -1262,9 +1206,7 @@ val inline minBy : projection : ('T -> 'U) -> list : IIndexedList<'T> -> 'T when
 /// <param name="list">The input list.</param>
 /// <returns>The combined value.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the list is empty.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Reduce">]
 val reduce : reduction : ('T -> 'T -> 'T) -> list : IIndexedList<'T> -> 'T
 
@@ -1275,9 +1217,7 @@ val reduce : reduction : ('T -> 'T -> 'T) -> list : IIndexedList<'T> -> 'T
 /// <param name="list">The input list.</param>
 /// <returns>The combined value.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the list is empty.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "ReduceBack">]
 val reduceBack : reduction : ('T -> 'T -> 'T) -> list : IIndexedList<'T> -> 'T
 
@@ -1288,9 +1228,7 @@ val reduceBack : reduction : ('T -> 'T -> 'T) -> list : IIndexedList<'T> -> 'T
 /// <param name="state">The initial state.</param>
 /// <param name="list">The input list.</param>
 /// <returns>The states; one more than the elements.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Scan">]
 val scan : folder : ('State -> 'T -> 'State) -> state : 'State -> list : IIndexedList<'T> -> IndexedList<'State>
 
@@ -1301,9 +1239,7 @@ val scan : folder : ('State -> 'T -> 'State) -> state : 'State -> list : IIndexe
 /// <param name="list">The input list.</param>
 /// <param name="state">The initial state.</param>
 /// <returns>The states; one more than the elements.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "ScanBack">]
 val scanBack : folder : ('T -> 'State -> 'State) -> list : IIndexedList<'T> -> state : 'State -> IndexedList<'State>
 
@@ -1320,9 +1256,7 @@ val inline sum : list : IIndexedList< ^T > -> ^T when ^T : (static member (+) : 
 /// <param name="projection">The function to transform the elements.</param>
 /// <param name="list">The input list.</param>
 /// <returns>The sum of the results; zero for an empty list.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "SumBy">]
 val inline sumBy :
     projection : ('T -> ^U) -> list : IIndexedList<'T> -> ^U
@@ -1343,9 +1277,7 @@ val countBy : projection : ('T -> 'Key) -> list : IIndexedList<'T> -> IndexedLis
 /// </summary>
 /// <param name="list">The input list.</param>
 /// <returns>The first occurrence of each element, in their order, in a list of the implementation of the input.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Distinct">]
 val distinct : list : IIndexedList<'T> -> IIndexedList<'T> when 'T : equality
 
@@ -1355,9 +1287,7 @@ val distinct : list : IIndexedList<'T> -> IIndexedList<'T> when 'T : equality
 /// <param name="projection">The function that returns the key of an element.</param>
 /// <param name="list">The input list.</param>
 /// <returns>The first element of each key, in their order, in a list of the implementation of the input.</returns>
-/// <remarks>
-/// O(n). The keys compare in F# structural equality.
-/// </remarks>
+/// <remarks>O(n). The keys compare in F# structural equality.</remarks>
 [<CompiledName "DistinctBy">]
 val distinctBy : projection : ('T -> 'Key) -> list : IIndexedList<'T> -> IIndexedList<'T> when 'Key : equality
 
@@ -1397,19 +1327,18 @@ val partition : predicate : ('T -> bool) -> list : IIndexedList<'T> -> struct (I
 /// <summary>
 /// Splits the elements by the choice that a function returns for them.
 /// </summary>
-/// <param name="partitioner">The function that returns <c>Choice1Of2</c> or <c>Choice2Of2</c> for an element.</param>
+/// <param name="partitioner">
+/// The function that returns <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice1Of2"/> or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice2Of2"/> for an element.
+/// </param>
 /// <param name="list">The input list.</param>
 /// <returns>The values of the first choices and of the second choices, both in the order of the elements.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "PartitionWith">]
 val partitionWith :
     partitioner : ('T -> Choice<'T1, 'T2>) -> list : IIndexedList<'T> -> struct (IndexedList<'T1> * IndexedList<'T2>)
 
-/// <summary>
-/// Returns the list without its first elements.
-/// </summary>
+/// <summary>Returns the list without its first elements.</summary>
 /// <param name="count">The number of elements to skip; a negative count skips nothing.</param>
 /// <param name="list">The input list.</param>
 /// <returns>The remaining elements, in a list of the implementation of the input.</returns>
@@ -1421,9 +1350,7 @@ val partitionWith :
 [<CompiledName "Skip">]
 val skip : count : int -> list : IIndexedList<'T> -> IIndexedList<'T>
 
-/// <summary>
-/// Returns the list without its last elements.
-/// </summary>
+/// <summary>Returns the list without its last elements.</summary>
 /// <param name="count">The number of elements to skip; a negative count skips nothing.</param>
 /// <param name="list">The input list.</param>
 /// <returns>The remaining elements, in a list of the implementation of the input.</returns>
@@ -1465,15 +1392,11 @@ val splitAt : index : int -> list : IIndexedList<'T> -> struct (IIndexedList<'T>
 /// <param name="list">The input list.</param>
 /// <returns>The parts; the first ones are one element longer when the length does not divide evenly.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when <paramref name="count"/> is not positive.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "SplitInto">]
 val splitInto : count : int -> list : IIndexedList<'T> -> IndexedList<IndexedList<'T>>
 
-/// <summary>
-/// Returns the first elements of the list.
-/// </summary>
+/// <summary>Returns the first elements of the list.</summary>
 /// <param name="count">The number of elements to take.</param>
 /// <param name="list">The input list.</param>
 /// <returns>The first elements, in a list of the implementation of the input.</returns>
@@ -1486,9 +1409,7 @@ val splitInto : count : int -> list : IIndexedList<'T> -> IndexedList<IndexedLis
 [<CompiledName "Take">]
 val take : count : int -> list : IIndexedList<'T> -> IIndexedList<'T>
 
-/// <summary>
-/// Returns the last elements of the list.
-/// </summary>
+/// <summary>Returns the last elements of the list.</summary>
 /// <param name="count">The number of elements to take.</param>
 /// <param name="list">The input list.</param>
 /// <returns>The last elements, in a list of the implementation of the input.</returns>
@@ -1514,9 +1435,7 @@ val takeLast : count : int -> list : IIndexedList<'T> -> IIndexedList<'T>
 [<CompiledName "TakeWhile">]
 val takeWhile : predicate : ('T -> bool) -> list : IIndexedList<'T> -> IIndexedList<'T>
 
-/// <summary>
-/// Returns at most a given number of first elements.
-/// </summary>
+/// <summary>Returns at most a given number of first elements.</summary>
 /// <param name="count">The maximum number of elements; a count that is not positive returns an empty list.</param>
 /// <param name="list">The input list.</param>
 /// <returns>The first elements, in a list of the implementation of the input.</returns>
@@ -1529,9 +1448,7 @@ val truncate : count : int -> list : IIndexedList<'T> -> IIndexedList<'T>
 
 // ---- Sorting ----
 
-/// <summary>
-/// Sorts the elements in the order of F# generic comparison.
-/// </summary>
+/// <summary>Sorts the elements in the order of F# generic comparison.</summary>
 /// <param name="list">The input list.</param>
 /// <returns>The sorted elements, in a list of the implementation of the input.</returns>
 /// <exception cref="T:System.InvalidOperationException">
@@ -1586,9 +1503,7 @@ val sortByDescending : projection : ('T -> 'Key) -> list : IIndexedList<'T> -> I
 [<CompiledName "SortDescending">]
 val sortDescending : list : IIndexedList<'T> -> IIndexedList<'T> when 'T : comparison
 
-/// <summary>
-/// Sorts the elements with a comparison function.
-/// </summary>
+/// <summary>Sorts the elements with a comparison function.</summary>
 /// <param name="comparer">The function that compares two elements.</param>
 /// <param name="list">The input list.</param>
 /// <returns>The sorted elements, in a list of the implementation of the input.</returns>
@@ -1602,9 +1517,7 @@ val sortDescending : list : IIndexedList<'T> -> IIndexedList<'T> when 'T : compa
 [<CompiledName "SortWith">]
 val sortWith : comparer : ('T -> 'T -> int) -> list : IIndexedList<'T> -> IIndexedList<'T>
 
-/// <summary>
-/// Sorts the elements with a comparer.
-/// </summary>
+/// <summary>Sorts the elements with a comparer.</summary>
 /// <param name="comparer">The comparer.</param>
 /// <param name="list">The input list.</param>
 /// <returns>The sorted elements, in a list of the implementation of the input.</returns>
@@ -1617,15 +1530,11 @@ val sortWithComparer : comparer : IComparer<'T> -> list : IIndexedList<'T> -> II
 
 // ---- Random ----
 
-/// <summary>
-/// Returns a random element, chosen with <see cref="P:System.Random.Shared"/>.
-/// </summary>
+/// <summary>Returns a random element, chosen with <see cref="P:System.Random.Shared"/>.</summary>
 /// <param name="source">The input list.</param>
 /// <returns>A random element.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the list is empty.</exception>
-/// <remarks>
-/// O(log n).
-/// </remarks>
+/// <remarks>O(log n).</remarks>
 [<CompiledName "RandomChoice">]
 val randomChoice : source : IIndexedList<'T> -> 'T
 
@@ -1637,9 +1546,7 @@ val randomChoice : source : IIndexedList<'T> -> 'T
 /// <returns>A random element.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the list is empty.</exception>
 /// <exception cref="T:System.ArgumentOutOfRangeException">Thrown when the randomizer returns a number outside [0, 1).</exception>
-/// <remarks>
-/// O(log n).
-/// </remarks>
+/// <remarks>O(log n).</remarks>
 [<CompiledName "RandomChoiceBy">]
 val randomChoiceBy : randomizer : (unit -> float) -> source : IIndexedList<'T> -> 'T
 
@@ -1651,9 +1558,7 @@ val randomChoiceBy : randomizer : (unit -> float) -> source : IIndexedList<'T> -
 /// <returns>A random element.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="random"/> is <see langword="null"/>.</exception>
 /// <exception cref="T:System.ArgumentException">Thrown when the list is empty.</exception>
-/// <remarks>
-/// O(log n).
-/// </remarks>
+/// <remarks>O(log n).</remarks>
 [<CompiledName "RandomChoiceWith">]
 val randomChoiceWith : random : Random -> source : IIndexedList<'T> -> 'T
 
@@ -1664,9 +1569,7 @@ val randomChoiceWith : random : Random -> source : IIndexedList<'T> -> 'T
 /// <param name="source">The input list.</param>
 /// <returns>The chosen elements, in a list of the implementation of the input.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the count is negative, or positive for an empty list.</exception>
-/// <remarks>
-/// O(n + count).
-/// </remarks>
+/// <remarks>O(n + count).</remarks>
 [<CompiledName "RandomChoices">]
 val randomChoices : count : int -> source : IIndexedList<'T> -> IIndexedList<'T>
 
@@ -1679,9 +1582,7 @@ val randomChoices : count : int -> source : IIndexedList<'T> -> IIndexedList<'T>
 /// <returns>The chosen elements, in a list of the implementation of the input.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the count is negative, or positive for an empty list.</exception>
 /// <exception cref="T:System.ArgumentOutOfRangeException">Thrown when the randomizer returns a number outside [0, 1).</exception>
-/// <remarks>
-/// O(n + count).
-/// </remarks>
+/// <remarks>O(n + count).</remarks>
 [<CompiledName "RandomChoicesBy">]
 val randomChoicesBy : randomizer : (unit -> float) -> count : int -> source : IIndexedList<'T> -> IIndexedList<'T>
 
@@ -1694,22 +1595,16 @@ val randomChoicesBy : randomizer : (unit -> float) -> count : int -> source : II
 /// <returns>The chosen elements, in a list of the implementation of the input.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="random"/> is <see langword="null"/>.</exception>
 /// <exception cref="T:System.ArgumentException">Thrown when the count is negative, or positive for an empty list.</exception>
-/// <remarks>
-/// O(n + count).
-/// </remarks>
+/// <remarks>O(n + count).</remarks>
 [<CompiledName "RandomChoicesWith">]
 val randomChoicesWith : random : Random -> count : int -> source : IIndexedList<'T> -> IIndexedList<'T>
 
-/// <summary>
-/// Returns random elements at distinct indices, chosen with <see cref="P:System.Random.Shared"/>.
-/// </summary>
+/// <summary>Returns random elements at distinct indices, chosen with <see cref="P:System.Random.Shared"/>.</summary>
 /// <param name="count">The number of elements to choose.</param>
 /// <param name="source">The input list.</param>
 /// <returns>The chosen elements, in a list of the implementation of the input.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the count is negative or exceeds the length.</exception>
-/// <remarks>
-/// O(n + count).
-/// </remarks>
+/// <remarks>O(n + count).</remarks>
 [<CompiledName "RandomSample">]
 val randomSample : count : int -> source : IIndexedList<'T> -> IIndexedList<'T>
 
@@ -1722,9 +1617,7 @@ val randomSample : count : int -> source : IIndexedList<'T> -> IIndexedList<'T>
 /// <returns>The chosen elements, in a list of the implementation of the input.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the count is negative or exceeds the length.</exception>
 /// <exception cref="T:System.ArgumentOutOfRangeException">Thrown when the randomizer returns a number outside [0, 1).</exception>
-/// <remarks>
-/// O(n + count).
-/// </remarks>
+/// <remarks>O(n + count).</remarks>
 [<CompiledName "RandomSampleBy">]
 val randomSampleBy : randomizer : (unit -> float) -> count : int -> source : IIndexedList<'T> -> IIndexedList<'T>
 
@@ -1737,20 +1630,14 @@ val randomSampleBy : randomizer : (unit -> float) -> count : int -> source : IIn
 /// <returns>The chosen elements, in a list of the implementation of the input.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="random"/> is <see langword="null"/>.</exception>
 /// <exception cref="T:System.ArgumentException">Thrown when the count is negative or exceeds the length.</exception>
-/// <remarks>
-/// O(n + count).
-/// </remarks>
+/// <remarks>O(n + count).</remarks>
 [<CompiledName "RandomSampleWith">]
 val randomSampleWith : random : Random -> count : int -> source : IIndexedList<'T> -> IIndexedList<'T>
 
-/// <summary>
-/// Returns the elements in a random order, chosen with <see cref="P:System.Random.Shared"/>.
-/// </summary>
+/// <summary>Returns the elements in a random order, chosen with <see cref="P:System.Random.Shared"/>.</summary>
 /// <param name="source">The input list.</param>
 /// <returns>The shuffled elements, in a list of the implementation of the input.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "RandomShuffle">]
 val randomShuffle : source : IIndexedList<'T> -> IIndexedList<'T>
 
@@ -1761,9 +1648,7 @@ val randomShuffle : source : IIndexedList<'T> -> IIndexedList<'T>
 /// <param name="source">The input list.</param>
 /// <returns>The shuffled elements, in a list of the implementation of the input.</returns>
 /// <exception cref="T:System.ArgumentOutOfRangeException">Thrown when the randomizer returns a number outside [0, 1).</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "RandomShuffleBy">]
 val randomShuffleBy : randomizer : (unit -> float) -> source : IIndexedList<'T> -> IIndexedList<'T>
 
@@ -1774,9 +1659,7 @@ val randomShuffleBy : randomizer : (unit -> float) -> source : IIndexedList<'T> 
 /// <param name="source">The input list.</param>
 /// <returns>The shuffled elements, in a list of the implementation of the input.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="random"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "RandomShuffleWith">]
 val randomShuffleWith : random : Random -> source : IIndexedList<'T> -> IIndexedList<'T>
 
@@ -1805,9 +1688,7 @@ val toSeq : list : IIndexedList<'T> -> seq<'T>
 
 // ---- Type-specific ----
 
-/// <summary>
-/// Returns an empty list of the implementation of the input.
-/// </summary>
+/// <summary>Returns an empty list of the implementation of the input.</summary>
 /// <param name="list">The input list.</param>
 /// <returns>The empty list.</returns>
 /// <remarks>

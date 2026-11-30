@@ -1,7 +1,7 @@
 /// <summary>
 /// The descending sorts of the modules that mirror <see cref="T:Microsoft.FSharp.Collections.ListModule"/>: stable sorts
 /// in the order of F# generic comparison, with the comparer that the type caches, and without the boxes of the inline
-/// sorts of <see cref="T:Microsoft.FSharp.Collections.SeqModule"/> (ADR 0001, D5).
+/// sorts of <see cref="T:Microsoft.FSharp.Collections.SeqModule"/>.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -14,14 +14,14 @@
 /// <para>
 /// The sorts here call
 /// <see cref="M:Microsoft.FSharp.Collections.SeqModule.SortWith``1(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``0,System.Int32}},System.Collections.Generic.IEnumerable{``0})"/>,
-/// which is not inline and runs the stable sort of <see cref="T:Microsoft.FSharp.Collections.ListModule"/>, with the comparer that
-/// <see cref="T:FSharp.Collections.Immutable.Comparers.DefaultComparer`1"/> caches for the type. The comparer compares
-/// as the generic operator does, so the comparisons, their order and the exceptions that they throw are those of
+/// which is not inline and runs the stable sort of <see cref="T:Microsoft.FSharp.Collections.ListModule"/>, with the
+/// comparer that <see cref="T:FSharp.Collections.Immutable.Comparers.DefaultComparer`1"/> caches for the type. The comparer
+/// compares as the generic operator does, so the comparisons, their order and the exceptions that they throw are those of
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.SortDescending``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>
 /// and
-/// <see cref="M:Microsoft.FSharp.Collections.ListModule.SortByDescending``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},Microsoft.FSharp.Collections.FSharpList{``0})"/>
-/// (ADR 0001, D6): a comparison or a projection that throws makes the sort throw an
-/// <see cref="T:System.InvalidOperationException"/> that holds the exception.
+/// <see cref="M:Microsoft.FSharp.Collections.ListModule.SortByDescending``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},Microsoft.FSharp.Collections.FSharpList{``0})"/>:
+/// a comparison or a projection that throws makes the sort throw an <see cref="T:System.InvalidOperationException"/> that
+/// holds the exception.
 /// </para>
 /// </remarks>
 module internal FSharp.Collections.Immutable.DescendingSorts

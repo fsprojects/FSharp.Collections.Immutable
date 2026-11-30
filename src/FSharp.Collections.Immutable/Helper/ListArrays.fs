@@ -1,20 +1,19 @@
 /// <summary>
 /// The functions of the FSharp.Core <see cref="T:Microsoft.FSharp.Collections.ListModule"/> module that walk two or three
-/// lists together, over arrays, for the modules that mirror it and work on snapshots of their collections (ADR 0001, D5
-/// and D6).
+/// lists together, over arrays, for the modules that mirror it and work on snapshots of their collections.
 /// </summary>
 /// <remarks>
 /// <para>
 /// The FSharp.Core <see cref="T:Microsoft.FSharp.Collections.ArrayModule"/> module has these functions too, but it handles
 /// arrays of different lengths differently. Its functions compare the lengths before they call the callback once, and
 /// report arrays. The functions of <see cref="T:Microsoft.FSharp.Collections.ListModule"/> walk the lists together, call
-/// the callback for the common prefix, compare the lengths when the shorter list ends, and report lists. A callback with
-/// a side effect shows the difference, and so does a predicate that decides before the end.
+/// the callback for the elements up to the end of the shortest list, compare the lengths there, and report lists. A callback
+/// with a side effect shows the difference, and so does a predicate that decides before the end.
 /// </para>
 /// <para>
-/// Each function here applies its callback to the elements of the common prefix in order and then checks the lengths with
-/// the names that the caller passes (see <see cref="T:FSharp.Collections.Immutable.ListChecks"/>), so that the callback
-/// sees what it sees in a list before the exception. A predicate of
+/// Each function here applies its callback to the elements up to the end of the shortest array, in order, and then checks
+/// the lengths with the names that the caller passes (see <see cref="T:FSharp.Collections.Immutable.ListChecks"/>), so that
+/// the callback sees what it sees in a list before the exception. A predicate of
 /// <see cref="M:FSharp.Collections.Immutable.ListArrays.exists2``2(System.String,Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,System.Boolean}},``0[],``1[])"/>
 /// or
 /// <see cref="M:FSharp.Collections.Immutable.ListArrays.forall2``2(System.String,System.String,Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,System.Boolean}},``0[],``1[])"/>
@@ -37,8 +36,8 @@ module internal FSharp.Collections.Immutable.ListArrays
 /// <param name="array2">The second input array.</param>
 /// <returns>True if any pair of elements satisfy the predicate.</returns>
 /// <exception cref="T:System.ArgumentException">
-/// No pair of the common prefix satisfies the predicate, and the arrays differ in length. The exception is the one of
-/// <see cref="M:FSharp.Collections.Immutable.ListChecks.exists2(System.String,System.Int32,System.Int32)"/>.
+/// Thrown when no pair up to the end of the shorter array satisfies the predicate and the arrays have different lengths.
+/// The parameter name is <paramref name="name2"/>, and the message does not give the lengths.
 /// </exception>
 /// <remarks>
 /// <para>
@@ -52,7 +51,7 @@ module internal FSharp.Collections.Immutable.ListArrays
 /// <see cref="M:Microsoft.FSharp.Collections.ArrayModule.Exists2``2(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,System.Boolean}},``0[],``1[])"/>
 /// compares the lengths before it calls the predicate and reports arrays, where
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.Exists2``2(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,System.Boolean}},Microsoft.FSharp.Collections.FSharpList{``0},Microsoft.FSharp.Collections.FSharpList{``1})"/>
-/// calls the predicate for the common prefix first and reports lists.
+/// calls the predicate for the pairs up to the end of the shorter list first and reports lists.
 /// </para>
 /// </remarks>
 let exists2 (name2 : string) (predicate : 'T1 -> 'T2 -> bool) (array1 : 'T1 array) (array2 : 'T2 array) =
@@ -82,8 +81,9 @@ let exists2 (name2 : string) (predicate : 'T1 -> 'T2 -> bool) (array1 : 'T1 arra
 /// <param name="array2">The second input array.</param>
 /// <returns>The final state value.</returns>
 /// <exception cref="T:System.ArgumentException">
-/// The arrays differ in length. The folder has folded the pairs of the common prefix by then. The exception is the one of
-/// <see cref="M:FSharp.Collections.Immutable.ListChecks.sameLengths(System.String,System.Int32,System.String,System.Int32)"/>.
+/// Thrown when the arrays have different lengths, after the folder has been applied to every pair up to the end of the
+/// shorter array. The parameter name is the name of the shorter array, and the message says by how many elements it is
+/// shorter.
 /// </exception>
 /// <remarks>
 /// <para>
@@ -94,7 +94,7 @@ let exists2 (name2 : string) (predicate : 'T1 -> 'T2 -> bool) (array1 : 'T1 arra
 /// <see cref="M:Microsoft.FSharp.Collections.ArrayModule.Fold2``3(Microsoft.FSharp.Core.FSharpFunc{``2,Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,``2}}},``2,``0[],``1[])"/>
 /// compares the lengths before it calls the folder and reports arrays, where
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.Fold2``3(Microsoft.FSharp.Core.FSharpFunc{``2,Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,``2}}},``2,Microsoft.FSharp.Collections.FSharpList{``0},Microsoft.FSharp.Collections.FSharpList{``1})"/>
-/// folds the common prefix first and reports lists.
+/// folds the pairs up to the end of the shorter list first and reports lists.
 /// </para>
 /// </remarks>
 let fold2
@@ -123,8 +123,8 @@ let fold2
 /// <param name="array2">The second input array.</param>
 /// <returns>True if all of the pairs of elements satisfy the predicate.</returns>
 /// <exception cref="T:System.ArgumentException">
-/// Every pair of the common prefix satisfies the predicate, and the arrays differ in length. The exception is the one of
-/// <see cref="M:FSharp.Collections.Immutable.ListChecks.sameLengths(System.String,System.Int32,System.String,System.Int32)"/>.
+/// Thrown when every pair up to the end of the shorter array satisfies the predicate and the arrays have different
+/// lengths. The parameter name is the name of the shorter array, and the message says by how many elements it is shorter.
 /// </exception>
 /// <remarks>
 /// <para>
@@ -138,7 +138,7 @@ let fold2
 /// <see cref="M:Microsoft.FSharp.Collections.ArrayModule.ForAll2``2(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,System.Boolean}},``0[],``1[])"/>
 /// compares the lengths before it calls the predicate and reports arrays, where
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.ForAll2``2(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,System.Boolean}},Microsoft.FSharp.Collections.FSharpList{``0},Microsoft.FSharp.Collections.FSharpList{``1})"/>
-/// calls the predicate for the common prefix first and reports lists.
+/// calls the predicate for the pairs up to the end of the shorter list first and reports lists.
 /// </para>
 /// </remarks>
 let forall2 (name1 : string) (name2 : string) (predicate : 'T1 -> 'T2 -> bool) (array1 : 'T1 array) (array2 : 'T2 array) =
@@ -164,9 +164,9 @@ let forall2 (name1 : string) (name2 : string) (predicate : 'T1 -> 'T2 -> bool) (
 /// <param name="array1">The first input array.</param>
 /// <param name="array2">The second input array.</param>
 /// <exception cref="T:System.ArgumentException">
-/// The arrays differ in length. The action has been applied to the pairs of the common prefix by then. The exception is the
-/// one of
-/// <see cref="M:FSharp.Collections.Immutable.ListChecks.sameLengths(System.String,System.Int32,System.String,System.Int32)"/>.
+/// Thrown when the arrays have different lengths, after the action has been applied to every pair up to the end of the
+/// shorter array. The parameter name is the name of the shorter array, and the message says by how many elements it is
+/// shorter.
 /// </exception>
 /// <remarks>
 /// <para>
@@ -177,7 +177,7 @@ let forall2 (name1 : string) (name2 : string) (predicate : 'T1 -> 'T2 -> bool) (
 /// <see cref="M:Microsoft.FSharp.Collections.ArrayModule.Iterate2``2(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,Microsoft.FSharp.Core.Unit}},``0[],``1[])"/>
 /// compares the lengths before it calls the action and reports arrays, where
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.Iterate2``2(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,Microsoft.FSharp.Core.Unit}},Microsoft.FSharp.Collections.FSharpList{``0},Microsoft.FSharp.Collections.FSharpList{``1})"/>
-/// applies the action to the common prefix first and reports lists.
+/// applies the action to the pairs up to the end of the shorter list first and reports lists.
 /// </para>
 /// </remarks>
 let iter2 (name1 : string) (name2 : string) (action : 'T1 -> 'T2 -> unit) (array1 : 'T1 array) (array2 : 'T2 array) =
@@ -196,9 +196,9 @@ let iter2 (name1 : string) (name2 : string) (action : 'T1 -> 'T2 -> unit) (array
 /// <param name="array1">The first input array.</param>
 /// <param name="array2">The second input array.</param>
 /// <exception cref="T:System.ArgumentException">
-/// The arrays differ in length. The action has been applied to the pairs of the common prefix by then. The exception is the
-/// one of
-/// <see cref="M:FSharp.Collections.Immutable.ListChecks.sameLengths(System.String,System.Int32,System.String,System.Int32)"/>.
+/// Thrown when the arrays have different lengths, after the action has been applied to every pair up to the end of the
+/// shorter array. The parameter name is the name of the shorter array, and the message says by how many elements it is
+/// shorter.
 /// </exception>
 /// <remarks>
 /// <para>
@@ -209,7 +209,7 @@ let iter2 (name1 : string) (name2 : string) (action : 'T1 -> 'T2 -> unit) (array
 /// <see cref="M:Microsoft.FSharp.Collections.ArrayModule.IterateIndexed2``2(Microsoft.FSharp.Core.FSharpFunc{System.Int32,Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,Microsoft.FSharp.Core.Unit}}},``0[],``1[])"/>
 /// compares the lengths before it calls the action and reports arrays, where
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.IterateIndexed2``2(Microsoft.FSharp.Core.FSharpFunc{System.Int32,Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,Microsoft.FSharp.Core.Unit}}},Microsoft.FSharp.Collections.FSharpList{``0},Microsoft.FSharp.Collections.FSharpList{``1})"/>
-/// applies the action to the common prefix first and reports lists.
+/// applies the action to the pairs up to the end of the shorter list first and reports lists.
 /// </para>
 /// </remarks>
 let iteri2 (name1 : string) (name2 : string) (action : int -> 'T1 -> 'T2 -> unit) (array1 : 'T1 array) (array2 : 'T2 array) =
@@ -229,9 +229,9 @@ let iteri2 (name1 : string) (name2 : string) (action : int -> 'T1 -> 'T2 -> unit
 /// <param name="array2">The second input array.</param>
 /// <returns>The array of transformed elements.</returns>
 /// <exception cref="T:System.ArgumentException">
-/// The arrays differ in length. The mapping has been applied to the pairs of the common prefix by then. The exception is
-/// the one of
-/// <see cref="M:FSharp.Collections.Immutable.ListChecks.sameLengths(System.String,System.Int32,System.String,System.Int32)"/>.
+/// Thrown when the arrays have different lengths, after the mapping has been applied to every pair up to the end of the
+/// shorter array. The parameter name is the name of the shorter array, and the message says by how many elements it is
+/// shorter.
 /// </exception>
 /// <remarks>
 /// <para>
@@ -242,7 +242,7 @@ let iteri2 (name1 : string) (name2 : string) (action : int -> 'T1 -> 'T2 -> unit
 /// <see cref="M:Microsoft.FSharp.Collections.ArrayModule.Map2``3(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,``2}},``0[],``1[])"/>
 /// compares the lengths before it calls the mapping and reports arrays, where
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.Map2``3(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,``2}},Microsoft.FSharp.Collections.FSharpList{``0},Microsoft.FSharp.Collections.FSharpList{``1})"/>
-/// applies the mapping to the common prefix first and reports lists.
+/// applies the mapping to the elements up to the end of the shortest list first and reports lists.
 /// </para>
 /// </remarks>
 let map2 (name1 : string) (name2 : string) (mapping : 'T1 -> 'T2 -> 'U) (array1 : 'T1 array) (array2 : 'T2 array) : 'U array =
@@ -267,9 +267,8 @@ let map2 (name1 : string) (name2 : string) (mapping : 'T1 -> 'T2 -> 'U) (array1 
 /// <param name="array3">The third input array.</param>
 /// <returns>The array of transformed elements.</returns>
 /// <exception cref="T:System.ArgumentException">
-/// The arrays differ in length. The mapping has been applied to the triples of the common prefix by then. The exception is
-/// the one of
-/// <see cref="M:FSharp.Collections.Immutable.ListChecks.map3(System.String,System.Int32,System.String,System.Int32,System.String,System.Int32)"/>.
+/// Thrown when the three arrays do not all have the same length, after the mapping has been applied to every triple up to
+/// the end of the shortest array. The parameter name consists of the three names, and the message gives the three lengths.
 /// </exception>
 /// <remarks>
 /// <para>
@@ -280,7 +279,7 @@ let map2 (name1 : string) (name2 : string) (mapping : 'T1 -> 'T2 -> 'U) (array1 
 /// <see cref="M:Microsoft.FSharp.Collections.ArrayModule.Map3``4(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,Microsoft.FSharp.Core.FSharpFunc{``2,``3}}},``0[],``1[],``2[])"/>
 /// compares the lengths before it calls the mapping and reports arrays, where
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.Map3``4(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,Microsoft.FSharp.Core.FSharpFunc{``2,``3}}},Microsoft.FSharp.Collections.FSharpList{``0},Microsoft.FSharp.Collections.FSharpList{``1},Microsoft.FSharp.Collections.FSharpList{``2})"/>
-/// applies the mapping to the common prefix first and reports lists.
+/// applies the mapping to the elements up to the end of the shortest list first and reports lists.
 /// </para>
 /// </remarks>
 let map3
@@ -312,9 +311,9 @@ let map3
 /// <param name="array2">The second input array.</param>
 /// <returns>The array of transformed elements.</returns>
 /// <exception cref="T:System.ArgumentException">
-/// The arrays differ in length. The mapping has been applied to the pairs of the common prefix by then. The exception is
-/// the one of
-/// <see cref="M:FSharp.Collections.Immutable.ListChecks.sameLengths(System.String,System.Int32,System.String,System.Int32)"/>.
+/// Thrown when the arrays have different lengths, after the mapping has been applied to every pair up to the end of the
+/// shorter array. The parameter name is the name of the shorter array, and the message says by how many elements it is
+/// shorter.
 /// </exception>
 /// <remarks>
 /// <para>
@@ -325,7 +324,7 @@ let map3
 /// <see cref="M:Microsoft.FSharp.Collections.ArrayModule.MapIndexed2``3(Microsoft.FSharp.Core.FSharpFunc{System.Int32,Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,``2}}},``0[],``1[])"/>
 /// compares the lengths before it calls the mapping and reports arrays, where
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.MapIndexed2``3(Microsoft.FSharp.Core.FSharpFunc{System.Int32,Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,``2}}},Microsoft.FSharp.Collections.FSharpList{``0},Microsoft.FSharp.Collections.FSharpList{``1})"/>
-/// applies the mapping to the common prefix first and reports lists.
+/// applies the mapping to the elements up to the end of the shortest list first and reports lists.
 /// </para>
 /// </remarks>
 let mapi2

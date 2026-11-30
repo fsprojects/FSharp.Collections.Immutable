@@ -4,7 +4,7 @@
 /// </summary>
 /// <remarks>
 /// After <c>open FSharp.Collections.Immutable.Tuple</c>, these functions shadow the default ones, and the other functions
-/// of the default module stay available (ADR 0001, D3). Optional values stay
+/// of the default module stay available. Optional values stay
 /// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1"/>; open the namespace
 /// <see cref="N:FSharp.Collections.Immutable.Option"/> after this one for the shapes of
 /// <see cref="T:Microsoft.FSharp.Collections.ListModule"/>. Each function has the checks and the exceptions of the default
@@ -20,25 +20,27 @@ open FSharp.Collections.Immutable
 /// <summary>
 /// Creates an indexed list from a generator, which returns the next element and the next state.
 /// </summary>
-/// <param name="generator">The function that returns the next element and state, or <c>ValueNone</c> to stop.</param>
+/// <param name="generator">
+/// The function that returns the next element and state, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to stop.
+/// </param>
 /// <param name="state">The initial state.</param>
 /// <returns>The generated indexed list.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Unfold">]
 val unfold : generator : ('State -> ('T * 'State) voption) -> state : 'State -> IndexedList<'T>
 
 // ---- Access ----
 
 /// <summary>
-/// Returns the first element and the other elements, or <c>ValueNone</c> when the indexed list is empty.
+/// Returns the first element and the other elements, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>
+/// when the indexed list is empty.
 /// </summary>
 /// <param name="list">The input indexed list.</param>
-/// <returns>The first element and the elements after it, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(log n).
-/// </remarks>
+/// <returns>
+/// The first element and the elements after it, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
+/// <remarks>O(log n).</remarks>
 [<CompiledName "TryUncons">]
 val tryUncons : list : IndexedList<'T> -> ('T * IndexedList<'T>) voption
 
@@ -54,7 +56,10 @@ val uncons : list : IndexedList<'T> -> 'T * IndexedList<'T>
 /// Matches an indexed list with a first element, and returns that element and the other elements.
 /// </summary>
 /// <param name="list">The input indexed list.</param>
-/// <returns>The first element and the elements after it, or <c>ValueNone</c> for an empty indexed list.</returns>
+/// <returns>
+/// The first element and the elements after it, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> for
+/// an empty indexed list.
+/// </returns>
 /// <remarks>
 /// O(log n). A struct partial pattern, so that a match allocates no option.
 /// </remarks>
@@ -70,9 +75,7 @@ val (|Cons|_|) : list : IndexedList<'T> -> ('T * IndexedList<'T>) voption
 /// <param name="list1">The first indexed list.</param>
 /// <param name="list2">The second indexed list.</param>
 /// <returns>The pairs, in the order of the first indexed list and then of the second one.</returns>
-/// <remarks>
-/// O(n × m).
-/// </remarks>
+/// <remarks>O(n × m).</remarks>
 [<CompiledName "AllPairs">]
 val allPairs : list1 : IndexedList<'T1> -> list2 : IndexedList<'T2> -> IndexedList<'T1 * 'T2>
 
@@ -121,9 +124,7 @@ val zip : list1 : IndexedList<'T1> -> list2 : IndexedList<'T2> -> IndexedList<'T
 /// <param name="list3">The third indexed list.</param>
 /// <returns>The triples of elements at the same index.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the indexed lists have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Zip3">]
 val zip3 : list1 : IndexedList<'T1> -> list2 : IndexedList<'T2> -> list3 : IndexedList<'T3> -> IndexedList<'T1 * 'T2 * 'T3>
 
@@ -136,9 +137,7 @@ val zip3 : list1 : IndexedList<'T1> -> list2 : IndexedList<'T2> -> list3 : Index
 /// <param name="state">The initial state.</param>
 /// <param name="list">The input indexed list.</param>
 /// <returns>The results and the final state.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MapFold">]
 val mapFold :
     mapping : ('State -> 'T -> 'Result * 'State) -> state : 'State -> list : IndexedList<'T> -> IndexedList<'Result> * 'State
@@ -150,9 +149,7 @@ val mapFold :
 /// <param name="list">The input indexed list.</param>
 /// <param name="state">The initial state.</param>
 /// <returns>The results, in the order of the elements, and the final state.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MapFoldBack">]
 val mapFoldBack :
     mapping : ('T -> 'State -> 'Result * 'State) -> list : IndexedList<'T> -> state : 'State -> IndexedList<'Result> * 'State
@@ -186,18 +183,17 @@ val partition : predicate : ('T -> bool) -> list : IndexedList<'T> -> IndexedLis
 /// <summary>
 /// Splits the elements by the choice that a function returns for them.
 /// </summary>
-/// <param name="partitioner">The function that returns <c>Choice1Of2</c> or <c>Choice2Of2</c> for an element.</param>
+/// <param name="partitioner">
+/// The function that returns <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice1Of2"/> or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice2Of2"/> for an element.
+/// </param>
 /// <param name="list">The input indexed list.</param>
 /// <returns>The values of the first choices and of the second choices, both in the order of the elements.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "PartitionWith">]
 val partitionWith : partitioner : ('T -> Choice<'T1, 'T2>) -> list : IndexedList<'T> -> IndexedList<'T1> * IndexedList<'T2>
 
-/// <summary>
-/// Splits the indexed list at an index.
-/// </summary>
+/// <summary>Splits the indexed list at an index.</summary>
 /// <param name="index">The index of the first element of the second part.</param>
 /// <param name="list">The input indexed list.</param>
 /// <returns>The elements before the index and the elements from the index.</returns>

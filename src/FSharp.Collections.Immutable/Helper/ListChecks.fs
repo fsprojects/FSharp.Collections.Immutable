@@ -2,12 +2,12 @@
 /// The argument checks of the functions of the FSharp.Core <see cref="T:Microsoft.FSharp.Collections.ListModule"/> module,
 /// for the modules that mirror it: <see cref="T:FSharp.Collections.Immutable.IndexedList"/>,
 /// <see cref="T:FSharp.Collections.Immutable.IIndexedList"/>, the modules of the queues and the stacks, and their interface
-/// modules (ADR 0001, D6).
+/// modules.
 /// </summary>
 /// <remarks>
 /// <para>
 /// A module that mirrors <see cref="T:Microsoft.FSharp.Collections.ListModule"/> throws what its functions throw for the
-/// same input: the same type and the same message, with the name of the parameter of the mirroring function (ADR 0001, D6).
+/// same input: the same type and the same message, with the name of the parameter of the mirroring function.
 /// Each check takes the lengths or the indices to test and the names to report, and throws what the functions that it names
 /// throw. The checks are here, once, so that no module spells the type, the message and the parameter name of every
 /// exception again.
@@ -19,8 +19,8 @@
 /// its own.
 /// </para>
 /// <para>
-/// The FSharp.Core functions of two or three lists compare the lengths when the shorter list ends, so a function with a
-/// callback applies it to the common prefix before it calls the check of the lengths.
+/// The FSharp.Core functions of two or three lists compare the lengths when the shortest list ends, so a function with a
+/// callback applies it to the elements up to that point before it calls the check of the lengths.
 /// <see cref="T:FSharp.Collections.Immutable.ListArrays"/> does that over arrays.
 /// </para>
 /// </remarks>
@@ -201,9 +201,8 @@ let removeManyAt (name : string) (index : int) (count : int) (length : int) =
 /// <param name="name">The name of the parameter to report: <c>"count"</c> for these functions.</param>
 /// <param name="count">The count to test.</param>
 /// <exception cref="T:System.ArgumentException">
-/// The count is negative. The message is the one of
-/// <see cref="M:FSharp.Collections.Immutable.Raise.invalidArgInputMustBeNonNegative``1(System.String,System.Int32)"/>,
-/// which gives the name and the value of the count, and the parameter name is <paramref name="name"/>.
+/// Thrown when the count is negative. The message says that the input must be non-negative and gives the name and the value
+/// of the count; the parameter name is <paramref name="name"/>.
 /// </exception>
 /// <remarks>
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.Replicate``1(System.Int32,``0)"/>
@@ -245,9 +244,8 @@ let replicate (name : string) (count : int) =
 /// <param name="name">The name of the parameter to report: the one in the brackets above.</param>
 /// <param name="size">The size to test.</param>
 /// <exception cref="T:System.ArgumentException">
-/// The size is 0 or negative. The message is the one of
-/// <see cref="M:FSharp.Collections.Immutable.Raise.invalidArgInputMustBePositive``1(System.String,System.Int32)"/>, which
-/// gives the name and the value of the size, and the parameter name is <paramref name="name"/>.
+/// Thrown when the size is 0 or negative. The message says that the input must be positive and gives the name and the value
+/// of the size; the parameter name is <paramref name="name"/>.
 /// </exception>
 let positive (name : string) (size : int) =
     if size <= 0 then
@@ -261,14 +259,11 @@ let positive (name : string) (size : int) =
 /// <param name="count">The count to test.</param>
 /// <param name="length">The length of the list.</param>
 /// <exception cref="T:System.ArgumentException">
-/// The count is negative. The message is the one of
-/// <see cref="M:FSharp.Collections.Immutable.Raise.invalidArgInputMustBeNonNegative``1(System.String,System.Int32)"/>, and
-/// the parameter name is <paramref name="name"/>.
+/// Thrown when the count is negative. The message says that the input must be non-negative and gives the name and the value
+/// of the count; the parameter name is <paramref name="name"/>.
 /// </exception>
 /// <exception cref="T:System.InvalidOperationException">
-/// The count is greater than the length. The message is the one of
-/// <see cref="M:FSharp.Collections.Immutable.Raise.invalidOpListNotEnoughElements``1(System.Int32)"/>, which says how many
-/// elements are missing.
+/// Thrown when the count is greater than the length. The message says how many elements are missing.
 /// </exception>
 let take (name : string) (count : int) (length : int) =
     if count < 0 then
@@ -284,9 +279,8 @@ let take (name : string) (count : int) (length : int) =
 /// <param name="count">The count to test.</param>
 /// <param name="length">The length of the list.</param>
 /// <exception cref="T:System.ArgumentOutOfRangeException">
-/// The count is greater than the length. The message is the one of
-/// <see cref="M:FSharp.Collections.Immutable.Raise.invalidArgOutOfRange``1(System.String,System.Int32,System.String,System.Int32)"/>,
-/// which gives the count and the distance past the list, and the parameter name is <paramref name="name"/>.
+/// Thrown when the count is greater than the length. The message gives the count and by how many elements it exceeds the
+/// length; the parameter name is <paramref name="name"/>.
 /// </exception>
 /// <remarks>
 /// A negative count skips nothing, so the function does not reject it, as
@@ -304,14 +298,12 @@ let skip (name : string) (count : int) (length : int) =
 /// <param name="index">The index to test.</param>
 /// <param name="length">The length of the list.</param>
 /// <exception cref="T:System.ArgumentException">
-/// The index is negative. The message is the one of
-/// <see cref="M:FSharp.Collections.Immutable.Raise.invalidArgInputMustBeNonNegative``1(System.String,System.Int32)"/>, and
-/// the parameter name is <paramref name="name"/>.
+/// Thrown when the index is negative. The message says that the input must be non-negative and gives the name and the value
+/// of the index; the parameter name is <paramref name="name"/>.
 /// </exception>
 /// <exception cref="T:System.InvalidOperationException">
-/// The index is greater than the length. The message is the one of
-/// <see cref="M:FSharp.Collections.Immutable.Raise.invalidOpListEmpty``1"/> for an empty list and the one of
-/// <see cref="M:FSharp.Collections.Immutable.Raise.invalidOpListNotEnoughElements``1(System.Int32)"/> for a longer one.
+/// Thrown when the index is greater than the length. The message says that the list is empty when it has no element, and
+/// otherwise how many elements are missing.
 /// </exception>
 /// <remarks>
 /// An empty list has a message of its own because
@@ -342,9 +334,8 @@ let splitAt (name : string) (index : int) (length : int) =
 /// <param name="name2">The name of the parameter of the second list.</param>
 /// <param name="length2">The length of the second list.</param>
 /// <exception cref="T:System.ArgumentException">
-/// The lengths differ. The exception is the one of
-/// <see cref="M:FSharp.Collections.Immutable.Raise.invalidArgDifferentListLength``1(System.String,System.String,System.Int32)"/>:
-/// the parameter name is the name of the shorter list, and the message says how much shorter it is.
+/// Thrown when the lengths differ. The parameter name is the name of the shorter list, and the message says by how many
+/// elements it is shorter.
 /// </exception>
 let sameLengths (name1 : string) (length1 : int) (name2 : string) (length2 : int) =
     if length1 < length2 then
@@ -384,11 +375,9 @@ let exists2 (name2 : string) (length1 : int) (length2 : int) =
 /// <param name="name2">The name of the parameter of the second list.</param>
 /// <param name="length2">The length of the second list.</param>
 /// <exception cref="T:System.ArgumentException">
-/// The lengths differ. When one of the lists is empty, the exception is the one of
-/// <see cref="M:FSharp.Collections.Immutable.ListChecks.sameLengths(System.String,System.Int32,System.String,System.Int32)"/>.
-/// Otherwise it is the one of
-/// <see cref="M:FSharp.Collections.Immutable.Raise.invalidArg2ListsDifferent``1(System.String,System.Int32,System.String,System.Int32)"/>,
-/// which names both lists and gives both lengths.
+/// Thrown when the lengths differ. When one of the lists is empty, the parameter name is the name of that list, and the
+/// message says by how many elements it is shorter. Otherwise the parameter name consists of both names, and the message
+/// gives both lengths.
 /// </exception>
 /// <remarks>
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.FoldBack2``3(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``1,Microsoft.FSharp.Core.FSharpFunc{``2,``2}}},Microsoft.FSharp.Collections.FSharpList{``0},Microsoft.FSharp.Collections.FSharpList{``1},``2)"/>
@@ -415,16 +404,14 @@ let foldBack2 (name1 : string) (length1 : int) (name2 : string) (length2 : int) 
 /// <param name="name3">The name of the parameter of the third list.</param>
 /// <param name="length3">The length of the third list.</param>
 /// <exception cref="T:System.ArgumentException">
-/// The lengths differ. The exception is the one of
-/// <see cref="M:FSharp.Collections.Immutable.Raise.invalidArg3ListsDifferent``1(System.String,System.String,System.String,System.Int32,System.Int32,System.Int32)"/>:
-/// it names the three lists and gives their lengths.
+/// Thrown when the lengths differ. The parameter name consists of the three names, and the message gives the three lengths.
 /// </exception>
 let map3 (name1 : string) (length1 : int) (name2 : string) (length2 : int) (name3 : string) (length3 : int) =
     if length1 <> length2 || length1 <> length3 then
         Raise.invalidArg3ListsDifferent name1 name2 name3 length1 length2 length3
 
 /// <summary>
-/// Rejects lists of different lengths and reports the lengths that remain after their common prefix, as
+/// Rejects lists of different lengths and reports the lengths that remain after the end of the shortest list, as
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.Zip3``3(Microsoft.FSharp.Collections.FSharpList{``0},Microsoft.FSharp.Collections.FSharpList{``1},Microsoft.FSharp.Collections.FSharpList{``2})"/>
 /// does (<c>"list1"</c>, <c>"list2"</c>, <c>"list3"</c>).
 /// </summary>
@@ -435,9 +422,8 @@ let map3 (name1 : string) (length1 : int) (name2 : string) (length2 : int) (name
 /// <param name="name3">The name of the parameter of the third list.</param>
 /// <param name="length3">The length of the third list.</param>
 /// <exception cref="T:System.ArgumentException">
-/// The lengths differ. The exception is the one of
-/// <see cref="M:FSharp.Collections.Immutable.Raise.invalidArg3ListsDifferent``1(System.String,System.String,System.String,System.Int32,System.Int32,System.Int32)"/>,
-/// with each length reduced by the length of the shortest list.
+/// Thrown when the lengths differ. The parameter name consists of the three names, and the message gives what is left of
+/// each list after the end of the shortest one, that is each length reduced by the length of the shortest list.
 /// </exception>
 /// <remarks>
 /// It is a check of its own, besides
@@ -458,11 +444,9 @@ let zip3 (name1 : string) (length1 : int) (name2 : string) (length2 : int) (name
 /// <param name="name">The name of the parameter of the list of lists: <c>"list"</c> for this function.</param>
 /// <param name="lengths">The lengths of the lists, in the order of the list of lists.</param>
 /// <exception cref="T:System.ArgumentException">
-/// The lengths differ. The exception is the one of
-/// <see cref="M:FSharp.Collections.Immutable.Raise.invalidArgDifferentListLength``1(System.String,System.String,System.Int32)"/>:
-/// the parameter name is the name of the shorter list of a pair that includes the first list, and the message says how
-/// much shorter it is. The lists are named by their positions: for the name <c>"list"</c>, <c>"list.[0]"</c>,
-/// <c>"list.[1]"</c> and so on.
+/// Thrown when the lengths differ. The parameter name is the name of the shorter list of a pair that includes the first
+/// list, and the message says by how many elements it is shorter. The lists are named by their positions: for the name
+/// <c>"list"</c>, <c>"list.[0]"</c>, <c>"list.[1]"</c> and so on.
 /// </exception>
 /// <remarks>
 /// <para>
@@ -512,11 +496,10 @@ let transpose (name : string) (lengths : int array) =
 /// <param name="sourceName">The name of the parameter of the input: <c>"source"</c> for these functions.</param>
 /// <param name="length">The length of the input.</param>
 /// <exception cref="T:System.ArgumentException">
-/// The count is negative (the exception of
-/// <see cref="M:FSharp.Collections.Immutable.ListChecks.nonNegative(System.String,System.Int32)"/>), or the count is
-/// positive and the input is empty (the message is
+/// Thrown when the count is negative; the parameter name is <paramref name="countName"/>. Thrown as well when the count is
+/// positive and the input is empty; the message is
 /// <see cref="P:FSharp.Collections.Immutable.ErrorStrings.InputSequenceEmpty"/>, and the parameter name is
-/// <paramref name="sourceName"/>).
+/// <paramref name="sourceName"/>.
 /// </exception>
 /// <remarks>
 /// A count of 0 draws nothing, so it is valid for an empty input.
@@ -562,9 +545,8 @@ let randomSample (countName : string) (count : int) (sourceName : string) (lengt
 /// <param name="length">The length of the list.</param>
 /// <returns>The number that the randomizer returned, times the length, without its fraction.</returns>
 /// <exception cref="T:System.ArgumentOutOfRangeException">
-/// The randomizer returned a number outside [0, 1), or not a number. The message is the one of
-/// <see cref="M:FSharp.Collections.Immutable.Raise.invalidArgRandomizerOutOfRange``1(System.String,System.Double)"/>, and
-/// the parameter name is <paramref name="name"/>.
+/// Thrown when the randomizer returns a number outside [0, 1), or not a number. The message gives the number and the range
+/// that is allowed; the parameter name is <paramref name="name"/>.
 /// </exception>
 /// <remarks>
 /// The check and the index are one function because the FSharp.Core functions with a randomizer test every number that it
