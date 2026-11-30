@@ -686,6 +686,7 @@ type FlatListTests () =
         let widened = FlatListOracles.stringsAsObjects (FlatList.ofArray [| "a"; "b" |])
         let asObjects (strings : string array) = strings |> Array.map (fun item -> item :> obj)
         let objects = FlatList.ofArray (asObjects [| "c" |])
+        let removable = FlatList.ofArray (asObjects [| "a"; "c"; "b" |])
 
         CollectionAssert.AreEqual (
             asObjects [| "a"; "b" |],
@@ -701,13 +702,13 @@ type FlatListTests () =
 
         CollectionAssert.AreEqual (
             asObjects [| "c" |],
-            FlatList.toArray (FlatList.except widened objects),
+            FlatList.toArray (FlatList.except widened removable),
             "FlatList.except must take the elements of a flat list of strings as objects"
         )
 
         CollectionAssert.AreEqual (
             asObjects [| "c" |],
-            FlatList.toArray (FlatList.removeMany widened (FlatList.ofArray (asObjects [| "a"; "c"; "b" |]))),
+            FlatList.toArray (FlatList.removeMany widened removable),
             "FlatList.removeMany must take the elements of a flat list of strings as objects"
         )
     [<TestMethod; DynamicData(nameof FlatListTests.NullSequenceMirrors)>]

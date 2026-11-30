@@ -215,20 +215,24 @@ type FlatListComputationExpressionTests () =
     [<TestMethod>]
     member _.``try finally runs the compensation`` () =
         let mutable compensated = false
+        let mutable compensatedInBody = false
 
         let array = flatList {
             try
                 yield 1
+                compensatedInBody <- compensated
             finally
                 compensated <- true
         }
 
+        Assert.IsFalse (compensatedInBody, "flatList must not run the compensation of try finally before the end of the body")
         Assert.IsTrue (compensated, "flatList must run the compensation of try finally")
         CollectionAssert.AreEqual ([| 1 |], FlatList.toArray array, "flatList must keep the elements of the body of try finally")
 
     [<TestMethod>]
     member _.``use disposes the resource after the body`` () =
         let mutable disposed = false
+        let mutable disposedInBody = false
 
         let array = flatList {
             use _resource = {
@@ -237,7 +241,9 @@ type FlatListComputationExpressionTests () =
             }
 
             yield 1
+            disposedInBody <- disposed
         }
 
+        Assert.IsFalse (disposedInBody, "flatList must not dispose the resource of use before the end of the body")
         Assert.IsTrue (disposed, "flatList must dispose the resource of use")
         CollectionAssert.AreEqual ([| 1 |], FlatList.toArray array, "flatList must keep the elements of the body of use")
