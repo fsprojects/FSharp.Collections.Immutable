@@ -397,7 +397,7 @@ type IMapTests () =
     member _.``map and choose keep the first of the keys that only the default comparer considers equal for an equal result``
         (name : string)
         =
-        // The builder of the result keeps the first binding of a key for an equal value (ADR 0001, D14)
+        // The builder of the result keeps the first binding of a key for an equal value
         let table : IMap<string, int> =
             (HashMap.forKeyComparer HashIdentity.Reference).ofArray [|
                 struct (MapInputs.Copy "ab", 1)
@@ -432,7 +432,7 @@ type IMapTests () =
     member _.``a value that the value comparer finds equal leaves the binding as it is``
         (implementation : MapImplementation, name : string)
         =
-        // The immutable dictionaries keep the binding, its key included, for an equal value (ADR 0001, D14)
+        // The immutable dictionaries keep the binding, its key included, for an equal value
         let table = tableOf implementation
         let result = equalValueCalls[name] table
         Assert.AreEqual<string>("uno", IMap.find "one" result, $"IMap.%s{name} must keep the current value")

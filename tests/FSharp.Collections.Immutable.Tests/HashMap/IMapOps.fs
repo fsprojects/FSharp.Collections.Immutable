@@ -53,7 +53,7 @@ let transform : MapTransformOps<IMap<int, string>> = {
 }
 
 /// The functions of the mutation facet: `addRange` and `setItems` of the module over key/value pairs, and of its nested
-/// modules over tuples (ADR 0001, D13).
+/// modules over tuples.
 let mutation : MapMutationOps<IMap<int, string>> = {
     Name = nameof IMap
     ParamName = id

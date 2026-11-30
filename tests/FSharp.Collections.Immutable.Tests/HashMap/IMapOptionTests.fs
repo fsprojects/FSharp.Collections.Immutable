@@ -90,7 +90,7 @@ type IMapOptionTests () =
     [<TestMethod>]
     member _.``change leaves the binding as it is for a value that the value comparer finds equal`` () =
         // The function calls IMap.change, whose tests cover both implementations; the immutable dictionaries keep the
-        // binding, its key included, for an equal value (ADR 0001, D14)
+        // binding, its key included, for an equal value
         let comparers =
             FSharp.Collections.Immutable.HashMap.forComparers StringComparer.OrdinalIgnoreCase StringComparer.OrdinalIgnoreCase
 

@@ -4,7 +4,7 @@ open Microsoft.VisualStudio.TestTools.UnitTesting
 
 /// <summary>
 /// The contract of the whole-map transformations that every map module provides: <c>HashMap</c>, <c>SortedMap</c>,
-/// <c>IMap</c> and <c>FrozenMap</c> (ADR 0001, Appendix B).
+/// <c>IMap</c> and <c>FrozenMap</c>.
 /// </summary>
 /// <remarks>
 /// The comparers of the results are collection-specific and have their own tests.

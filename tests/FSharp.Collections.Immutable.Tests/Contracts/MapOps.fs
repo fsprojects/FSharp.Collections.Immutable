@@ -8,7 +8,7 @@ open System.Collections.Generic
 /// </summary>
 /// <remarks>
 /// <para>
-/// A record of functions checks at compile time that a module provides every function of a facet (ADR 0001, D8). The
+/// A record of functions checks at compile time that a module provides every function of a facet. The
 /// fields follow the order of the signature files.
 /// </para>
 /// <para>
@@ -85,7 +85,7 @@ type MapTransformOps<'M> = {
 }
 
 /// <summary>
-/// The shapes of the bindings of a map (ADR 0001, D13): the rows of the tests of the functions that take bindings, which
+/// The shapes of the bindings of a map: the rows of the tests of the functions that take bindings, which
 /// convert their inputs, struct tuples, to the shape of the row.
 /// </summary>
 [<RequireQualifiedAccess>]
@@ -94,7 +94,7 @@ type BindingShape =
     | KeyValuePairs
     /// `'Key * 'Value`, the tuples of most F# code.
     | Tuples
-    /// `struct ('Key * 'Value)`, the tuples of ADR 0001, D3.
+    /// `struct ('Key * 'Value)`, the tuples of the default modules.
     | StructTuples
 
     /// Every shape: the rows of the tests that run once per shape. The property builds its rows on each read.
@@ -105,7 +105,7 @@ type BindingShape =
     }
 
 /// <summary>
-/// The functions of a map module that change a map by bindings of one shape (ADR 0001, D13): the module takes key/value
+/// The functions of a map module that change a map by bindings of one shape: the module takes key/value
 /// pairs, its nested modules <c>Tuple</c> and <c>ValueTuple</c> take reference and struct tuples.
 /// </summary>
 type MapShapeMutationOps<'Binding, 'M> = { AddRange : seq<'Binding> -> 'M -> 'M; SetItems : seq<'Binding> -> 'M -> 'M }
@@ -114,7 +114,7 @@ type MapShapeMutationOps<'Binding, 'M> = { AddRange : seq<'Binding> -> 'M -> 'M;
 /// The incremental changes of a map module for the contract tests.
 /// </summary>
 /// <remarks>
-/// A frozen map has no incremental changes, so its module does not derive this facet (ADR 0001, D1).
+/// A frozen map has no incremental changes, so its module does not derive this facet.
 /// </remarks>
 type MapMutationOps<'M> = {
     /// The name of the module, for the messages of the assertions.
@@ -142,8 +142,8 @@ type MapMutationOps<'M> = {
 }
 
 /// <summary>
-/// The functions of a map module that create a map from bindings of one shape (ADR 0001, D13): the overloads of the
-/// extension members, or of the members of a comparer struct (D12), for one shape.
+/// The functions of a map module that create a map from bindings of one shape: the overloads of the
+/// extension members, or of the members of a comparer struct, for one shape.
 /// </summary>
 type MapShapeCreationOps<'Binding, 'M> = {
     OfArray : 'Binding array -> 'M
@@ -157,7 +157,7 @@ type MapShapeCreationOps<'Binding, 'M> = {
 /// <remarks>
 /// <para>
 /// A collection derives the contract once for the functions with the default comparers and once for the members of its
-/// comparer struct with a key comparer that compares the absolute values of the keys (ADR 0001, D8 and D12).
+/// comparer struct with a key comparer that compares the absolute values of the keys.
 /// <see cref="P:FSharp.Collections.Immutable.Tests.MapCreationOps`1.EquivalentKey"/> tells the contract how the created maps
 /// look the keys up.
 /// </para>

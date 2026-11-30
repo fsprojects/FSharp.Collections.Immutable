@@ -5,7 +5,7 @@ open Microsoft.VisualStudio.TestTools.UnitTesting
 
 /// <summary>
 /// The contract of the creation functions of the concrete map modules and of their comparer structs: <c>HashMap</c>,
-/// <c>SortedMap</c> and <c>FrozenMap</c> (ADR 0001, Appendix B, D12 and D13).
+/// <c>SortedMap</c> and <c>FrozenMap</c>.
 /// </summary>
 /// <remarks>
 /// <para>
