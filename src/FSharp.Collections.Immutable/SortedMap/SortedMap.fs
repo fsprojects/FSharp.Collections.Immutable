@@ -5,15 +5,14 @@ open System.Collections.Generic
 open System.Collections.Immutable
 open System.Linq
 
-// The functions call the members of ImmutableSortedDictionary where it has them (ADR 0001, D5) and visit the bindings with
+// The functions call the members of ImmutableSortedDictionary where it has them and visit the bindings with
 // the algorithms that the map modules share (`Dictionaries` in Helper.fs). The transformations fill a builder that has the
-// comparers of the input, so that they keep them (D5, comparers). The functions that create a map from bindings are the
-// members of CustomComparersSortedMap (D12) and the static members of SortedMapExtensions (D13); the module has none of
+// comparers of the input, so that they keep them. The functions that create a map from bindings are the
+// members of CustomComparersSortedMap and the static members of SortedMapExtensions; the module has none of
 // their names, so that `SortedMap.ofSeq` reaches the overloads of the extensions.
 
-/// The struct with the default comparers: F# generic comparison of the keys, one cached comparer per type (D5), and the
-/// default equality comparer of the values. The creation functions are its members, so that each has one implementation
-/// (D12).
+/// The struct with the default comparers: F# generic comparison of the keys, one cached comparer per type, and the
+/// default equality comparer of the values. The creation functions are its members, so that each has one implementation.
 let private withDefaultComparers<'Key, 'Value when 'Key : not null and 'Key : comparison> () =
     CustomComparersSortedMap<'Key, 'Value> DefaultComparer<'Key>.Instance
 
@@ -243,7 +242,7 @@ let tryPick (chooser : 'Key -> 'Value -> 'U voption) (table : SortedMap<'Key, 'V
 // ---- Transformation ----
 
 // add is ImmutableSortedDictionary.Add: it throws for a key bound to another value and returns the map itself for an equal
-// binding. Map.add replaces the value, which setItem does (ADR 0001, D14)
+// binding. Map.add replaces the value, which setItem does
 [<CompiledName "Add">]
 let add (key : 'Key) (value : 'Value) (table : SortedMap<'Key, 'Value>) =
     checkNotNull (nameof table) table
@@ -252,7 +251,7 @@ let add (key : 'Key) (value : 'Value) (table : SortedMap<'Key, 'Value>) =
 [<CompiledName "AddRange">]
 let addRange (pairs : seq<KeyValuePair<'Key, 'Value>>) (table : SortedMap<'Key, 'Value>) =
     // A default flat list given as a sequence is as good as a null one: it fails when the BCL member enumerates it, and
-    // the exception would name the parameter of the member (ADR 0001, D6)
+    // the exception would name the parameter of the member
     checkNotNullOrDefaultSeq (nameof pairs) pairs
     checkNotNull (nameof table) table
     table.AddRange pairs
@@ -366,7 +365,7 @@ let toSeq (table : SortedMap<'Key, 'Value>) =
     Dictionaries.toSeq structPair table
 
 // The submodules take the bindings as tuples, convert them to key/value pairs on demand and call the members that the
-// functions of the module call, so that every shape has the semantics of the BCL member (D13).
+// functions of the module call, so that every shape has the semantics of the BCL member.
 [<RequireQualifiedAccess>]
 module Tuple =
 

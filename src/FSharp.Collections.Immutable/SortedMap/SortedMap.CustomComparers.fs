@@ -4,11 +4,11 @@ open System
 open System.Collections.Generic
 open System.Collections.Immutable
 
-// The struct holds the comparers and creates sorted maps with them (ADR 0001, D12). A struct cannot run code in a primary
+// The struct holds the comparers and creates sorted maps with them. A struct cannot run code in a primary
 // constructor, so the constructors that check the comparers are explicit. Every struct also has a default value that no
 // constructor checks; its fields are null, and the properties give it the comparers that the BCL takes for null ones,
 // which the members use. The struct cannot require F# comparison of the keys, because a custom comparer also serves keys
-// without it, so its default value cannot fall back to F# generic comparison as the functions of the module do (D5).
+// without it, so its default value cannot fall back to F# generic comparison as the functions of the module do.
 [<Struct; NoComparison; NoEquality>]
 type CustomComparersSortedMap<'Key, 'Value when 'Key : not null> =
 
@@ -28,8 +28,8 @@ type CustomComparersSortedMap<'Key, 'Value when 'Key : not null> =
 
     /// Sets the bindings, split into keys and values, one by one in a builder with the comparers, so that a later binding
     /// of a key replaces an earlier one, as in `Map.ofSeq`, unless the value comparer finds the two values equal: the
-    /// indexer of the builder then keeps the earlier binding, its key included, as .NET does (D14). Every shape of the
-    /// bindings creates its maps here (D13).
+    /// indexer of the builder then keeps the earlier binding, its key included, as .NET does. Every shape of the
+    /// bindings creates its maps here.
     member inline private this.Build ([<InlineIfLambda>] split : 'Binding -> struct ('Key * 'Value), elements : seq<'Binding>) =
         let builder = this.builder ()
         Dictionaries.setAll split builder elements
@@ -68,7 +68,7 @@ type CustomComparersSortedMap<'Key, 'Value when 'Key : not null> =
     [<CompiledName "OfSeq">]
     member this.ofSeq (elements : seq<KeyValuePair<'Key, 'Value>>) =
         // A default flat list given as a sequence is as good as a null one: it fails when it is enumerated, and the
-        // exception would name a parameter of the BCL (ADR 0001, D6)
+        // exception would name a parameter of the BCL
         checkNotNullOrDefaultSeq (nameof elements) elements
 
         match elements with
