@@ -1,6 +1,5 @@
 /// <summary>
-/// The buffer in which a function collects the elements that it chooses one by one, until it builds the tree of the result
-/// (ADR 0001, D5).
+/// The buffer in which a function collects the elements that it chooses one by one, until it builds the tree of the result.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -16,7 +15,7 @@
 /// <see cref="P:System.Buffers.ArrayPool`1.Shared"/> for a long one, which allocates nothing in the steady state. An array
 /// of the length of the source is more than the result needs when few of the elements are chosen, and it would be the
 /// array of a hundred million elements for a list of that length. The rented array is therefore at most
-/// <see cref="F:FSharp.Collections.Immutable.Buffers.PooledUpTo"/> elements long; a longer result moves into a list.
+/// <see cref="P:FSharp.Collections.Immutable.Buffers.PooledUpTo"/> elements long; a longer result moves into a list.
 /// </para>
 /// <para>
 /// The buffer is disposable, and the function that uses it disposes it: the rented array goes back to the pool also when
@@ -106,9 +105,7 @@ type ChosenBuffer<'T> (bound : int, pool : ArrayPool<'T>) =
         | null -> this.Spill().Add value
         | spilled -> spilled.Add value
 
-    /// <summary>
-    /// Appends an element.
-    /// </summary>
+    /// <summary>Appends an element.</summary>
     /// <param name="value">The element.</param>
     [<MethodImpl(MethodImplOptions.AggressiveInlining)>]
     member this.Add (value : 'T) =
