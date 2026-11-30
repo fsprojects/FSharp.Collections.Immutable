@@ -108,9 +108,7 @@ type EquatableArrayLinqExtensions =
     [<Extension>]
     static member Any : array : EquatableArray<'T> * predicate : Func<'T, bool> -> bool
 
-    /// <summary>
-    /// Returns the element at an index.
-    /// </summary>
+    /// <summary>Returns the element at an index.</summary>
     /// <remarks>
     /// An index out of range throws <see cref="T:System.IndexOutOfRangeException"/> from the array, not
     /// <see cref="T:System.ArgumentOutOfRangeException"/>, as <see cref="T:System.Linq.Enumerable"/> does for a list.
