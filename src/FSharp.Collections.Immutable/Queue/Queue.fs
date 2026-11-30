@@ -1029,3 +1029,10 @@ let toList (queue : Queue<'T>) =
 let toSeq (queue : Queue<'T>) =
     checkNotNull (nameof queue) queue
     queue :> seq<'T>
+
+// ---- Type-specific ----
+
+[<CompiledName "Clear">]
+let clear (queue : Queue<'T>) =
+    checkNotNull (nameof queue) queue
+    queue.Clear ()
