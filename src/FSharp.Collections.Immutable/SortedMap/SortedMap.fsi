@@ -183,9 +183,9 @@ val forKeyComparer : keyComparer : IComparer<'Key> -> CustomComparersSortedMap<'
 /// <see cref="M:Microsoft.FSharp.Core.LanguagePrimitives.FastGenericComparer``1"/>, which rejects a repeated key with
 /// another element and accepts one with an element that the default comparer of the values finds equal: the first element
 /// stays, its key included. The value of a binding is the element itself; with an element selector, as
-/// <c>ToImmutableSortedDictionary</c> takes one, <c>SortedMap.empty |> SortedMap.addRange (source |> Seq.map (fun x ->
-/// KeyValuePair (key x, element x)))</c> rejects a repeated key like the BCL does, and <c>SortedMap.ofSeq</c> of the mapped
-/// pairs lets the last binding win.
+/// <c>ToImmutableSortedDictionary</c> takes one,
+/// <c>SortedMap.empty |> SortedMap.addRange (source |> Seq.map (fun x -> KeyValuePair (key x, element x)))</c> rejects a
+/// repeated key like the BCL does, and <c>SortedMap.ofSeq</c> of the mapped pairs lets the last binding win.
 /// </remarks>
 [<CompiledName "OfSeqBy">]
 val ofSeqBy :
@@ -454,7 +454,7 @@ val tryGetKey : key : 'Key -> table : SortedMap<'Key, 'Value> -> 'Key voption
 /// The key comparer of the sorted map finds the key, and a key without a binding gives <see langword="false"/>. A
 /// <see langword="null"/> key throws, as it does in
 /// <see cref="M:FSharp.Collections.Immutable.SortedMap.ContainsKey``2(``0,System.Collections.Immutable.ImmutableSortedDictionary{``0,``1})"/>;
-/// the parameter of the exception is the one that the member names, <c>Key</c>.
+/// the exception names the parameter as the member does, <c>Key</c>.
 /// </para>
 /// <para>
 /// The value comparer of the sorted map decides whether the values are equal. No composition of the other functions asks
