@@ -3,7 +3,7 @@ namespace FSharp.Collections.Immutable.Tests
 open System.Collections.Frozen
 open Microsoft.VisualStudio.TestTools.UnitTesting
 
-// A frozen set is built once, so it derives no test class from the mutation contract (ADR 0001, D1).
+// A frozen set is built once, so it derives no test class from the mutation contract.
 
 /// The reading contract for `FrozenSet`.
 [<TestClass; FrozenSetTestCategory>]
