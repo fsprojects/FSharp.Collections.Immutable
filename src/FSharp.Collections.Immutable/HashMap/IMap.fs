@@ -4,11 +4,11 @@ module FSharp.Collections.Immutable.IMap
 open System.Collections.Generic
 open System.Collections.Immutable
 
-// The functions call the members of the interface where it has them (ADR 0001, D5) and visit the bindings with the
+// The functions call the members of the interface where it has them and visit the bindings with the
 // algorithms that the map modules share (`Dictionaries` in Helper/Dictionaries.fs). The interface hides the comparers of
 // a map, so the transformations that keep the type of the values build their result with `Clear` and `AddRange` of the
 // map itself, which keep its implementation and its comparers; the ones that change the type of the values build a hash
-// map with the default comparers (D5, comparers).
+// map with the default comparers.
 
 // ---- Properties ----
 
@@ -112,7 +112,7 @@ let tryPick (chooser : 'Key -> 'Value -> 'U voption) (table : IMap<'Key, 'Value>
 // ---- Transformation ----
 
 // add is IImmutableDictionary.Add, as HashMap.add is ImmutableDictionary.Add: it throws for a key bound to another value
-// and returns the map itself for an equal binding. Map.add replaces the value, which setItem does (ADR 0001, D14)
+// and returns the map itself for an equal binding. Map.add replaces the value, which setItem does
 [<CompiledName "Add">]
 let add (key : 'Key) (value : 'Value) (table : IMap<'Key, 'Value>) =
     checkNotNull (nameof table) table
@@ -250,7 +250,7 @@ let toSeq (table : IMap<'Key, 'Value>) =
     Dictionaries.toSeq structPair table
 
 // The submodules take the bindings as tuples, convert them to key/value pairs on demand and call the members that the
-// functions of the module call, so that every shape has the semantics of the member of the map (D13).
+// functions of the module call, so that every shape has the semantics of the member of the map.
 [<RequireQualifiedAccess>]
 module Tuple =
 

@@ -1,16 +1,16 @@
-/// <summary>
-/// Functions for <see cref="T:FSharp.Collections.Immutable.HashMap`2"/>, the immutable hash map.
-/// </summary>
+/// <summary>Functions for <see cref="T:FSharp.Collections.Immutable.HashMap`2"/>, the immutable hash map.</summary>
 /// <remarks>
 /// <para>
 /// The module mirrors <see cref="T:Microsoft.FSharp.Collections.MapModule"/>: each function with a name of that module has
-/// its semantics, its argument checks and its exceptions (ADR 0001), except
+/// its semantics, its argument checks and its exceptions, except
 /// <see cref="M:FSharp.Collections.Immutable.HashMap.Add``2(``0,``1,System.Collections.Immutable.ImmutableDictionary{``0,``1})"/>.
 /// It is the <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.Add(`0,`1)"/> of the BCL, as it was in 1.0.0:
-/// it throws for a key that is bound to another value, where <see cref="M:Microsoft.FSharp.Collections.MapModule.Add``2(``0,``1,Microsoft.FSharp.Collections.FSharpMap{``0,``1})"/> replaces the value, and
+/// it throws for a key that is bound to another value, where
+/// <see cref="M:Microsoft.FSharp.Collections.MapModule.Add``2(``0,``1,Microsoft.FSharp.Collections.FSharpMap{``0,``1})"/>
+/// replaces the value, and
 /// <see cref="M:FSharp.Collections.Immutable.HashMap.SetItem``2(``0,``1,System.Collections.Immutable.ImmutableDictionary{``0,``1})"/>
-/// replaces it (ADR 0001, D14). The other functions wrap a member of
-/// <see cref="T:System.Collections.Immutable.ImmutableDictionary`2"/> and keep its semantics and its exceptions.
+/// replaces it. The other functions wrap a member of <see cref="T:System.Collections.Immutable.ImmutableDictionary`2"/> and
+/// keep its semantics and its exceptions.
 /// </para>
 /// <para>
 /// A hash map enumerates its bindings in an unspecified order, which stays the same for the same map. The functions that
@@ -19,18 +19,19 @@
 /// </para>
 /// <para>
 /// A hash map compares its keys and its values with the equality comparers that it was created with. The functions of the
-/// module create hash maps with the default comparers, <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>;
+/// module create hash maps with the default comparers,
+/// <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>;
 /// <see cref="M:FSharp.Collections.Immutable.HashMap.ForComparers``2(System.Collections.Generic.IEqualityComparer{``0},System.Collections.Generic.IEqualityComparer{``1})"/>
-/// and <see cref="M:FSharp.Collections.Immutable.HashMap.ForKeyComparer``2(System.Collections.Generic.IEqualityComparer{``0})"/>
+/// and
+/// <see cref="M:FSharp.Collections.Immutable.HashMap.ForKeyComparer``2(System.Collections.Generic.IEqualityComparer{``0})"/>
 /// return a <see cref="T:FSharp.Collections.Immutable.CustomComparersHashMap`2"/>, which creates hash maps with other
-/// comparers (ADR 0001, D12). Every transformation keeps the key comparer. The transformations that keep the type of the
-/// values keep the value comparer, and the transformations that change it give the new values the default comparer of
-/// their type.
+/// comparers. Every transformation keeps the key comparer. The transformations that keep the type of the values keep the
+/// value comparer, and the transformations that change it give the new values the default comparer of their type.
 /// </para>
 /// <para>
 /// A new value of a key that the value comparer finds equal to the current one leaves the binding as it is, its key
 /// included, in the functions that set bindings and in the creation functions, as in
-/// <see cref="T:System.Collections.Immutable.ImmutableDictionary`2"/> (ADR 0001, D14).
+/// <see cref="T:System.Collections.Immutable.ImmutableDictionary`2"/>.
 /// </para>
 /// <para>
 /// The single-key idioms of the BCL are functions of the module or compositions of them. <c>TryGetValue</c> is
@@ -44,21 +45,23 @@
 /// <para>
 /// A builder is the BCL builder: the module creates it (<c>builder</c>, <c>toBuilder</c>, <c>build</c> and <c>update</c>)
 /// and turns it into a hash map (<c>ofBuilder</c>), and the members of the builder, such as <c>Add</c>, <c>AddRange</c>,
-/// <c>Remove</c>, <c>RemoveRange</c> and the indexer, are called on it. There is no builder module for maps (ADR 0001, D2).
+/// <c>Remove</c>, <c>RemoveRange</c> and the indexer, are called on it. There is no builder module for maps.
 /// </para>
 /// <para>
-/// A binding comes as a key/value pair, a reference tuple or a struct tuple (ADR 0001, D13). <c>HashMap.ofArray</c>,
-/// <c>HashMap.ofList</c> and <c>HashMap.ofSeq</c> take every shape: they are the static members of
+/// A binding comes as a key/value pair, a reference tuple or a struct tuple. <c>HashMap.ofArray</c>, <c>HashMap.ofList</c>
+/// and <c>HashMap.ofSeq</c> take every shape: they are the static members of
 /// <see cref="T:FSharp.Collections.Immutable.HashMapExtensions"/>, which the module leaves visible by having no functions
-/// with their names. <see cref="M:FSharp.Collections.Immutable.HashMap.AddRange``2(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}},System.Collections.Immutable.ImmutableDictionary{``0,``1})"/>
-/// and <see cref="M:FSharp.Collections.Immutable.HashMap.SetItems``2(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}},System.Collections.Immutable.ImmutableDictionary{``0,``1})"/>
+/// with their names.
+/// <see cref="M:FSharp.Collections.Immutable.HashMap.AddRange``2(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}},System.Collections.Immutable.ImmutableDictionary{``0,``1})"/>
+/// and
+/// <see cref="M:FSharp.Collections.Immutable.HashMap.SetItems``2(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}},System.Collections.Immutable.ImmutableDictionary{``0,``1})"/>
 /// take key/value pairs, and the nested modules <see cref="T:FSharp.Collections.Immutable.HashMap.Tuple"/> and
 /// <see cref="T:FSharp.Collections.Immutable.HashMap.ValueTuple"/> take reference and struct tuples.
 /// </para>
 /// <para>
 /// A <see langword="null"/> map, sequence, builder or comparer throws <see cref="T:System.ArgumentNullException"/>, and so
 /// does a default flat list that is given as a sequence: it fails when a function enumerates it, so it is as good as a
-/// <see langword="null"/> sequence (ADR 0001, D6).
+/// <see langword="null"/> sequence.
 /// </para>
 /// <para>
 /// Functions that return an optional value return a <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1"/>, and
@@ -76,12 +79,8 @@ open System.Collections.Immutable
 
 // ---- Creation ----
 
-/// <summary>
-/// The empty hash map, with the default comparers.
-/// </summary>
-/// <remarks>
-/// O(1). The value is <see cref="F:System.Collections.Immutable.ImmutableDictionary`2.Empty"/>.
-/// </remarks>
+/// <summary>The empty hash map, with the default comparers.</summary>
+/// <remarks>O(1). The value is <see cref="F:System.Collections.Immutable.ImmutableDictionary`2.Empty"/>.</remarks>
 [<GeneralizableValue>]
 [<CompiledName "Empty">]
 val empty<'Key, 'Value when 'Key : not null> : HashMap<'Key, 'Value>
@@ -97,7 +96,7 @@ val empty<'Key, 'Value when 'Key : not null> : HashMap<'Key, 'Value>
 /// </exception>
 /// <remarks>
 /// <para>
-/// O(1); the struct allocates nothing. Its members have the names of the creation functions of the module (ADR 0001, D12).
+/// O(1); the struct allocates nothing. Its members have the names of the creation functions of the module.
 /// </para>
 /// <para>
 /// The <c>ofSeq</c> member of the struct also gives an existing hash map these comparers, which is how to change the
@@ -134,7 +133,7 @@ val forComparers :
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="keyComparer"/> is <see langword="null"/>.</exception>
 /// <remarks>
 /// <para>
-/// O(1); the struct allocates nothing. Its members have the names of the creation functions of the module (ADR 0001, D12).
+/// O(1); the struct allocates nothing. Its members have the names of the creation functions of the module.
 /// </para>
 /// <para>
 /// The <c>ofSeq</c> member of the struct also gives an existing hash map this key comparer, with the default comparer of
@@ -162,13 +161,14 @@ val forKeyComparer : keyComparer : IEqualityComparer<'Key> -> CustomComparersHas
 /// <remarks>
 /// <para>
 /// O(n log n). A later binding of a key replaces an earlier one, unless the default comparer of the values finds the two
-/// values equal: then the earlier binding stays, its key included (ADR 0001, D14). A repeated key never throws.
+/// values equal: then the earlier binding stays, its key included. A repeated key never throws.
 /// </para>
 /// <para>
 /// The function wraps
 /// <see cref="M:System.Collections.Immutable.ImmutableDictionary.CreateRangeWithOverwrite``2(System.ReadOnlySpan{System.Collections.Generic.KeyValuePair{``0,``1}})"/>
-/// through <see cref="M:FSharp.Collections.Immutable.CustomComparersHashMap`2.OfReadOnlySpan(System.ReadOnlySpan{System.Collections.Generic.KeyValuePair{`0,`1}})"/>.
-/// A span has one shape, so there are no overloads for tuples (ADR 0001, D13).
+/// through
+/// <see cref="M:FSharp.Collections.Immutable.CustomComparersHashMap`2.OfReadOnlySpan(System.ReadOnlySpan{System.Collections.Generic.KeyValuePair{`0,`1}})"/>.
+/// A span has one shape, so there are no overloads for tuples.
 /// </para>
 /// <para>
 /// A <see cref="T:System.Span`1"/> goes to
@@ -196,17 +196,15 @@ val ofReadOnlySpan : span : ReadOnlySpan<KeyValuePair<'Key, 'Value>> -> HashMap<
 /// O(n log n). The function wraps
 /// <see cref="M:System.Collections.Immutable.ImmutableDictionary.ToImmutableDictionary``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1})"/>,
 /// which rejects a repeated key with another element and accepts one with an element that the default comparer of the
-/// values finds equal: the first element stays, its key included (ADR 0001, D14). The value of a binding is the element
-/// itself; with an element selector, as <c>ToImmutableDictionary</c> takes one,
-/// <c>HashMap.empty |> HashMap.addRange (source |> Seq.map (fun x -> KeyValuePair (key x, element x)))</c> rejects a
-/// repeated key like the BCL does, and <c>HashMap.ofSeq</c> of the mapped pairs lets the last binding win.
+/// values finds equal: the first element stays, its key included. The value of a binding is the element itself; with an
+/// element selector, as <c>ToImmutableDictionary</c> takes one, <c>HashMap.empty |> HashMap.addRange (source |> Seq.map
+/// (fun x -> KeyValuePair (key x, element x)))</c> rejects a repeated key like the BCL does, and <c>HashMap.ofSeq</c> of
+/// the mapped pairs lets the last binding win.
 /// </remarks>
 [<CompiledName "OfSeqBy">]
 val ofSeqBy : projection : ('Value -> 'Key) -> source : seq<'Value> -> HashMap<'Key, 'Value>
 
-/// <summary>
-/// Creates a hash map from a copy of a span of key/value pairs.
-/// </summary>
+/// <summary>Creates a hash map from a copy of a span of key/value pairs.</summary>
 /// <param name="span">The input span of key/value pairs.</param>
 /// <returns>The hash map of the bindings, with the default comparers.</returns>
 /// <remarks>
@@ -215,7 +213,7 @@ val ofSeqBy : projection : ('Value -> 'Key) -> source : seq<'Value> -> HashMap<'
 /// hash map as
 /// <see cref="M:FSharp.Collections.Immutable.HashMap.OfReadOnlySpan``2(System.ReadOnlySpan{System.Collections.Generic.KeyValuePair{``0,``1}})"/>
 /// does: a later binding of a key replaces an earlier one, unless the default comparer of the values finds the two values
-/// equal, and a repeated key never throws (ADR 0001, D14).
+/// equal, and a repeated key never throws.
 /// </para>
 /// <para>
 /// An array converts to the parameter only when the types of the call are known, from an annotation of the result or from
@@ -236,9 +234,7 @@ val singleton : key : 'Key -> value : 'Value -> HashMap<'Key, 'Value>
 
 // ---- Builder ----
 
-/// <summary>
-/// Creates a hash map with a builder that an action fills.
-/// </summary>
+/// <summary>Creates a hash map with a builder that an action fills.</summary>
 /// <param name="action">The action that sets the bindings in the builder, which has the default comparers.</param>
 /// <returns>The hash map of the bindings that the action set, with the default comparers.</returns>
 /// <remarks>
@@ -252,7 +248,7 @@ val singleton : key : 'Key -> value : 'Value -> HashMap<'Key, 'Value>
 /// </para>
 /// <para>
 /// The indexer of the builder keeps the earlier binding of a key for a value that the value comparer finds equal, its key
-/// included (ADR 0001, D14).
+/// included.
 /// </para>
 /// </remarks>
 /// <example id="hashMap-build-1">
@@ -264,19 +260,13 @@ val singleton : key : 'Key -> value : 'Value -> HashMap<'Key, 'Value>
 [<CompiledName "Build">]
 val build : action : (HashMap<'Key, 'Value>.Builder -> unit) -> HashMap<'Key, 'Value>
 
-/// <summary>
-/// Creates an empty builder with the default comparers.
-/// </summary>
+/// <summary>Creates an empty builder with the default comparers.</summary>
 /// <returns>The builder.</returns>
-/// <remarks>
-/// O(1). The function wraps <see cref="M:System.Collections.Immutable.ImmutableDictionary.CreateBuilder``2"/>.
-/// </remarks>
+/// <remarks>O(1). The function wraps <see cref="M:System.Collections.Immutable.ImmutableDictionary.CreateBuilder``2"/>.</remarks>
 [<CompiledName "CreateBuilder">]
 val builder : unit -> HashMap<'Key, 'Value>.Builder
 
-/// <summary>
-/// Returns the contents of a builder as a hash map.
-/// </summary>
+/// <summary>Returns the contents of a builder as a hash map.</summary>
 /// <param name="builder">The builder, which stays usable.</param>
 /// <returns>The hash map of the bindings of the builder, with its comparers.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="builder"/> is <see langword="null"/>.</exception>
@@ -288,15 +278,11 @@ val builder : unit -> HashMap<'Key, 'Value>.Builder
 [<CompiledName "OfBuilder">]
 val ofBuilder : builder : HashMap<'Key, 'Value>.Builder -> HashMap<'Key, 'Value>
 
-/// <summary>
-/// Creates a builder that contains the bindings of a hash map.
-/// </summary>
+/// <summary>Creates a builder that contains the bindings of a hash map.</summary>
 /// <param name="table">The input hash map, which stays unchanged.</param>
 /// <returns>The builder, with the comparers of the hash map.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(1). The function wraps <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.ToBuilder"/>.
-/// </remarks>
+/// <remarks>O(1). The function wraps <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.ToBuilder"/>.</remarks>
 [<CompiledName "ToBuilder">]
 val toBuilder : table : HashMap<'Key, 'Value> -> HashMap<'Key, 'Value>.Builder
 
@@ -344,15 +330,11 @@ val count : table : HashMap<'Key, 'Value> -> int
 [<CompiledName "IsEmpty">]
 val isEmpty : table : HashMap<'Key, 'Value> -> bool
 
-/// <summary>
-/// Returns the equality comparer of the keys.
-/// </summary>
+/// <summary>Returns the equality comparer of the keys.</summary>
 /// <param name="table">The input hash map.</param>
 /// <returns>The key comparer.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(1). The function wraps <see cref="P:System.Collections.Immutable.ImmutableDictionary`2.KeyComparer"/>.
-/// </remarks>
+/// <remarks>O(1). The function wraps <see cref="P:System.Collections.Immutable.ImmutableDictionary`2.KeyComparer"/>.</remarks>
 [<CompiledName "KeyComparer">]
 val keyComparer : table : HashMap<'Key, 'Value> -> IEqualityComparer<'Key>
 
@@ -367,15 +349,11 @@ val keyComparer : table : HashMap<'Key, 'Value> -> IEqualityComparer<'Key>
 [<CompiledName "Keys">]
 val keys : table : HashMap<'Key, 'Value> -> ICollection<'Key>
 
-/// <summary>
-/// Returns the equality comparer of the values.
-/// </summary>
+/// <summary>Returns the equality comparer of the values.</summary>
 /// <param name="table">The input hash map.</param>
 /// <returns>The value comparer.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(1). The function wraps <see cref="P:System.Collections.Immutable.ImmutableDictionary`2.ValueComparer"/>.
-/// </remarks>
+/// <remarks>O(1). The function wraps <see cref="P:System.Collections.Immutable.ImmutableDictionary`2.ValueComparer"/>.</remarks>
 [<CompiledName "ValueComparer">]
 val valueComparer : table : HashMap<'Key, 'Value> -> IEqualityComparer<'Value>
 
@@ -388,9 +366,7 @@ val valueComparer : table : HashMap<'Key, 'Value> -> IEqualityComparer<'Value>
 /// takes O(n) in the value comparer.
 /// </returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(1).
-/// </remarks>
+/// <remarks>O(1).</remarks>
 [<CompiledName "Values">]
 val values : table : HashMap<'Key, 'Value> -> ICollection<'Value>
 
@@ -407,11 +383,12 @@ val values : table : HashMap<'Key, 'Value> -> ICollection<'Value>
 val find : key : 'Key -> table : HashMap<'Key, 'Value> -> 'Value
 
 /// <summary>
-/// Returns the value of a key, or <c>ValueNone</c> when the hash map has no binding of the key.
+/// Returns the value of a key, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when the hash map has
+/// no binding of the key.
 /// </summary>
 /// <param name="key">The key to find.</param>
 /// <param name="table">The input hash map.</param>
-/// <returns>The value of the key, or <c>ValueNone</c>.</returns>
+/// <returns>The value of the key, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
 /// <remarks>
 /// O(log n). The function is the <c>TryGetValue</c> of the BCL with a <c>voption</c> instead of the <c>out</c> parameter.
@@ -422,11 +399,15 @@ val find : key : 'Key -> table : HashMap<'Key, 'Value> -> 'Value
 val tryFind : key : 'Key -> table : HashMap<'Key, 'Value> -> 'Value voption
 
 /// <summary>
-/// Returns the key of the hash map that equals a key in the key comparer, or <c>ValueNone</c>.
+/// Returns the key of the hash map that equals a key in the key comparer, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
 /// <param name="key">The key to find.</param>
 /// <param name="table">The input hash map.</param>
-/// <returns>The key that the hash map holds, which can differ from the given one, or <c>ValueNone</c>.</returns>
+/// <returns>
+/// The key that the hash map holds, which can differ from the given one, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
 /// <remarks>
 /// O(log n). The function wraps <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.TryGetKey(`0,`0@)"/>.
@@ -512,9 +493,7 @@ val exists : predicate : ('Key -> 'Value -> bool) -> table : HashMap<'Key, 'Valu
 /// <returns>The key of the first binding that satisfies the predicate.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
 /// <exception cref="T:System.Collections.Generic.KeyNotFoundException">Thrown when no binding satisfies the predicate.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "FindKey">]
 val findKey : predicate : ('Key -> 'Value -> bool) -> table : HashMap<'Key, 'Value> -> 'Key
 
@@ -530,40 +509,45 @@ val forall : predicate : ('Key -> 'Value -> bool) -> table : HashMap<'Key, 'Valu
 /// <summary>
 /// Returns the first value, in the order of enumeration, that the chooser returns for the bindings.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>ValueNone</c> to go on.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to go on.
+/// </param>
 /// <param name="table">The input hash map.</param>
 /// <returns>The first chosen value.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <exception cref="T:System.Collections.Generic.KeyNotFoundException">Thrown when the chooser returns <c>ValueNone</c> for every binding.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <exception cref="T:System.Collections.Generic.KeyNotFoundException">
+/// Thrown when the chooser returns <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> for every binding.
+/// </exception>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Pick">]
 val pick : chooser : ('Key -> 'Value -> 'U voption) -> table : HashMap<'Key, 'Value> -> 'U
 
 /// <summary>
-/// Returns the key of the first binding, in the order of enumeration, that satisfies the predicate, or <c>ValueNone</c>.
+/// Returns the key of the first binding, in the order of enumeration, that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
 /// <param name="predicate">The function to test the bindings.</param>
 /// <param name="table">The input hash map.</param>
-/// <returns>The key of the first binding that satisfies the predicate, or <c>ValueNone</c>.</returns>
+/// <returns>
+/// The key of the first binding that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryFindKey">]
 val tryFindKey : predicate : ('Key -> 'Value -> bool) -> table : HashMap<'Key, 'Value> -> 'Key voption
 
 /// <summary>
-/// Returns the first value, in the order of enumeration, that the chooser returns for the bindings, or <c>ValueNone</c>.
+/// Returns the first value, in the order of enumeration, that the chooser returns for the bindings, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>ValueNone</c> to go on.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to go on.
+/// </param>
 /// <param name="table">The input hash map.</param>
-/// <returns>The first chosen value, or <c>ValueNone</c>.</returns>
+/// <returns>The first chosen value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryPick">]
 val tryPick : chooser : ('Key -> 'Value -> 'U voption) -> table : HashMap<'Key, 'Value> -> 'U voption
 
@@ -582,10 +566,11 @@ val tryPick : chooser : ('Key -> 'Value -> 'U voption) -> table : HashMap<'Key, 
 /// </exception>
 /// <remarks>
 /// <para>
-/// O(log n). The function wraps <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.Add(`0,`1)"/> and
-/// behaves as it does (ADR 0001, D14), as the 1.0.0 function did: it does not replace the value of a key, where
-/// <see cref="M:Microsoft.FSharp.Collections.MapModule.Add``2(``0,``1,Microsoft.FSharp.Collections.FSharpMap{``0,``1})"/> does. When the value comparer of the hash map finds the value equal to the current value of the key, the
-/// binding stays as it is, its key included, and the input itself comes back.
+/// O(log n). The function wraps <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.Add(`0,`1)"/> and behaves
+/// as it does, as the 1.0.0 function did: it does not replace the value of a key, where
+/// <see cref="M:Microsoft.FSharp.Collections.MapModule.Add``2(``0,``1,Microsoft.FSharp.Collections.FSharpMap{``0,``1})"/>
+/// does. When the value comparer of the hash map finds the value equal to the current value of the key, the binding stays
+/// as it is, its key included, and the input itself comes back.
 /// </para>
 /// <para>
 /// Use <see cref="M:FSharp.Collections.Immutable.HashMap.SetItem``2(``0,``1,System.Collections.Immutable.ImmutableDictionary{``0,``1})"/>
@@ -612,7 +597,7 @@ val add : key : 'Key -> value : 'Value -> table : HashMap<'Key, 'Value> -> HashM
 /// O(m log(n + m)). The function wraps
 /// <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.AddRange(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{`0,`1}})"/>,
 /// which rejects another value of a key and accepts a pair whose value the value comparer finds equal to the value of the
-/// key, leaving that binding as it is, its key included (ADR 0001, D14). Use
+/// key, leaving that binding as it is, its key included. Use
 /// <see cref="M:FSharp.Collections.Immutable.HashMap.SetItems``2(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}},System.Collections.Immutable.ImmutableDictionary{``0,``1})"/>
 /// to replace the values, and <see cref="T:FSharp.Collections.Immutable.HashMap.Tuple"/> and
 /// <see cref="T:FSharp.Collections.Immutable.HashMap.ValueTuple"/> to add tuples.
@@ -625,8 +610,8 @@ val addRange : pairs : seq<KeyValuePair<'Key, 'Value>> -> table : HashMap<'Key, 
 /// </summary>
 /// <param name="key">The key.</param>
 /// <param name="f">
-/// The function that takes the current value or <c>ValueNone</c>, and returns the new value or <c>ValueNone</c> to remove
-/// the binding.
+/// The function that takes the current value or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>, and
+/// returns the new value or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to remove the binding.
 /// </param>
 /// <param name="table">The input hash map.</param>
 /// <returns>The hash map with the changed binding; the input itself when nothing changes.</returns>
@@ -635,7 +620,7 @@ val addRange : pairs : seq<KeyValuePair<'Key, 'Value>> -> table : HashMap<'Key, 
 /// <para>
 /// O(log n). When <paramref name="f"/> returns a value that the value comparer of the hash map finds equal to the current
 /// value, the binding stays as it is, its key included, as in
-/// <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.SetItem(`0,`1)"/> (ADR 0001, D14).
+/// <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.SetItem(`0,`1)"/>.
 /// </para>
 /// <para>
 /// Adding a binding only when the key has none is <c>HashMap.change key (function ValueNone -> ValueSome value | existing -> existing)</c>,
@@ -648,27 +633,24 @@ val change : key : 'Key -> f : ('Value voption -> 'Value voption) -> table : Has
 /// <summary>
 /// Returns a hash map of the values that the chooser returns for the bindings, under their keys.
 /// </summary>
-/// <param name="chooser">The function that returns the new value, or <c>ValueNone</c> to drop the binding.</param>
+/// <param name="chooser">
+/// The function that returns the new value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to drop
+/// the binding.
+/// </param>
 /// <param name="table">The input hash map.</param>
 /// <returns>
 /// The hash map of the chosen values, with the key comparer of the input and the default comparer of the new values.
 /// </returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n log n).
-/// </remarks>
+/// <remarks>O(n log n).</remarks>
 [<CompiledName "Choose">]
 val choose : chooser : ('Key -> 'Value -> 'U voption) -> table : HashMap<'Key, 'Value> -> HashMap<'Key, 'U>
 
-/// <summary>
-/// Returns an empty hash map with the comparers of a hash map.
-/// </summary>
+/// <summary>Returns an empty hash map with the comparers of a hash map.</summary>
 /// <param name="table">The input hash map.</param>
 /// <returns>The empty hash map; the input itself when it is empty.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(1). The function wraps <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.Clear"/>.
-/// </remarks>
+/// <remarks>O(1). The function wraps <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.Clear"/>.</remarks>
 [<CompiledName "Clear">]
 val clear : table : HashMap<'Key, 'Value> -> HashMap<'Key, 'Value>
 
@@ -690,9 +672,7 @@ val filter : predicate : ('Key -> 'Value -> bool) -> table : HashMap<'Key, 'Valu
 /// The hash map of the results, with the key comparer of the input and the default comparer of the new values.
 /// </returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n log n).
-/// </remarks>
+/// <remarks>O(n log n).</remarks>
 [<CompiledName "Map">]
 val map : mapping : ('Key -> 'Value -> 'U) -> table : HashMap<'Key, 'Value> -> HashMap<'Key, 'U>
 
@@ -705,9 +685,7 @@ val map : mapping : ('Key -> 'Value -> 'U) -> table : HashMap<'Key, 'Value> -> H
 [<CompiledName "Remove">]
 val remove : key : 'Key -> table : HashMap<'Key, 'Value> -> HashMap<'Key, 'Value>
 
-/// <summary>
-/// Returns a hash map without the bindings of keys.
-/// </summary>
+/// <summary>Returns a hash map without the bindings of keys.</summary>
 /// <param name="keys">The keys to remove; a key without a binding is skipped.</param>
 /// <param name="table">The input hash map.</param>
 /// <returns>The hash map without the bindings.</returns>
@@ -729,10 +707,12 @@ val removeRange : keys : seq<'Key> -> table : HashMap<'Key, 'Value> -> HashMap<'
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
 /// <remarks>
 /// O(log n). The function wraps <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.SetItem(`0,`1)"/> and
-/// replaces the value of a key, as <see cref="M:Microsoft.FSharp.Collections.MapModule.Add``2(``0,``1,Microsoft.FSharp.Collections.FSharpMap{``0,``1})"/> does, where
+/// replaces the value of a key, as
+/// <see cref="M:Microsoft.FSharp.Collections.MapModule.Add``2(``0,``1,Microsoft.FSharp.Collections.FSharpMap{``0,``1})"/>
+/// does, where
 /// <see cref="M:FSharp.Collections.Immutable.HashMap.Add``2(``0,``1,System.Collections.Immutable.ImmutableDictionary{``0,``1})"/>
 /// throws for a key that is bound to another value. When the value comparer of the hash map finds the value equal to the
-/// current value of the key, the binding stays as it is, its key included (ADR 0001, D14).
+/// current value of the key, the binding stays as it is, its key included.
 /// </remarks>
 [<CompiledName "SetItem">]
 val setItem : key : 'Key -> value : 'Value -> table : HashMap<'Key, 'Value> -> HashMap<'Key, 'Value>
@@ -747,10 +727,9 @@ val setItem : key : 'Key -> value : 'Value -> table : HashMap<'Key, 'Value> -> H
 /// <remarks>
 /// O(m log(n + m)). The function wraps
 /// <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.SetItems(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{`0,`1}})"/>.
-/// A pair whose value the value comparer finds equal to the current value of its key, or to the value of an earlier pair
-/// of the key, leaves that binding as it is, its key included (ADR 0001, D14).
-/// <see cref="T:FSharp.Collections.Immutable.HashMap.Tuple"/> and <see cref="T:FSharp.Collections.Immutable.HashMap.ValueTuple"/>
-/// set tuples.
+/// A pair whose value the value comparer finds equal to the current value of its key, or to the value of an earlier pair of
+/// the key, leaves that binding as it is, its key included. <see cref="T:FSharp.Collections.Immutable.HashMap.Tuple"/> and
+/// <see cref="T:FSharp.Collections.Immutable.HashMap.ValueTuple"/> set tuples.
 /// </remarks>
 [<CompiledName "SetItems">]
 val setItems : pairs : seq<KeyValuePair<'Key, 'Value>> -> table : HashMap<'Key, 'Value> -> HashMap<'Key, 'Value>
@@ -765,9 +744,7 @@ val setItems : pairs : seq<KeyValuePair<'Key, 'Value>> -> table : HashMap<'Key, 
 /// <param name="table">The input hash map.</param>
 /// <returns>The final state.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Fold">]
 val fold : folder : ('State -> 'Key -> 'Value -> 'State) -> state : 'State -> table : HashMap<'Key, 'Value> -> 'State
 
@@ -794,9 +771,7 @@ val foldBack : folder : ('Key -> 'Value -> 'State -> 'State) -> table : HashMap<
 /// <param name="action">The action.</param>
 /// <param name="table">The input hash map.</param>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Iterate">]
 val iter : action : ('Key -> 'Value -> unit) -> table : HashMap<'Key, 'Value> -> unit
 
@@ -825,9 +800,7 @@ val partition :
 /// <param name="table">The input hash map.</param>
 /// <returns>The array of key/value pairs.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "ToArray">]
 val toArray : table : HashMap<'Key, 'Value> -> struct ('Key * 'Value) array
 
@@ -845,9 +818,7 @@ val toList : table : HashMap<'Key, 'Value> -> struct ('Key * 'Value) list
 /// <param name="table">The input hash map.</param>
 /// <returns>The sequence of key/value pairs, computed on demand.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(1); O(n) to enumerate.
-/// </remarks>
+/// <remarks>O(1); O(n) to enumerate.</remarks>
 [<CompiledName "ToSeq">]
 val toSeq : table : HashMap<'Key, 'Value> -> seq<struct ('Key * 'Value)>
 
@@ -857,7 +828,7 @@ val toSeq : table : HashMap<'Key, 'Value> -> seq<struct ('Key * 'Value)>
 /// </summary>
 /// <remarks>
 /// A function of the module takes one shape of the bindings, so the shape of the tuples of most F# code has a module of its
-/// own (ADR 0001, D13): <c>HashMap.Tuple.addRange pairs table</c>. The functions resolve after
+/// own: <c>HashMap.Tuple.addRange pairs table</c>. The functions resolve after
 /// <c>open FSharp.Collections.Immutable.Tuple</c> too, whose <c>HashMap</c> module has no nested module of this name.
 /// </remarks>
 [<RequireQualifiedAccess>]
@@ -880,7 +851,7 @@ module Tuple =
     /// O(m log(n + m)). The function wraps
     /// <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.AddRange(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{`0,`1}})"/>,
     /// which rejects another value of a key and accepts a tuple whose value the value comparer finds equal to the value of
-    /// the key, leaving that binding as it is, its key included (ADR 0001, D14).
+    /// the key, leaving that binding as it is, its key included.
     /// </remarks>
     [<CompiledName "AddRange">]
     val addRange : pairs : seq<'Key * 'Value> -> table : HashMap<'Key, 'Value> -> HashMap<'Key, 'Value>
@@ -896,7 +867,7 @@ module Tuple =
     /// O(m log(n + m)). The function wraps
     /// <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.SetItems(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{`0,`1}})"/>.
     /// A tuple whose value the value comparer finds equal to the current value of its key, or to the value of an earlier
-    /// tuple of the key, leaves that binding as it is, its key included (ADR 0001, D14).
+    /// tuple of the key, leaves that binding as it is, its key included.
     /// </remarks>
     [<CompiledName "SetItems">]
     val setItems : pairs : seq<'Key * 'Value> -> table : HashMap<'Key, 'Value> -> HashMap<'Key, 'Value>
@@ -906,8 +877,8 @@ module Tuple =
 /// key/value pairs.
 /// </summary>
 /// <remarks>
-/// A function of the module takes one shape of the bindings, so the struct tuples of ADR 0001, D3 have a module of their own
-/// (D13): <c>HashMap.ValueTuple.setItems pairs table</c>.
+/// A function of the module takes one shape of the bindings, so the struct tuples have a module of their own:
+/// <c>HashMap.ValueTuple.setItems pairs table</c>.
 /// </remarks>
 [<RequireQualifiedAccess>]
 module ValueTuple =
@@ -929,7 +900,7 @@ module ValueTuple =
     /// O(m log(n + m)). The function wraps
     /// <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.AddRange(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{`0,`1}})"/>,
     /// which rejects another value of a key and accepts a tuple whose value the value comparer finds equal to the value of
-    /// the key, leaving that binding as it is, its key included (ADR 0001, D14).
+    /// the key, leaving that binding as it is, its key included.
     /// </remarks>
     [<CompiledName "AddRange">]
     val addRange : pairs : seq<struct ('Key * 'Value)> -> table : HashMap<'Key, 'Value> -> HashMap<'Key, 'Value>
@@ -945,7 +916,7 @@ module ValueTuple =
     /// O(m log(n + m)). The function wraps
     /// <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.SetItems(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{`0,`1}})"/>.
     /// A tuple whose value the value comparer finds equal to the current value of its key, or to the value of an earlier
-    /// tuple of the key, leaves that binding as it is, its key included (ADR 0001, D14).
+    /// tuple of the key, leaves that binding as it is, its key included.
     /// </remarks>
     [<CompiledName "SetItems">]
     val setItems : pairs : seq<struct ('Key * 'Value)> -> table : HashMap<'Key, 'Value> -> HashMap<'Key, 'Value>

@@ -5,7 +5,7 @@ open System.Collections.Generic
 
 /// <summary>
 /// The equality comparers of the keys and the values of hash maps, with the creation functions of
-/// <see cref="T:FSharp.Collections.Immutable.HashMap"/> that create hash maps with them (ADR 0001, D12).
+/// <see cref="T:FSharp.Collections.Immutable.HashMap"/> that create hash maps with them.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -14,14 +14,14 @@ open System.Collections.Generic
 /// create the struct. Its members have the names of the creation functions of the module and the comparers of the struct.
 /// </para>
 /// <para>
-/// <c>ofArray</c>, <c>ofList</c> and <c>ofSeq</c> take the bindings as key/value pairs, reference tuples or struct
-/// tuples (ADR 0001, D13). A later binding of a key replaces an earlier one, as in
+/// <c>ofArray</c>, <c>ofList</c> and <c>ofSeq</c> take the bindings as key/value pairs, reference tuples or struct tuples.
+/// A later binding of a key replaces an earlier one, as in
 /// <see cref="M:Microsoft.FSharp.Collections.MapModule.OfSeq``2(System.Collections.Generic.IEnumerable{System.Tuple{``0,``1}})"/>,
 /// unless the value comparer finds the two values equal: then the earlier binding stays, its key included, as in the
-/// builder of <see cref="T:System.Collections.Immutable.ImmutableDictionary`2"/> (ADR 0001, D14). A repeated key never
-/// throws, where <see cref="M:System.Collections.Immutable.ImmutableDictionary.CreateRange``2(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}})"/>
-/// rejects another value of it: to reject it, add the bindings to an empty map,
-/// <c>(HashMap.forComparers keyComparer valueComparer).empty |> HashMap.addRange pairs</c>.
+/// builder of <see cref="T:System.Collections.Immutable.ImmutableDictionary`2"/>. A repeated key never throws, where
+/// <see cref="M:System.Collections.Immutable.ImmutableDictionary.CreateRange``2(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}})"/>
+/// rejects another value of it: to reject it, add the bindings to an empty map, <c>(HashMap.forComparers keyComparer
+/// valueComparer).empty |> HashMap.addRange pairs</c>.
 /// </para>
 /// <para>
 /// <c>ofSeq</c> also takes an existing map, because a map is a sequence of key/value pairs, and gives its bindings the
@@ -68,16 +68,12 @@ type CustomComparersHashMap<'Key, 'Value when 'Key : not null> =
     /// </summary>
     /// <param name="keyComparer">The equality comparer of the keys.</param>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="keyComparer"/> is <see langword="null"/>.</exception>
-    /// <remarks>
-    /// The values compare with <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>.
-    /// </remarks>
+    /// <remarks>The values compare with <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>.</remarks>
     new : keyComparer : IEqualityComparer<'Key> -> CustomComparersHashMap<'Key, 'Value>
 
     // ---- Creation ----
 
-    /// <summary>
-    /// The empty hash map with the comparers.
-    /// </summary>
+    /// <summary>The empty hash map with the comparers.</summary>
     /// <remarks>
     /// O(1). The property wraps
     /// <see cref="M:System.Collections.Immutable.ImmutableDictionary.Create``2(System.Collections.Generic.IEqualityComparer{``0},System.Collections.Generic.IEqualityComparer{``1})"/>.
@@ -93,7 +89,7 @@ type CustomComparersHashMap<'Key, 'Value when 'Key : not null> =
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/>.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the value comparer finds the two values equal:
-    /// then the earlier binding stays, its key included (ADR 0001, D14).
+    /// then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfArray">]
     member ofArray : elements : KeyValuePair<'Key, 'Value> array -> HashMap<'Key, 'Value>
@@ -106,7 +102,7 @@ type CustomComparersHashMap<'Key, 'Value when 'Key : not null> =
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/>.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the value comparer finds the two values equal:
-    /// then the earlier binding stays, its key included (ADR 0001, D14).
+    /// then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfArray">]
     member ofArray : elements : ('Key * 'Value) array -> HashMap<'Key, 'Value>
@@ -119,7 +115,7 @@ type CustomComparersHashMap<'Key, 'Value when 'Key : not null> =
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/>.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the value comparer finds the two values equal:
-    /// then the earlier binding stays, its key included (ADR 0001, D14).
+    /// then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfArray">]
     member ofArray : elements : struct ('Key * 'Value) array -> HashMap<'Key, 'Value>
@@ -131,7 +127,7 @@ type CustomComparersHashMap<'Key, 'Value when 'Key : not null> =
     /// <returns>The hash map of the bindings.</returns>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the value comparer finds the two values equal:
-    /// then the earlier binding stays, its key included (ADR 0001, D14).
+    /// then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfList">]
     member ofList : elements : KeyValuePair<'Key, 'Value> list -> HashMap<'Key, 'Value>
@@ -143,7 +139,7 @@ type CustomComparersHashMap<'Key, 'Value when 'Key : not null> =
     /// <returns>The hash map of the bindings.</returns>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the value comparer finds the two values equal:
-    /// then the earlier binding stays, its key included (ADR 0001, D14).
+    /// then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfList">]
     member ofList : elements : ('Key * 'Value) list -> HashMap<'Key, 'Value>
@@ -155,7 +151,7 @@ type CustomComparersHashMap<'Key, 'Value when 'Key : not null> =
     /// <returns>The hash map of the bindings.</returns>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the value comparer finds the two values equal:
-    /// then the earlier binding stays, its key included (ADR 0001, D14).
+    /// then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfList">]
     member ofList : elements : struct ('Key * 'Value) list -> HashMap<'Key, 'Value>
@@ -168,7 +164,7 @@ type CustomComparersHashMap<'Key, 'Value when 'Key : not null> =
     /// <remarks>
     /// <para>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the value comparer finds the two values equal:
-    /// then the earlier binding stays, its key included (ADR 0001, D14). A repeated key never throws.
+    /// then the earlier binding stays, its key included. A repeated key never throws.
     /// </para>
     /// <para>
     /// With the default comparer of the values the member wraps
@@ -204,7 +200,7 @@ type CustomComparersHashMap<'Key, 'Value when 'Key : not null> =
     /// </para>
     /// <para>
     /// A later binding of a key replaces an earlier one, unless the value comparer finds the two values equal: then the
-    /// earlier binding stays, its key included (ADR 0001, D14). Keys that only the comparer of the struct considers equal
+    /// earlier binding stays, its key included. Keys that only the comparer of the struct considers equal
     /// merge by the same rule, in the order of enumeration of the map, where <c>WithComparers</c> throws
     /// <see cref="T:System.ArgumentException"/> for another value of them.
     /// </para>
@@ -226,7 +222,7 @@ type CustomComparersHashMap<'Key, 'Value when 'Key : not null> =
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/> or a default flat list.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the value comparer finds the two values equal:
-    /// then the earlier binding stays, its key included (ADR 0001, D14).
+    /// then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfSeq">]
     member ofSeq : elements : seq<'Key * 'Value> -> HashMap<'Key, 'Value>
@@ -239,7 +235,7 @@ type CustomComparersHashMap<'Key, 'Value when 'Key : not null> =
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/> or a default flat list.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the value comparer finds the two values equal:
-    /// then the earlier binding stays, its key included (ADR 0001, D14).
+    /// then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfSeq">]
     member ofSeq : elements : seq<struct ('Key * 'Value)> -> HashMap<'Key, 'Value>
@@ -258,10 +254,10 @@ type CustomComparersHashMap<'Key, 'Value when 'Key : not null> =
     /// O(n log n). The member wraps
     /// <see cref="M:System.Collections.Immutable.ImmutableDictionary.ToImmutableDictionary``3(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Func{``0,``2},System.Collections.Generic.IEqualityComparer{``1},System.Collections.Generic.IEqualityComparer{``2})"/>,
     /// which rejects a repeated key with another element and accepts one with an element that the value comparer finds
-    /// equal: the first element stays, its key included (ADR 0001, D14). The value of a binding is the element itself;
-    /// with an element selector, <c>(HashMap.forComparers keyComparer valueComparer).empty |> HashMap.addRange (source |> Seq.map (fun x -> KeyValuePair (key x, element x)))</c>
-    /// rejects a repeated key like <c>ToImmutableDictionary</c> does, and <c>ofSeq</c> of the mapped pairs lets the last
-    /// binding win.
+    /// equal: the first element stays, its key included. The value of a binding is the element itself; with an element
+    /// selector, <c>(HashMap.forComparers keyComparer valueComparer).empty |> HashMap.addRange (source |> Seq.map (fun x ->
+    /// KeyValuePair (key x, element x)))</c> rejects a repeated key like <c>ToImmutableDictionary</c> does, and
+    /// <c>ofSeq</c> of the mapped pairs lets the last binding win.
     /// </remarks>
     [<CompiledName "OfSeqBy">]
     member ofSeqBy : projection : ('Value -> 'Key) -> source : seq<'Value> -> HashMap<'Key, 'Value>
@@ -274,8 +270,8 @@ type CustomComparersHashMap<'Key, 'Value when 'Key : not null> =
     /// <remarks>
     /// The BCL creates from a read-only span only, so the member passes the span to
     /// <see cref="M:FSharp.Collections.Immutable.CustomComparersHashMap`2.OfReadOnlySpan(System.ReadOnlySpan{System.Collections.Generic.KeyValuePair{`0,`1}})"/>,
-    /// which has the cost, the rule of a repeated key and the rule of equal values of that member (ADR 0001, D14). An array
-    /// converts to the parameter when the types of the struct are known.
+    /// which has the cost, the rule of a repeated key and the rule of equal values of that member. An array converts to the
+    /// parameter when the types of the struct are known.
     /// </remarks>
     [<CompiledName "OfSpan">]
     member ofSpan : span : Span<KeyValuePair<'Key, 'Value>> -> HashMap<'Key, 'Value>
@@ -300,15 +296,12 @@ type CustomComparersHashMap<'Key, 'Value when 'Key : not null> =
     /// the action changed: the hash map shares the nodes of the builder instead of copying the entries. The builder is the
     /// one that <see cref="M:FSharp.Collections.Immutable.CustomComparersHashMap`2.CreateBuilder"/> creates, and the member
     /// returns it with <see cref="M:System.Collections.Immutable.ImmutableDictionary`2.Builder.ToImmutable"/>. The indexer
-    /// of the builder keeps the earlier binding of a key for a value that the value comparer finds equal, its key included
-    /// (ADR 0001, D14).
+    /// of the builder keeps the earlier binding of a key for a value that the value comparer finds equal, its key included.
     /// </remarks>
     [<CompiledName "Build">]
     member build : action : (HashMap<'Key, 'Value>.Builder -> unit) -> HashMap<'Key, 'Value>
 
-    /// <summary>
-    /// Creates an empty builder with the comparers.
-    /// </summary>
+    /// <summary>Creates an empty builder with the comparers.</summary>
     /// <returns>The builder.</returns>
     /// <remarks>
     /// O(1). The member wraps
@@ -319,18 +312,14 @@ type CustomComparersHashMap<'Key, 'Value when 'Key : not null> =
 
     // ---- Properties ----
 
-    /// <summary>
-    /// The equality comparer of the keys.
-    /// </summary>
+    /// <summary>The equality comparer of the keys.</summary>
     /// <remarks>
     /// O(1). The default value of the struct holds no comparer and returns
     /// <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>.
     /// </remarks>
     member KeyComparer : IEqualityComparer<'Key>
 
-    /// <summary>
-    /// The equality comparer of the values.
-    /// </summary>
+    /// <summary>The equality comparer of the values.</summary>
     /// <remarks>
     /// O(1). The default value of the struct holds no comparer and returns
     /// <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>.

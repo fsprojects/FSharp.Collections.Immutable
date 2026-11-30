@@ -20,12 +20,10 @@ module FSharp.Collections.Immutable.ComputationExpressions
 /// </example>
 val flatList : FlatListCE
 
-/// <summary>
-/// Builds a hash map with the default comparers.
-/// </summary>
+/// <summary>Builds a hash map with the default comparers.</summary>
 /// <remarks>
 /// A later binding of a key replaces an earlier one, unless the default comparer of the values finds the two values
-/// equal: then the earlier binding stays, its key included (ADR 0001, D14). The instance is generic in the type of the
+/// equal: then the earlier binding stays, its key included. The instance is generic in the type of the
 /// keys, which each expression infers; <see cref="T:FSharp.Collections.Immutable.HashMapCE`1"/> takes a key comparer.
 /// </remarks>
 /// <example id="hashMap-1">
