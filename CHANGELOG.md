@@ -86,8 +86,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Its transformations keep the implementation and the comparers of the map; `map` and `choose` return a `HashMap`.
 * The `FSharp.Collections.Immutable.Option` and `FSharp.Collections.Immutable.Tuple` namespaces have `HashMap` and `IMap`
   modules that repeat the functions that use value options or return struct tuples with options and reference tuples.
-* `hashMap { }` builds a hash map from `yield struct (key, value)` and `yield KeyValuePair (key, value)`; `HashMapCE` takes
-  a key comparer, and a `null` one throws `ArgumentNullException`.
+* `hashMap { }` builds a hash map from `yield struct (key, value)` and `yield KeyValuePair (key, value)`; `HashMapCE`
+  takes a key comparer, and a `null` one throws `ArgumentNullException`. Its `yield!` and `for` take spans and memories
+  too.
 
 ### Changed
 
