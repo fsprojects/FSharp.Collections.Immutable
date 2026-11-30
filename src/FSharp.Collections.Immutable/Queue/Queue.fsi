@@ -1378,3 +1378,15 @@ val toList : queue : Queue<'T> -> 'T list
 /// <remarks>O(1).</remarks>
 [<CompiledName "ToSeq">]
 val toSeq : queue : Queue<'T> -> seq<'T>
+
+// ---- Type-specific ----
+
+/// <summary>Returns the empty queue.</summary>
+/// <param name="queue">The input queue.</param>
+/// <returns>The empty queue.</returns>
+/// <remarks>
+/// O(1). The function wraps <see cref="M:System.Collections.Immutable.ImmutableQueue`1.Clear"/>, which returns the empty
+/// queue of <see cref="M:FSharp.Collections.Immutable.Queue.Empty``1"/>, whatever the input is.
+/// </remarks>
+[<CompiledName "Clear">]
+val clear : queue : Queue<'T> -> Queue<'T>
