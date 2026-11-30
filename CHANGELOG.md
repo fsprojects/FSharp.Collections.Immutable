@@ -23,9 +23,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * `indexedList { }` builds an indexed list; its `yield!` and `for` take spans and memories too.
 * The `IndexedListBuilder` module works on the builder of an indexed list. The module removes and replaces values (`remove`, `removeWith`, `removeAll`, `removeMany`, `removeManyAt`, `removeManyWith`, `replace`, `replaceWith`), inserts values (`insertManyAt`), reverses, sorts and searches ranges (`revRange`, `sortRange`, `sortRangeWith`, `sortRangeWithComparer`, `indexOfRange`, `indexOfRangeWith`, `lastIndexOfRange`, `lastIndexOfRangeWith`, `binarySearch`, `binarySearchWithComparer`, `binarySearchRangeWithComparer`) and copies elements into an array (`blit`). `replace` throws `ArgumentException` for a value that no element equals, as the builder of an indexed list does.
 * `Queue` has every function of the FSharp.Core `List` module that applies to an immutable queue, over the elements in the order in which they leave the queue, with its semantics and exceptions and with stable sorts, plus `enqueueMany`, `ofReadOnlySpan`, `ofSpan`, `skipLast`, `sortWithComparer`, `takeLast`, `tryTail`, `tryUncons` and `uncons`. Its parameters and exceptions name the queues `queue`, `queue1`, `queue2`, `queue3` and `queues` where `List` names its lists. `enqueueMany`, `uncons`, `tryHead`, `tryTail` and `tryUncons` compile to `EnqueueMany`, `PeekDequeue`, `TryPeek`, `TryDequeue` and `TryPeekDequeue`, in the `IQueue`, `Option` and `Tuple` modules too. A function that takes a sequence throws `ArgumentNullException` that names the parameter for a `null` sequence and for a default `FlatList` given as a sequence, which the BCL would reject with `InvalidOperationException` while it enumerates it; the `IQueue` module and the `queue { }` expression do the same.
-* The `IQueue` module has the functions of `Queue` for `IImmutableQueue<'T>`, without the creation functions, plus `clear`. Its functions keep the implementation of the input queue where the result has the element type of the input, and return a `Queue` otherwise. `append` enqueues the second queue into the first one, so its result keeps the implementation of the first queue, also when that queue is empty.
+* The `IQueue` module has the functions of `Queue` for `IImmutableQueue<'T>`, without the creation functions. Its functions keep the implementation of the input queue where the result has the element type of the input, and return a `Queue` otherwise. `append` enqueues the second queue into the first one, so its result keeps the implementation of the first queue, also when that queue is empty.
 * The `FSharp.Collections.Immutable.Option` and `FSharp.Collections.Immutable.Tuple` namespaces have `Queue` and `IQueue` modules that repeat the functions that use value options or struct tuples with options and reference tuples.
-* `queue { }` builds a queue.
+* `queue { }` builds a queue. Its `yield!` and `for` take spans and memories too.
 
 ### Changed
 
@@ -63,7 +63,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * `ImmutableList.skipUntil` and `takeUntil`: use `IndexedList.skipWhile` and `takeWhile` with the negated predicate. They returned each other's result in 1.0.0: `skipUntil p list` returned what `takeWhile (not << p) list` returns, and `takeUntil p list` returned what `skipWhile (not << p) list` returns.
 * `ImmutableList.filterFold`: it has no replacement.
 * The `IndexedSeq` module and the `IIndexedSeq<'T>` abbreviation of `IReadOnlyList<'T>`: use `IReadOnlyList<'T>`, whose `Count` and indexer replace `IndexedSeq.length` and `IndexedSeq.item`. `IndexedSeq.check` needs no replacement, because every function of the list modules throws `ArgumentNullException` for a `null` list.
-* `Queue.clear`: use `Queue.empty`, or `IQueue.clear` to keep the implementation of an interface value.
 
 ## [2.0.0-alpha.1] - 2026-11-18
 
