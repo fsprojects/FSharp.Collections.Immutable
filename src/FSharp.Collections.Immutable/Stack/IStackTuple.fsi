@@ -8,7 +8,8 @@
 /// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1"/>; open the namespace
 /// <see cref="N:FSharp.Collections.Immutable.Option"/> after this one for the shapes of
 /// <see cref="T:Microsoft.FSharp.Collections.ListModule"/>. Each function has the checks and the exceptions of the default
-/// function, and the results keep the implementation of the input where the default function keeps it.
+/// function, and the results keep the implementation of the input where the default function keeps it. The complexities
+/// in the remarks are the ones of an <see cref="T:System.Collections.Immutable.ImmutableStack`1"/>.
 /// </remarks>
 [<RequireQualifiedAccess>]
 module FSharp.Collections.Immutable.Tuple.IStack
@@ -60,7 +61,9 @@ val (|Cons|_|) : stack : IStack<'T> -> ('T * IStack<'T>) voption
 /// <param name="stack1">The first stack.</param>
 /// <param name="stack2">The second stack.</param>
 /// <returns>The pairs, in the order of the first stack and then of the second one.</returns>
-/// <remarks>O(n × m).</remarks>
+/// <remarks>
+/// O(n + m + n × m): the function copies both stacks first, also when one of them is empty.
+/// </remarks>
 [<CompiledName "AllPairs">]
 val allPairs : stack1 : IStack<'T1> -> stack2 : IStack<'T2> -> Stack<'T1 * 'T2>
 
