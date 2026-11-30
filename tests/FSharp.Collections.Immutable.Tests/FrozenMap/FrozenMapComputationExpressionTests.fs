@@ -484,14 +484,17 @@ type FrozenMapComputationExpressionTests () =
     [<TestMethod>]
     member _.``try finally runs the compensation`` () =
         let mutable compensated = false
+        let mutable compensatedInBody = false
 
         let table = frozenMap {
             try
                 yield struct (1, "one")
+                compensatedInBody <- compensated
             finally
                 compensated <- true
         }
 
+        Assert.IsFalse (compensatedInBody, "frozenMap must not run the compensation of try finally before the end of the body")
         Assert.IsTrue (compensated, "frozenMap must run the compensation of try finally")
 
         CollectionAssert.AreEqual (
@@ -503,6 +506,7 @@ type FrozenMapComputationExpressionTests () =
     [<TestMethod>]
     member _.``use disposes the resource after the body`` () =
         let mutable disposed = false
+        let mutable disposedInBody = false
 
         let table = frozenMap {
             use _resource = {
@@ -511,8 +515,10 @@ type FrozenMapComputationExpressionTests () =
             }
 
             yield struct (1, "one")
+            disposedInBody <- disposed
         }
 
+        Assert.IsFalse (disposedInBody, "frozenMap must not dispose the resource of use before the end of the body")
         Assert.IsTrue (disposed, "frozenMap must dispose the resource of use")
 
         CollectionAssert.AreEqual (
