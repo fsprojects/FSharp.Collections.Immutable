@@ -69,8 +69,8 @@ than both.
 ## Where a sequence is taken
 
 A function of `FlatList` that takes a sequence recognises a flat list: `FlatList.ofSeq` returns it as it is. In
-`flatList { }`, `yield!` and `for` take a sequence, an array or a flat list, and read an array or a flat list directly,
-without a box:
+`flatList { }`, `yield!` and `for` take a sequence, an array, a flat list, a memory or a span. They read an array, a flat
+list or a memory directly, without a box, and they copy the elements of a span first:
 
 ``` F#
 let combined = flatList {
