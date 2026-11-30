@@ -1210,19 +1210,19 @@ type FlatListTests () =
         // Array.insertManyAt, which builds a new array of objects
         let strings = [| "a"; "b" |]
         let flatListOfStrings = FlatListOracles.stringsAsObjects (FlatList.ofArray strings)
-        let arrayOfStrings = box strings :?> seq<obj>
+        let arrayOfStrings = nonNull (box strings) :?> seq<obj>
 
-        Assert.AreEqual<Type>(
-            typeof<obj array>,
-            (underlying (FlatList.insertManyAt 0 flatListOfStrings FlatList.empty)).GetType(),
+        Assert.IsExactInstanceOfType<obj array>(
+            underlying (FlatList.insertManyAt 0 flatListOfStrings FlatList.empty),
             "FlatList.insertManyAt must give an array of objects for a flat list of strings given as objects"
         )
+        |> ignore
 
-        Assert.AreEqual<Type>(
-            typeof<obj array>,
-            (underlying (FlatList.insertManyAt 0 arrayOfStrings FlatList.empty)).GetType(),
+        Assert.IsExactInstanceOfType<obj array>(
+            underlying (FlatList.insertManyAt 0 arrayOfStrings FlatList.empty),
             "FlatList.insertManyAt must give an array of objects for an array of strings given as objects"
         )
+        |> ignore
 
     [<TestMethod; DynamicData(nameof FlatListTests.MisreportedCounts)>]
     member _.``insertManyAt takes the elements that a collection yields, not the count that it reports``
