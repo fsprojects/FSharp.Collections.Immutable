@@ -3,7 +3,7 @@ namespace FSharp.Collections.Immutable
 open System.Collections.Frozen
 
 // The abbreviation has its own file because the module of the folder is a root module, which cannot declare a type of
-// the namespace; a file of abbreviations needs no signature file (ADR 0001, D2).
+// the namespace; a file of abbreviations needs no signature file.
 
 /// <summary>
 /// An immutable map that is built once and read many times, <see cref="T:System.Collections.Frozen.FrozenDictionary`2"/>.

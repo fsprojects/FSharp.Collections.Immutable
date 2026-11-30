@@ -4,7 +4,7 @@ open System
 open System.Collections.Frozen
 open System.Collections.Generic
 
-// The struct holds the key comparer and creates frozen maps with it (ADR 0001, D12). A struct cannot run code in a primary
+// The struct holds the key comparer and creates frozen maps with it. A struct cannot run code in a primary
 // constructor, so the constructor that checks the comparer is explicit. Every struct also has a default value that no
 // constructor checks; its field is null, and the property gives it the default comparer, which the members use.
 [<Struct; NoComparison; NoEquality>]
@@ -19,7 +19,7 @@ type CustomComparersFrozenMap<'Key, 'Value when 'Key : not null> =
 
     /// Sets the bindings, split into keys and values, one by one in a dictionary with the key comparer and freezes it, so
     /// that a later binding of a key replaces the value of an earlier one, as in `Map.ofSeq`, and the earlier key stays, as
-    /// in ToFrozenDictionary (D14); every shape of the bindings creates its maps here (D13). A frozen map has no builder;
+    /// in ToFrozenDictionary; every shape of the bindings creates its maps here. A frozen map has no builder;
     /// ToFrozenDictionary reads a dictionary whose comparer equals the given one directly, without building another one.
     member inline private this.Build ([<InlineIfLambda>] split : 'Binding -> struct ('Key * 'Value), elements : seq<'Binding>) =
         let comparer = this.KeyComparer
@@ -61,17 +61,17 @@ type CustomComparersFrozenMap<'Key, 'Value when 'Key : not null> =
     [<CompiledName "OfReadOnlySpan">]
     member this.ofReadOnlySpan (span : ReadOnlySpan<KeyValuePair<'Key, 'Value>>) : FrozenMap<'Key, 'Value> =
         // Create reads the span into a dictionary with the comparer, so that a later binding of a key replaces the value of
-        // an earlier one and the earlier key stays, as for the other shapes (ADR 0001, D14)
+        // an earlier one and the earlier key stays, as for the other shapes
         FrozenDictionary.Create (this.KeyComparer, span)
 
     [<CompiledName "OfSeq">]
     member this.ofSeq (elements : seq<KeyValuePair<'Key, 'Value>>) =
-        // A default flat list given as a sequence fails when it is enumerated, so it is rejected as a null sequence is (D6)
+        // A default flat list given as a sequence fails when it is enumerated, so it is rejected as a null sequence is
         checkNotNullOrDefaultSeq (nameof elements) elements
 
         match elements with
         // The keys of a frozen map are distinct in its own comparer, so a map whose comparer equals the comparer of the
-        // struct comes back itself, as ToFrozenDictionary returns it (ADR 0001, D14); another comparer can make keys equal,
+        // struct comes back itself, as ToFrozenDictionary returns it; another comparer can make keys equal,
         // and then the keys merge: the earlier key stays and the later value wins
         | :? FrozenDictionary<'Key, 'Value> as table when table.Comparer.Equals this.KeyComparer -> table
         | _ -> this.Build (Dictionaries.splitKeyValuePair, elements)

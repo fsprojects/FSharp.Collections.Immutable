@@ -1,10 +1,8 @@
-/// <summary>
-/// Functions for <see cref="T:FSharp.Collections.Immutable.FrozenMap`2"/>, the frozen map.
-/// </summary>
+/// <summary>Functions for <see cref="T:FSharp.Collections.Immutable.FrozenMap`2"/>, the frozen map.</summary>
 /// <remarks>
 /// <para>
 /// The module mirrors <see cref="T:Microsoft.FSharp.Collections.MapModule"/>: each function with a name of that module has
-/// its semantics, its argument checks and its exceptions (ADR 0001). The other functions wrap a member of
+/// its semantics, its argument checks and its exceptions. The other functions wrap a member of
 /// <see cref="T:System.Collections.Frozen.FrozenDictionary`2"/> or of <see cref="T:System.Collections.Frozen.FrozenDictionary"/>
 /// and keep its semantics and its exceptions.
 /// </para>
@@ -22,19 +20,19 @@
 /// frozen maps with the default comparer, <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>;
 /// <see cref="M:FSharp.Collections.Immutable.FrozenMap.ForKeyComparer``2(System.Collections.Generic.IEqualityComparer{``0})"/>
 /// returns a <see cref="T:FSharp.Collections.Immutable.CustomComparersFrozenMap`2"/>, which creates frozen maps with another
-/// comparer (ADR 0001, D12). Every transformation keeps the key comparer. A frozen map has no comparer of its values, and
+/// comparer. Every transformation keeps the key comparer. A frozen map has no comparer of its values, and
 /// <see cref="T:System.Collections.Frozen.FrozenDictionary"/> has no creation overload with a flag that optimizes the map
 /// for reading, so no creation function takes either.
 /// </para>
 /// <para>
-/// A binding comes as a key/value pair, a reference tuple or a struct tuple (ADR 0001, D13). <c>FrozenMap.ofArray</c>,
+/// A binding comes as a key/value pair, a reference tuple or a struct tuple. <c>FrozenMap.ofArray</c>,
 /// <c>FrozenMap.ofList</c> and <c>FrozenMap.ofSeq</c> take every shape: they are the static members of
 /// <see cref="T:FSharp.Collections.Immutable.FrozenMapExtensions"/>, which the module leaves visible by having no functions
 /// with their names.
 /// </para>
 /// <para>
 /// Where the FSharp.Core <c>Map</c> module and <see cref="T:System.Collections.Frozen.FrozenDictionary"/> differ in an edge
-/// case, the module follows <see cref="T:System.Collections.Frozen.FrozenDictionary"/> (ADR 0001, D14): a later binding of a
+/// case, the module follows <see cref="T:System.Collections.Frozen.FrozenDictionary"/>: a later binding of a
 /// key replaces the value of an earlier one and keeps its key, <c>ofSeqBy</c> rejects every repeated key, and an existing
 /// frozen map whose comparer equals the requested one comes back itself.
 /// </para>
@@ -47,7 +45,7 @@
 /// <para>
 /// A <see langword="null"/> map, sequence or comparer throws <see cref="T:System.ArgumentNullException"/>, and so does a
 /// default flat list that is given as a sequence: it fails when a function enumerates it, so it is as good as a
-/// <see langword="null"/> sequence (ADR 0001, D6).
+/// <see langword="null"/> sequence.
 /// </para>
 /// <para>
 /// Functions that return an optional value return a <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1"/>, and
@@ -64,12 +62,8 @@ open System.Collections.Generic
 
 // ---- Creation ----
 
-/// <summary>
-/// The empty frozen map, with the default comparer.
-/// </summary>
-/// <remarks>
-/// O(1). The value is <see cref="P:System.Collections.Frozen.FrozenDictionary`2.Empty"/>.
-/// </remarks>
+/// <summary>The empty frozen map, with the default comparer.</summary>
+/// <remarks>O(1). The value is <see cref="P:System.Collections.Frozen.FrozenDictionary`2.Empty"/>.</remarks>
 [<GeneralizableValue>]
 [<CompiledName "Empty">]
 val empty<'Key, 'Value when 'Key : not null> : FrozenMap<'Key, 'Value>
@@ -82,14 +76,14 @@ val empty<'Key, 'Value when 'Key : not null> : FrozenMap<'Key, 'Value>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="keyComparer"/> is <see langword="null"/>.</exception>
 /// <remarks>
 /// <para>
-/// O(1); the struct allocates nothing. Its members have the names of the creation functions of the module (ADR 0001, D12).
+/// O(1); the struct allocates nothing. Its members have the names of the creation functions of the module.
 /// </para>
 /// <para>
 /// The struct also gives an existing frozen map another key comparer, through <c>ofSeq</c>. A frozen map whose comparer
 /// equals the key comparer of the struct comes back itself, in O(1), as
 /// <see cref="M:System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary``2(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}},System.Collections.Generic.IEqualityComparer{``0})"/>
 /// returns it. Any other frozen map is rebuilt in O(n), and the keys that the new comparer makes equal merge: the first of
-/// them stays, with the value of the last one (ADR 0001, D14).
+/// them stays, with the value of the last one.
 /// </para>
 /// </remarks>
 /// <example id="frozenMap-forKeyComparer-1">
@@ -120,8 +114,8 @@ val forKeyComparer : keyComparer : IEqualityComparer<'Key> -> CustomComparersFro
 /// and reads the span itself, where <c>ofArray</c> and <c>ofSeq</c> need an array or a sequence, which copies the span first.
 /// </para>
 /// <para>
-/// A repeated key never throws. A later binding of a key replaces the value of an earlier one and leaves its key (ADR 0001,
-/// D14). The empty span gives the empty frozen map.
+/// A repeated key never throws. A later binding of a key replaces the value of an earlier one and leaves its key. The empty
+/// span gives the empty frozen map.
 /// </para>
 /// <para>
 /// A <see cref="T:System.Span`1"/> or an array converts to the parameter only when the types of the call are known, and F#
@@ -144,7 +138,7 @@ val ofReadOnlySpan : span : ReadOnlySpan<KeyValuePair<'Key, 'Value>> -> FrozenMa
 /// <para>
 /// O(n). The function wraps
 /// <see cref="M:System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Collections.Generic.IEqualityComparer{``1})"/>,
-/// which rejects every repeated key (ADR 0001, D14).
+/// which rejects every repeated key.
 /// </para>
 /// <para>
 /// The overload of <c>ToFrozenDictionary</c> with an element selector has no function. Mapping the source to pairs and
@@ -155,9 +149,7 @@ val ofReadOnlySpan : span : ReadOnlySpan<KeyValuePair<'Key, 'Value>> -> FrozenMa
 [<CompiledName "OfSeqBy">]
 val ofSeqBy : projection : ('Value -> 'Key) -> source : seq<'Value> -> FrozenMap<'Key, 'Value>
 
-/// <summary>
-/// Creates a frozen map from a span of key/value pairs.
-/// </summary>
+/// <summary>Creates a frozen map from a span of key/value pairs.</summary>
 /// <param name="span">The input span of key/value pairs.</param>
 /// <returns>The frozen map of the bindings, with the default comparer.</returns>
 /// <remarks>
@@ -167,8 +159,7 @@ val ofSeqBy : projection : ('Value -> 'Key) -> source : seq<'Value> -> FrozenMap
 /// for <c>ofReadOnlySpan</c> and succeeds here.
 /// </para>
 /// <para>
-/// A repeated key never throws. A later binding of a key replaces the value of an earlier one and leaves its key (ADR 0001,
-/// D14).
+/// A repeated key never throws. A later binding of a key replaces the value of an earlier one and leaves its key.
 /// </para>
 /// </remarks>
 [<CompiledName "OfSpan">]
@@ -200,21 +191,15 @@ val count : table : FrozenMap<'Key, 'Value> -> int
 [<CompiledName "IsEmpty">]
 val isEmpty : table : FrozenMap<'Key, 'Value> -> bool
 
-/// <summary>
-/// Returns the equality comparer of the keys.
-/// </summary>
+/// <summary>Returns the equality comparer of the keys.</summary>
 /// <param name="table">The input frozen map.</param>
 /// <returns>The key comparer.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(1). The function wraps <see cref="P:System.Collections.Frozen.FrozenDictionary`2.Comparer"/>.
-/// </remarks>
+/// <remarks>O(1). The function wraps <see cref="P:System.Collections.Frozen.FrozenDictionary`2.Comparer"/>.</remarks>
 [<CompiledName "KeyComparer">]
 val keyComparer : table : FrozenMap<'Key, 'Value> -> IEqualityComparer<'Key>
 
-/// <summary>
-/// Returns the keys of the frozen map.
-/// </summary>
+/// <summary>Returns the keys of the frozen map.</summary>
 /// <param name="table">The input frozen map.</param>
 /// <returns>The flat list of the keys, in the order of enumeration of the frozen map.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
@@ -253,23 +238,20 @@ val values : table : FrozenMap<'Key, 'Value> -> FlatList<'Value>
 val find : key : 'Key -> table : FrozenMap<'Key, 'Value> -> 'Value
 
 /// <summary>
-/// Returns the value of a key, or <c>ValueNone</c> when the frozen map has no binding of the key.
+/// Returns the value of a key, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when the frozen map
+/// has no binding of the key.
 /// </summary>
 /// <param name="key">The key to find.</param>
 /// <param name="table">The input frozen map.</param>
-/// <returns>The value of the key, or <c>ValueNone</c>.</returns>
+/// <returns>The value of the key, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(1) on average.
-/// </remarks>
+/// <remarks>O(1) on average.</remarks>
 [<CompiledName "TryFind">]
 val tryFind : key : 'Key -> table : FrozenMap<'Key, 'Value> -> 'Value voption
 
 // ---- Search ----
 
-/// <summary>
-/// Returns whether the frozen map binds a key to a value.
-/// </summary>
+/// <summary>Returns whether the frozen map binds a key to a value.</summary>
 /// <param name="key">The key to find.</param>
 /// <param name="value">The value to compare with the value of the key.</param>
 /// <param name="table">The input frozen map.</param>
@@ -301,9 +283,7 @@ val containsBinding : key : 'Key -> value : 'Value -> table : FrozenMap<'Key, 'V
 [<CompiledName "ContainsKey">]
 val containsKey : key : 'Key -> table : FrozenMap<'Key, 'Value> -> bool
 
-/// <summary>
-/// Returns whether the frozen map has a binding of a value.
-/// </summary>
+/// <summary>Returns whether the frozen map has a binding of a value.</summary>
 /// <param name="value">The value to find.</param>
 /// <param name="table">The input frozen map.</param>
 /// <returns><see langword="true"/> when a value of the frozen map equals the given one.</returns>
@@ -333,9 +313,7 @@ val exists : predicate : ('Key -> 'Value -> bool) -> table : FrozenMap<'Key, 'Va
 /// <returns>The key of the first binding that satisfies the predicate.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
 /// <exception cref="T:System.Collections.Generic.KeyNotFoundException">Thrown when no binding satisfies the predicate.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "FindKey">]
 val findKey : predicate : ('Key -> 'Value -> bool) -> table : FrozenMap<'Key, 'Value> -> 'Key
 
@@ -351,40 +329,45 @@ val forall : predicate : ('Key -> 'Value -> bool) -> table : FrozenMap<'Key, 'Va
 /// <summary>
 /// Returns the first value, in the order of enumeration, that the chooser returns for the bindings.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>ValueNone</c> to go on.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to go on.
+/// </param>
 /// <param name="table">The input frozen map.</param>
 /// <returns>The first chosen value.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <exception cref="T:System.Collections.Generic.KeyNotFoundException">Thrown when the chooser returns <c>ValueNone</c> for every binding.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <exception cref="T:System.Collections.Generic.KeyNotFoundException">
+/// Thrown when the chooser returns <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> for every binding.
+/// </exception>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Pick">]
 val pick : chooser : ('Key -> 'Value -> 'U voption) -> table : FrozenMap<'Key, 'Value> -> 'U
 
 /// <summary>
-/// Returns the key of the first binding, in the order of enumeration, that satisfies the predicate, or <c>ValueNone</c>.
+/// Returns the key of the first binding, in the order of enumeration, that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
 /// <param name="predicate">The function to test the bindings.</param>
 /// <param name="table">The input frozen map.</param>
-/// <returns>The key of the first binding that satisfies the predicate, or <c>ValueNone</c>.</returns>
+/// <returns>
+/// The key of the first binding that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryFindKey">]
 val tryFindKey : predicate : ('Key -> 'Value -> bool) -> table : FrozenMap<'Key, 'Value> -> 'Key voption
 
 /// <summary>
-/// Returns the first value, in the order of enumeration, that the chooser returns for the bindings, or <c>ValueNone</c>.
+/// Returns the first value, in the order of enumeration, that the chooser returns for the bindings, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>ValueNone</c> to go on.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to go on.
+/// </param>
 /// <param name="table">The input frozen map.</param>
-/// <returns>The first chosen value, or <c>ValueNone</c>.</returns>
+/// <returns>The first chosen value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryPick">]
 val tryPick : chooser : ('Key -> 'Value -> 'U voption) -> table : FrozenMap<'Key, 'Value> -> 'U voption
 
@@ -393,7 +376,10 @@ val tryPick : chooser : ('Key -> 'Value -> 'U voption) -> table : FrozenMap<'Key
 /// <summary>
 /// Returns a frozen map of the values that the chooser returns for the bindings, under their keys.
 /// </summary>
-/// <param name="chooser">The function that returns the new value, or <c>ValueNone</c> to drop the binding.</param>
+/// <param name="chooser">
+/// The function that returns the new value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to drop
+/// the binding.
+/// </param>
 /// <param name="table">The input frozen map.</param>
 /// <returns>The frozen map of the chosen values, with the key comparer of the input.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
@@ -404,9 +390,7 @@ val tryPick : chooser : ('Key -> 'Value -> 'U voption) -> table : FrozenMap<'Key
 [<CompiledName "Choose">]
 val choose : chooser : ('Key -> 'Value -> 'U voption) -> table : FrozenMap<'Key, 'Value> -> FrozenMap<'Key, 'U>
 
-/// <summary>
-/// Returns the bindings that satisfy the predicate.
-/// </summary>
+/// <summary>Returns the bindings that satisfy the predicate.</summary>
 /// <param name="predicate">The function to test the bindings.</param>
 /// <param name="table">The input frozen map.</param>
 /// <returns>
@@ -444,9 +428,7 @@ val map : mapping : ('Key -> 'Value -> 'U) -> table : FrozenMap<'Key, 'Value> ->
 /// <param name="table">The input frozen map.</param>
 /// <returns>The final state.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Fold">]
 val fold : folder : ('State -> 'Key -> 'Value -> 'State) -> state : 'State -> table : FrozenMap<'Key, 'Value> -> 'State
 
@@ -474,17 +456,13 @@ val foldBack : folder : ('Key -> 'Value -> 'State -> 'State) -> table : FrozenMa
 /// <param name="action">The action.</param>
 /// <param name="table">The input frozen map.</param>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Iterate">]
 val iter : action : ('Key -> 'Value -> unit) -> table : FrozenMap<'Key, 'Value> -> unit
 
 // ---- Partitioning ----
 
-/// <summary>
-/// Splits the bindings by a predicate.
-/// </summary>
+/// <summary>Splits the bindings by a predicate.</summary>
 /// <param name="predicate">The function to test the bindings.</param>
 /// <param name="table">The input frozen map.</param>
 /// <returns>
@@ -540,9 +518,7 @@ val copyTo : destination : KeyValuePair<'Key, 'Value> array -> destinationIndex 
 /// <param name="table">The input frozen map.</param>
 /// <returns>The array of key/value pairs.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "ToArray">]
 val toArray : table : FrozenMap<'Key, 'Value> -> struct ('Key * 'Value) array
 
@@ -560,9 +536,7 @@ val toList : table : FrozenMap<'Key, 'Value> -> struct ('Key * 'Value) list
 /// <param name="table">The input frozen map.</param>
 /// <returns>The sequence of key/value pairs, computed on demand.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(1); O(n) to enumerate.
-/// </remarks>
+/// <remarks>O(1); O(n) to enumerate.</remarks>
 [<CompiledName "ToSeq">]
 val toSeq : table : FrozenMap<'Key, 'Value> -> seq<struct ('Key * 'Value)>
 
@@ -592,8 +566,7 @@ val toSeq : table : FrozenMap<'Key, 'Value> -> seq<struct ('Key * 'Value)>
 /// the alternate keys is the first type argument, so that a call names it and leaves the others to inference.
 /// </para>
 /// <para>
-/// The function is on <c>net10.0</c> only: the BCL member comes with .NET 9, and the library has no <c>net9.0</c> target
-/// (ADR 0001, D11).
+/// The function is on <c>net10.0</c> only: the BCL member comes with .NET 9, and the library has no <c>net9.0</c> target.
 /// </para>
 /// <para>
 /// An F# generic function cannot be instantiated with a byref-like type, so the function cannot look the keys up by a
@@ -620,18 +593,18 @@ val alternateLookup<'Alternate, 'Key, 'Value when 'Key : not null and 'Alternate
     table : FrozenMap<'Key, 'Value> -> FrozenMap<'Key, 'Value>.AlternateLookup<'Alternate>
 
 /// <summary>
-/// Returns a lookup of the bindings of the frozen map by keys of another type, or <c>ValueNone</c> when the frozen map
-/// cannot look its keys up by that type.
+/// Returns a lookup of the bindings of the frozen map by keys of another type, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when the frozen map cannot look its keys up by that
+/// type.
 /// </summary>
 /// <param name="table">The input frozen map.</param>
 /// <returns>
-/// The lookup, whose
-/// <see cref="M:System.Collections.Frozen.FrozenDictionary`2.AlternateLookup`1.ContainsKey(`2)"/>,
+/// The lookup, whose <see cref="M:System.Collections.Frozen.FrozenDictionary`2.AlternateLookup`1.ContainsKey(`2)"/>,
 /// <see cref="M:System.Collections.Frozen.FrozenDictionary`2.AlternateLookup`1.TryGetValue(`2,`1@)"/> and
 /// <see cref="P:System.Collections.Frozen.FrozenDictionary`2.AlternateLookup`1.Item(`2)"/> find a binding by an alternate
-/// key; <c>ValueNone</c> when the key comparer of the frozen map does not implement
-/// <see cref="T:System.Collections.Generic.IAlternateEqualityComparer`2"/> of the alternate key type and the key type, or
-/// when the keys are strings, which a frozen map looks up by spans of characters only.
+/// key; <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when the key comparer of the frozen map does
+/// not implement <see cref="T:System.Collections.Generic.IAlternateEqualityComparer`2"/> of the alternate key type and the
+/// key type, or when the keys are strings, which a frozen map looks up by spans of characters only.
 /// </returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
 /// <remarks>
@@ -642,8 +615,7 @@ val alternateLookup<'Alternate, 'Key, 'Value when 'Key : not null and 'Alternate
 /// <c>FrozenMap.tryAlternateLookup&lt;int, _, _&gt; table</c>.
 /// </para>
 /// <para>
-/// The function is on <c>net10.0</c> only: the BCL member comes with .NET 9, and the library has no <c>net9.0</c> target
-/// (ADR 0001, D11).
+/// The function is on <c>net10.0</c> only: the BCL member comes with .NET 9, and the library has no <c>net9.0</c> target.
 /// </para>
 /// <para>
 /// An F# generic function cannot be instantiated with a byref-like type, so the function cannot look the keys up by a

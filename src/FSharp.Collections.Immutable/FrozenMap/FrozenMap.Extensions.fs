@@ -5,9 +5,9 @@ open System.Collections.Frozen
 open System.Collections.Generic
 
 // The members are the members of CustomComparersFrozenMap with the default comparer, so that every shape of the bindings
-// has one implementation (ADR 0001, D13).
+// has one implementation.
 
-/// The comparer struct with the default comparer of the keys (D5).
+/// The comparer struct with the default comparer of the keys.
 let private defaultComparers<'Key, 'Value when 'Key : not null> () =
     CustomComparersFrozenMap<'Key, 'Value> EqualityComparer<'Key>.Default
 
