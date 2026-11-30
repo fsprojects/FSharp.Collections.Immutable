@@ -6,7 +6,8 @@
 /// After <c>open FSharp.Collections.Immutable.Option</c>, these functions shadow the default ones, and the other functions
 /// of the default module stay available. Each function has the signature of the function with the same
 /// name in <see cref="T:Microsoft.FSharp.Collections.ListModule"/> where that module has one, and the checks and the
-/// exceptions of the default function.
+/// exceptions of the default function. The complexities in the remarks are the ones of an
+/// <see cref="T:System.Collections.Immutable.ImmutableStack`1"/>.
 /// </remarks>
 [<RequireQualifiedAccess>]
 module FSharp.Collections.Immutable.Option.IStack

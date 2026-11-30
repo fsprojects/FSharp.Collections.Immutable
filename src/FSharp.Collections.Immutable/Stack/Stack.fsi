@@ -477,7 +477,9 @@ val tryPick : chooser : ('T -> 'U voption) -> stack : Stack<'T> -> 'U voption
 /// <param name="stack1">The first stack.</param>
 /// <param name="stack2">The second stack.</param>
 /// <returns>The pairs, in the order of the first stack and then of the second one.</returns>
-/// <remarks>O(n × m).</remarks>
+/// <remarks>
+/// O(n + m + n × m): the function copies both stacks first, also when one of them is empty.
+/// </remarks>
 [<CompiledName "AllPairs">]
 val allPairs : stack1 : Stack<'T1> -> stack2 : Stack<'T2> -> Stack<struct ('T1 * 'T2)>
 
@@ -531,7 +533,7 @@ val collect : mapping : ('T -> Stack<'U>) -> stack : Stack<'T> -> Stack<'U>
 /// <param name="stacks">The stacks.</param>
 /// <returns>The concatenation, with the elements of the first stack on top.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="stacks"/> is <see langword="null"/> or a default flat list, or one of its stacks is <see langword="null"/>.</exception>
-/// <remarks>O(the total length).</remarks>
+/// <remarks>O(the number of the stacks + the total length).</remarks>
 [<CompiledName "Concat">]
 val concat : stacks : seq<Stack<'T>> -> Stack<'T>
 
@@ -1163,7 +1165,10 @@ val truncate : count : int -> stack : Stack<'T> -> Stack<'T>
 /// <param name="stack">The input stack.</param>
 /// <returns>The sorted stack, with the smallest element on top.</returns>
 /// <exception cref="T:System.InvalidOperationException">
-/// Thrown when the comparison of two elements throws, as in <see cref="M:Microsoft.FSharp.Collections.ListModule.Sort``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>.
+/// Thrown when the comparison of two elements throws during the sort, as in
+/// <see cref="M:Microsoft.FSharp.Collections.ListModule.Sort``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>.
+/// The comparisons that follow the sort, which find the equal elements to restore their order, throw their exceptions
+/// unwrapped.
 /// </exception>
 /// <remarks>
 /// O(n log n). This is a stable sort, as <see cref="M:Microsoft.FSharp.Collections.ListModule.Sort``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>:
@@ -1191,8 +1196,11 @@ val sortBy : projection : ('T -> 'Key) -> stack : Stack<'T> -> Stack<'T> when 'K
 /// <param name="stack">The input stack.</param>
 /// <returns>The sorted stack.</returns>
 /// <exception cref="T:System.InvalidOperationException">
-/// Thrown when the projection or the comparison of two keys throws: the projection runs in the comparison, as in
+/// Thrown when the projection or the comparison of two keys throws during the sort: the projection runs in the comparison,
+/// as in
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.SortByDescending``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},Microsoft.FSharp.Collections.FSharpList{``0})"/>.
+/// The comparisons that follow the sort, which find the elements with equal keys to restore their order, throw their
+/// exceptions unwrapped.
 /// </exception>
 /// <remarks>
 /// O(n log n). This is a stable sort: elements with equal keys keep their order.
@@ -1206,7 +1214,10 @@ val sortByDescending : projection : ('T -> 'Key) -> stack : Stack<'T> -> Stack<'
 /// <param name="stack">The input stack.</param>
 /// <returns>The sorted stack, with the greatest element on top.</returns>
 /// <exception cref="T:System.InvalidOperationException">
-/// Thrown when the comparison of two elements throws, as in <see cref="M:Microsoft.FSharp.Collections.ListModule.SortDescending``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>.
+/// Thrown when the comparison of two elements throws during the sort, as in
+/// <see cref="M:Microsoft.FSharp.Collections.ListModule.SortDescending``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>.
+/// The comparisons that follow the sort, which find the equal elements to restore their order, throw their exceptions
+/// unwrapped.
 /// </exception>
 /// <remarks>
 /// O(n log n). This is a stable sort: equal elements keep their order.
@@ -1219,8 +1230,10 @@ val sortDescending : stack : Stack<'T> -> Stack<'T> when 'T : comparison
 /// <param name="stack">The input stack.</param>
 /// <returns>The sorted stack.</returns>
 /// <exception cref="T:System.InvalidOperationException">
-/// Thrown when the comparer throws, as in
+/// Thrown when the comparer throws during the sort, as in
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.SortWith``1(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``0,System.Int32}},Microsoft.FSharp.Collections.FSharpList{``0})"/>.
+/// The comparisons that follow the sort, which find the equal elements to restore their order, throw their exceptions
+/// unwrapped.
 /// </exception>
 /// <remarks>
 /// O(n log n). This is a stable sort: elements that compare equal keep their order.

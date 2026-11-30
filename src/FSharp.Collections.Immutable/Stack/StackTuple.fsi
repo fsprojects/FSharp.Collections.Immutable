@@ -75,7 +75,9 @@ val (|Cons|_|) : stack : Stack<'T> -> ('T * Stack<'T>) voption
 /// <param name="stack1">The first stack.</param>
 /// <param name="stack2">The second stack.</param>
 /// <returns>The pairs, in the order of the first stack and then of the second one.</returns>
-/// <remarks>O(n × m).</remarks>
+/// <remarks>
+/// O(n + m + n × m): the function copies both stacks first, also when one of them is empty.
+/// </remarks>
 [<CompiledName "AllPairs">]
 val allPairs : stack1 : Stack<'T1> -> stack2 : Stack<'T2> -> Stack<'T1 * 'T2>
 

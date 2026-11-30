@@ -900,12 +900,13 @@ let truncate count (stack : Stack<'T>) =
 // The sorts are stable, as the sorts of List are. The functions that compare the elements, or that call the
 // projection in the comparison as List.sortByDescending does, sort with the Seq functions of FSharp.Core, which share the
 // stable sort of List: the same comparisons run in Array.Sort, which wraps the exception of a comparison in an
-// InvalidOperationException. Seq.sortDescending and Seq.sortByDescending are inline and box the elements in every
-// comparison once they are compiled into a generic function, so the two descending sorts call Seq.sortWith through
-// DescendingSorts, with the cached comparer. sortBy and sortWithComparer sort with LINQ, which computes the keys first, as
-// List.sortBy does, and wraps the exception of a comparison as Array.Sort does. The sorted elements go to an array, which
-// a stack is pushed from. A stack of one element is returned without a call of the projection or the comparer, as List
-// returns it.
+// InvalidOperationException, and after it, to find the equal elements, where nothing wraps an exception.
+// Seq.sortDescending and Seq.sortByDescending are inline and box the elements in every comparison once they are compiled
+// into a generic function, so the two descending sorts call Seq.sortWith through DescendingSorts, with the cached comparer.
+// sortBy and sortWithComparer sort with LINQ, which computes the keys first, as List.sortBy does, and wraps the exception
+// of a comparison as Array.Sort does. LINQ compares nothing after the sort, so a comparison that throws only when it runs
+// again throws in List.sortBy and not in sortBy. The sorted elements go to an array, which a stack is pushed from. A stack
+// of one element is returned without a call of the projection or the comparer, as List returns it.
 
 [<CompiledName "Sort">]
 let sort (stack : Stack<'T>) =
