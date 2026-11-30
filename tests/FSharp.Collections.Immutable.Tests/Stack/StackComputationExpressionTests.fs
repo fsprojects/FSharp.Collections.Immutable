@@ -417,20 +417,24 @@ type StackComputationExpressionTests () =
     [<TestMethod>]
     member _.``try finally runs the compensation`` () =
         let mutable compensated = false
+        let mutable compensatedInBody = false
 
         let result = stack {
             try
                 yield 1
+                compensatedInBody <- compensated
             finally
                 compensated <- true
         }
 
+        Assert.IsFalse (compensatedInBody, "stack must not run the compensation of try finally before the end of the body")
         Assert.IsTrue (compensated, "stack must run the compensation of try finally")
         CollectionAssert.AreEqual ([| 1 |], Stack.toArray result, "stack must keep the elements of the body of try finally")
 
     [<TestMethod>]
     member _.``use disposes the resource after the body`` () =
         let mutable disposed = false
+        let mutable disposedInBody = false
 
         let result = stack {
             use _resource = {
@@ -439,8 +443,10 @@ type StackComputationExpressionTests () =
             }
 
             yield 1
+            disposedInBody <- disposed
         }
 
+        Assert.IsFalse (disposedInBody, "stack must not dispose the resource of use before the end of the body")
         Assert.IsTrue (disposed, "stack must dispose the resource of use")
         CollectionAssert.AreEqual ([| 1 |], Stack.toArray result, "stack must keep the elements of the body of use")
 
