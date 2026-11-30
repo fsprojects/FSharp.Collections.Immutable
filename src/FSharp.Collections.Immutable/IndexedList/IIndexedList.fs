@@ -11,8 +11,9 @@ open System.Linq
 // input keeps the implementation of the input: it comes from Clear and AddRange or another member of the input. The
 // checks of ListChecks throw what the List functions throw.
 
-/// A list of the implementation of the input with the given elements.
-let private rebuild (list : IIndexedList<'T>) (items : seq<'T>) = list.Clear().AddRange items
+/// A list of the implementation of the input with the given elements. They are an array, because AddRange of another
+/// implementation may read its argument more than once, and a lazy sequence would do its work again at each read.
+let private rebuild (list : IIndexedList<'T>) (items : 'T array) = list.Clear().AddRange items
 
 /// A range of a list in a list of its implementation: the list itself for the whole list. An indexed list copies the range
 /// as IndexedList does, in O(log n + count); the other implementations are read from their start through the interface.
@@ -1027,8 +1028,9 @@ let truncate count (list : IIndexedList<'T>) =
 // into a generic function, so the two descending sorts call Seq.sortWith through DescendingSorts, with the cached comparer.
 // sortBy and sortWithComparer sort with LINQ, which computes the keys first, as List.sortBy does, and wraps the exception
 // of a comparison as Array.Sort does. LINQ compares nothing after the sort, so a comparison that throws only when it runs
-// again throws in List.sortBy and not in sortBy. A list of one element is returned without a call of the projection or the
-// comparer, as List returns it.
+// again throws in List.sortBy and not in sortBy. The sorted elements go to an array, because the sequences of the Seq
+// functions sort anew at each read. A list of one element is returned without a call of the projection or the comparer, as
+// List returns it.
 
 [<CompiledName "Sort">]
 let sort (list : IIndexedList<'T>) =
@@ -1036,7 +1038,7 @@ let sort (list : IIndexedList<'T>) =
     if list.Count <= 1 then
         list
     else
-        rebuild list (Seq.sort list)
+        rebuild list (Enumerable.ToArray (Seq.sort list))
 
 [<CompiledName "SortBy">]
 let sortBy (projection : 'T -> 'Key) (list : IIndexedList<'T>) =
@@ -1053,7 +1055,7 @@ let sortByDescending (projection : 'T -> 'Key) (list : IIndexedList<'T>) =
     if list.Count <= 1 then
         list
     else
-        rebuild list (DescendingSorts.sortByDescending projection list)
+        rebuild list (Enumerable.ToArray (DescendingSorts.sortByDescending projection list))
 
 [<CompiledName "SortDescending">]
 let sortDescending (list : IIndexedList<'T>) =
@@ -1061,7 +1063,7 @@ let sortDescending (list : IIndexedList<'T>) =
     if list.Count <= 1 then
         list
     else
-        rebuild list (DescendingSorts.sortDescending list)
+        rebuild list (Enumerable.ToArray (DescendingSorts.sortDescending list))
 
 [<CompiledName "SortWith">]
 let sortWith (comparer : 'T -> 'T -> int) (list : IIndexedList<'T>) =
@@ -1069,7 +1071,7 @@ let sortWith (comparer : 'T -> 'T -> int) (list : IIndexedList<'T>) =
     if list.Count <= 1 then
         list
     else
-        rebuild list (Seq.sortWith comparer list)
+        rebuild list (Enumerable.ToArray (Seq.sortWith comparer list))
 
 [<CompiledName "SortWithComparer">]
 let sortWithComparer (comparer : IComparer<'T>) (list : IIndexedList<'T>) =
