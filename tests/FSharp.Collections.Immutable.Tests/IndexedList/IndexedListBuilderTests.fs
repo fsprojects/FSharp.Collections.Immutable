@@ -695,26 +695,29 @@ type IndexedListBuilderTests () =
 
     [<TestMethod; DynamicData(nameof IndexedListBuilderTests.RangeSorts)>]
     member _.``functions that sort a range do not run the comparison for a range of at most one element`` (name : string) =
-        let sorts : Map<string, int -> int -> IndexedList<int>.Builder -> IndexedList<int>.Builder> =
+        // sortRange takes no comparison, so the comparison of the items themselves throws
+        let sorts : Map<string, int -> int -> IndexedList<KeyedItem>.Builder -> IndexedList<KeyedItem>.Builder> =
             let fail _ _ : int = failwith "The comparison must not run"
 
             Map.ofArray [|
                 nameof IndexedListBuilder.sortRange, IndexedListBuilder.sortRange
                 nameof IndexedListBuilder.sortRangeWith, IndexedListBuilder.sortRangeWith fail
                 nameof IndexedListBuilder.sortRangeWithComparer,
-                IndexedListBuilder.sortRangeWithComparer (Comparer<int>.Create(Comparison<int> fail))
+                IndexedListBuilder.sortRangeWithComparer (Comparer<KeyedItem>.Create(Comparison<KeyedItem> fail))
             |]
+
+        let items = KeyedItem.Uncomparable 8
 
         // A range of one element and an empty one compare nothing
         CollectionAssert.AreEqual (
-            Inputs.Several,
-            Seq.toArray (sorts[name] 2 1 (filled ())),
+            KeyedItem.KeysAndTags items,
+            KeyedItem.KeysAndTags (sorts[name] 2 1 (builderOf items)),
             $"IndexedListBuilder.%s{name} must not compare the one element of a range"
         )
 
         CollectionAssert.AreEqual (
-            Inputs.Several,
-            Seq.toArray (sorts[name] 5 0 (filled ())),
+            KeyedItem.KeysAndTags items,
+            KeyedItem.KeysAndTags (sorts[name] 5 0 (builderOf items)),
             $"IndexedListBuilder.%s{name} must not compare the elements of an empty range"
         )
 

@@ -627,6 +627,7 @@ type IndexedListTests () =
         let widened = FlatListOracles.stringsAsObjects (FlatList.ofArray [| "a"; "b" |])
         let asObjects (strings : string array) = strings |> Array.map (fun item -> item :> obj)
         let objects = IndexedList.ofArray (asObjects [| "c" |])
+        let removable = IndexedList.ofArray (asObjects [| "a"; "c"; "b" |])
 
         CollectionAssert.AreEqual (
             asObjects [| "a"; "b" |],
@@ -642,24 +643,19 @@ type IndexedListTests () =
 
         CollectionAssert.AreEqual (
             asObjects [| "c" |],
-            IndexedList.toArray (IndexedList.except widened objects),
+            IndexedList.toArray (IndexedList.except widened removable),
             "IndexedList.except must take the elements of a flat list of strings as objects"
         )
 
         CollectionAssert.AreEqual (
             asObjects [| "c" |],
-            IndexedList.toArray (IndexedList.removeMany widened (IndexedList.ofArray (asObjects [| "a"; "c"; "b" |]))),
+            IndexedList.toArray (IndexedList.removeMany widened removable),
             "IndexedList.removeMany must take the elements of a flat list of strings as objects"
         )
 
         CollectionAssert.AreEqual (
             asObjects [| "c" |],
-            IndexedList.toArray (
-                IndexedList.removeManyWith
-                    EqualityComparer<obj>.Default
-                    widened
-                    (IndexedList.ofArray (asObjects [| "a"; "c"; "b" |]))
-            ),
+            IndexedList.toArray (IndexedList.removeManyWith EqualityComparer<obj>.Default widened removable),
             "IndexedList.removeManyWith must take the elements of a flat list of strings as objects"
         )
 
@@ -737,12 +733,15 @@ type IndexedListTests () =
 
     [<TestMethod>]
     member _.``Cons matches the first element and the other elements`` () =
-        let rec sum (list : IndexedList<int>) =
-            match list with
-            | IndexedList.Cons (struct (head, tail)) -> head + sum tail
-            | _ -> 0
+        let heads =
+            several ()
+            |> Array.unfold (fun list ->
+                match list with
+                | IndexedList.Cons (struct (head, tail)) -> Some (head, tail)
+                | _ -> None
+            )
 
-        Assert.AreEqual<int>(Array.sum Inputs.Several, sum (several ()), "IndexedList.Cons must match every element in turn")
+        CollectionAssert.AreEqual (Inputs.Several, heads, "IndexedList.Cons must match every element in turn")
 
         match IndexedList.empty<int> with
         | IndexedList.Cons _ -> Assert.Fail "IndexedList.Cons must not match an empty list"
@@ -843,19 +842,17 @@ type IndexedListTests () =
     member _.``the functions of two lists walk the common prefix before they throw, as List does`` (name : string) =
         let struct (oracle, actual) = commonPrefixWalks[name]
 
-        let walk (run : (int -> int -> unit) -> unit) =
+        let walk (run : (int -> int -> unit) -> unit) (message : string) =
             let visited = ResizeArray<struct (int * int)>()
 
-            try
-                run (fun a b -> visited.Add (struct (a, b)))
-            with :? ArgumentException ->
-                ()
+            Assert.ThrowsExactly<ArgumentException>(Action (fun () -> run (fun a b -> visited.Add (struct (a, b)))), message)
+            |> ignore
 
             visited.ToArray ()
 
         CollectionAssert.AreEqual (
-            walk oracle,
-            walk actual,
+            walk oracle $"List.%s{name} must throw for lists of different lengths",
+            walk actual $"IndexedList.%s{name} must throw for indexed lists of different lengths",
             $"IndexedList.%s{name} must call its function for the pairs that List calls it for"
         )
 

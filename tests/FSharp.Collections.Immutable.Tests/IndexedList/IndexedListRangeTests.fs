@@ -188,18 +188,19 @@ type IndexedListRangeTests () =
 
     [<TestMethod; DynamicData(nameof IndexedListRangeTests.RangeSorts)>]
     member _.``functions that sort a range do not run the comparison for a range of at most one element`` (name : string) =
-        let sorts : Map<string, int -> int -> IndexedList<int> -> IndexedList<int>> =
+        // sortRange takes no comparison, so the comparison of the items themselves throws
+        let sorts : Map<string, int -> int -> IndexedList<KeyedItem> -> IndexedList<KeyedItem>> =
             let fail _ _ : int = failwith "The comparison must not run"
 
             Map.ofArray [|
                 nameof IndexedList.sortRange, IndexedList.sortRange
                 nameof IndexedList.sortRangeWith, IndexedList.sortRangeWith fail
                 nameof IndexedList.sortRangeWithComparer,
-                IndexedList.sortRangeWithComparer (Comparer<int>.Create(Comparison<int> fail))
+                IndexedList.sortRangeWithComparer (Comparer<KeyedItem>.Create(Comparison<KeyedItem> fail))
             |]
 
         // A range of one element and an empty one compare nothing
-        let list = several ()
+        let list = IndexedList.ofArray (KeyedItem.Uncomparable 8)
         Assert.AreSame (list, sorts[name] 2 1 list, $"IndexedList.%s{name} must not compare the one element of a range")
         Assert.AreSame (list, sorts[name] 5 0 list, $"IndexedList.%s{name} must not compare the elements of an empty range")
 

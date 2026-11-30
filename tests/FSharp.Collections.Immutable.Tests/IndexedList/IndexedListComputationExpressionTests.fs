@@ -403,14 +403,17 @@ type IndexedListComputationExpressionTests () =
     [<TestMethod>]
     member _.``try finally runs the compensation`` () =
         let mutable compensated = false
+        let mutable compensatedInBody = false
 
         let list = indexedList {
             try
                 yield 1
+                compensatedInBody <- compensated
             finally
                 compensated <- true
         }
 
+        Assert.IsFalse (compensatedInBody, "indexedList must not run the compensation of try finally before the end of the body")
         Assert.IsTrue (compensated, "indexedList must run the compensation of try finally")
         CollectionAssert.AreEqual (
             [| 1 |],
@@ -421,6 +424,7 @@ type IndexedListComputationExpressionTests () =
     [<TestMethod>]
     member _.``use disposes the resource after the body`` () =
         let mutable disposed = false
+        let mutable disposedInBody = false
 
         let list = indexedList {
             use _resource = {
@@ -429,7 +433,9 @@ type IndexedListComputationExpressionTests () =
             }
 
             yield 1
+            disposedInBody <- disposed
         }
 
+        Assert.IsFalse (disposedInBody, "indexedList must not dispose the resource of use before the end of the body")
         Assert.IsTrue (disposed, "indexedList must dispose the resource of use")
         CollectionAssert.AreEqual ([| 1 |], IndexedList.toArray list, "indexedList must keep the elements of the body of use")
