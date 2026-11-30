@@ -56,8 +56,9 @@ New collections: `FrozenMap` (`FrozenDictionary<'Key, 'Value>`) and `FrozenSet` 
 creation, lookup, iteration, folds, conversions **and** whole-collection transformations (`map`, `filter`, `choose`,
 `partition`, set algebra), each documented as an O(n) rebuild. They offer no incremental mutation (`add`, `remove`,
 `setItem`, `change`, `clear`, `addRange`, `removeRange`): a frozen collection is built once and read many times.
-ADR 0002 – EquatableArray (`ADR_0002_EquatableArray.md`) adds `EquatableArray<'T>`, an immutable array with value
-semantics, whose module mirrors `FlatList`.
+[ADR 0002 – EquatableArray](ADR_0002_EquatableArray.md) adds `EquatableArray<'T>`, an immutable array with value semantics,
+whose module mirrors `FlatList`. Its document is
+[pull request #24](https://github.com/fsprojects/FSharp.Collections.Immutable/pull/24).
 
 Curated extras kept beyond FSharp.Core: `indexOf`/`indexOfWith`/`lastIndexOf`/`lastIndexOfWith` and their range forms
 `indexOfRange`/`indexOfRangeWith`/`lastIndexOfRange`/`lastIndexOfRangeWith`, `binarySearch` and its forms with a comparer
@@ -98,14 +99,15 @@ documentation, except the types file of a folder (below).
 **Root modules.** A source file that holds exactly one module declares it as the root module of the file, instead of a
 namespace with one nested module: `[<RequireQualifiedAccess>] module FSharp.Collections.Immutable.FlatList`,
 `module FSharp.Collections.Immutable.Option.FlatList`, `module FSharp.Collections.Immutable.FlatListBuilder`,
-`[<AutoOpen>] module FSharp.Collections.Immutable.HashMapExtensions`. The rule applies to the library and the tests (the ops
-modules, `ExceptionAssert`, `Inputs`). A nested module such as `FlatList.Parallel` (D11) or the `Tuple`/`ValueTuple`
-submodules of the maps (D13) stays inside its root module. A file with types only (the type abbreviations, the structs of
-D12, the computation expression classes, the test classes) declares the namespace. The internal helper modules of the
-library are root modules too, one per file in the `Helper/` folder (`Helper/Arrays.fs` holds `module internal
-FSharp.Collections.Immutable.Arrays`), so no file holds several modules. Modules compile under their F# names
-(`FSharp.Collections.Immutable.FlatList`, `FSharp.Collections.Immutable.Option.FlatList`): F# ignores `[<CompiledName>]` on
-a module, so no module carries it.
+`[<AutoOpen>] module FSharp.Collections.Immutable.HashMapExtensions`. The rule applies to the library and the tests (the
+ops modules, `ExceptionAssert`, `Inputs`). A nested module such as `FlatList.Parallel` (D11) or the `Tuple`/`ValueTuple`
+submodules of the maps (D13) stays inside its root module. A file with types only (the type abbreviations, the structs
+of D12, the computation expression classes, the test classes) declares the namespace. The internal helper modules of the
+library are root modules too, one per file in the `Helper/` folder
+([`Helper/Arrays.fs`](https://github.com/fsprojects/FSharp.Collections.Immutable/blob/main/src/FSharp.Collections.Immutable/Helper/Arrays.fs)
+holds `module internal FSharp.Collections.Immutable.Arrays`), so no file holds several modules. Modules compile under
+their F# names (`FSharp.Collections.Immutable.FlatList`, `FSharp.Collections.Immutable.Option.FlatList`): F# ignores
+`[<CompiledName>]` on a module, so no module carries it.
 
 A root module cannot declare a type of its namespace: `type HashMap<…>` inside `module FSharp.Collections.Immutable.HashMap`
 would be `HashMap.HashMap<…>`. The type abbreviations of a folder therefore have their own file, `XTypes.fs`, without a
@@ -157,16 +159,18 @@ the one comparer of a set. The extension modules of D13 are `HashMapExtensions`,
   `tryUncons`, `tryGetKey`, `tryGetValue`, `tryAlternateLookup`, map and set `choose`, `SortedSet.tryItem`) get the same
   representation, which is the one FSharp.Core would use, but there is no FSharp.Core signature to match.
 
-This relies on F# name resolution, verified in `src/Compiler/Checking/NameResolution.fs` of the compiler: opened modules are
-prepended to the environment (most recently opened first), the resolver takes the first module that contains the member and
-falls through otherwise (`CollectAtMostOneResult`), and module search precedes type search. Hence after
-`open FSharp.Collections.Immutable` and `open FSharp.Collections.Immutable.Option`, `FlatList.tryFind` returns an `option`
-while `FlatList.map` still resolves to the default module; `Option.map` keeps resolving to FSharp.Core; a module named
-`FrozenSet` coexists with the BCL static class `FrozenSet`, exactly like the existing `Stack`, `Queue` and `HashSet` modules
-coexist with `System.Collections.Generic`. The overloads of D13 depend on the same order: `HashMap.ofSeq` reaches the static
-members of the type only because the module `HashMap` has no `ofSeq`. The submodules of D13 resolve the same way: after
-`open FSharp.Collections.Immutable.Tuple`, `HashMap.Tuple.addRange` falls through the `HashMap` module of the `Tuple`
-namespace, which has no `Tuple` module, to the submodule of the default module.
+This relies on F# name resolution, verified in
+[`src/Compiler/Checking/NameResolution.fs`](https://github.com/dotnet/fsharp/blob/66187a30e8bb81d571f0244d4bd64405182ca219/src/Compiler/Checking/NameResolution.fs#L1960)
+of the compiler: opened modules are prepended to the environment (most recently opened first), the resolver takes the
+first module that contains the member and falls through otherwise (`CollectAtMostOneResult`), and module search precedes
+type search. Hence after `open FSharp.Collections.Immutable` and `open FSharp.Collections.Immutable.Option`,
+`FlatList.tryFind` returns an `option` while `FlatList.map` still resolves to the default module; `Option.map` keeps
+resolving to FSharp.Core; a module named `FrozenSet` coexists with the BCL static class `FrozenSet`, exactly like the
+existing `Stack`, `Queue` and `HashSet` modules coexist with `System.Collections.Generic`. The overloads of D13 depend
+on the same order: `HashMap.ofSeq` reaches the static members of the type only because the module `HashMap` has no
+`ofSeq`. The submodules of D13 resolve the same way: after `open FSharp.Collections.Immutable.Tuple`,
+`HashMap.Tuple.addRange` falls through the `HashMap` module of the `Tuple` namespace, which has no `Tuple` module, to
+the submodule of the default module.
 
 The override modules delegate to the default modules and convert (`ValueOption.toOption`, `ValueOption.ofOption`, struct
 pattern repacking). Per-element tuple producers (`zip`, `pairwise`, `indexed`, `allPairs`, `groupBy`, `countBy`) do not
@@ -178,14 +182,16 @@ FSharp.Core-mirrored shapes: the `Tuple` namespace needs a reference-tuple count
 
 ### D4. Order of functions
 
-Functions are grouped by category and sorted alphabetically (ordinal) inside each category; the order is identical in the
-signature and the implementation file; each category is a banner comment. The canonical category sequence is
-`Creation`, `Builder`, `Properties`, `Access`, `Search`, `Transformation`, `Folding`, `Partitioning and grouping`, `Sorting`,
-`Random`, `Conversion`, `Type-specific`; an empty category is omitted, an active pattern is the last row of its category.
-The FAKE target `CheckOrder` (`build/CheckOrder.fs`) parses every `.fsi` with the parser of Fantomas (`Fantomas.FCS`),
-verifies the banner sequence and the alphabetical order, checks that the sibling `.fs` has the same banners and the same
-sequence of `[<CompiledName>]` bindings, and runs before `DotnetBuild`. The members of the structs of D12 and of the
-extension modules of D13 follow the same category order; the target checks the values of modules only.
+Functions are grouped by category and sorted alphabetically (ordinal) inside each category; the order is identical in
+the signature and the implementation file; each category is a banner comment. The canonical category sequence is
+`Creation`, `Builder`, `Properties`, `Access`, `Search`, `Transformation`, `Folding`, `Partitioning and grouping`,
+`Sorting`, `Random`, `Conversion`, `Type-specific`; an empty category is omitted, an active pattern is the last row of
+its category. The FAKE target `CheckOrder`
+([`build/CheckOrder.fs`](https://github.com/fsprojects/FSharp.Collections.Immutable/blob/main/build/CheckOrder.fs))
+parses every `.fsi` with the parser of Fantomas (`Fantomas.FCS`), verifies the banner sequence and the alphabetical
+order, checks that the sibling `.fs` has the same banners and the same sequence of `[<CompiledName>]` bindings, and runs
+before `DotnetBuild`. The members of the structs of D12 and of the extension modules of D13 follow the same category
+order; the target checks the values of modules only.
 
 ### D5. Implementation principle: BCL members and System.Linq first
 
@@ -280,14 +286,17 @@ deviations, each documented on the function:
 ### D7. Computation expressions
 
 One `<Name>CE` class per collection with the delayed-function design (`Buffer<'T> -> unit`), members `Zero`, `Yield`,
-`YieldFrom` (sequence, array, same collection, buffer), `Combine`, `Delay`, `For`, `While`, `Run`, `TryWith`, `TryFinally`,
-`Using`. Buffers are the BCL builders where they exist (`ImmutableArray.Builder` with `DrainToImmutable`,
-`ImmutableList.Builder`, dictionary and set builders) and a `ResizeArray` otherwise. Map expressions accept
-`yield struct (key, value)` and `yield KeyValuePair`. Map and set expression classes have a constructor without arguments,
-for the default comparers, and one that takes the key or element comparer, as the structs of D12 do. Their
-instances are type functions, `[<GeneralizableValue>] let hashSet<'T> = HashSetCE<'T> ()`, because the class holds a
-comparer of the element type; the sorted ones require `'T : comparison` for their default comparer (D5). The duplicate
-`FlatListBuilderCE` is dropped.
+`YieldFrom` (sequence, array, same collection, `Span`, `ReadOnlySpan`, `Memory`, `ReadOnlyMemory`, buffer), `Combine`,
+`Delay`, `For` (sequence, the spans and the memories; in `flatList { }` also array and flat list), `While`, `Run`,
+`TryWith`, `TryFinally`, `Using`. Spans and memories (decided by the maintainer, 2026-11-30): a span is copied when
+`yield!` or `for` gets it, because a function cannot keep one, and a memory is read in place. A BCL builder needs no
+member of its own: it is a sequence, and `yield!` adds the elements that it has then. Buffers are the BCL builders where
+they exist (`ImmutableArray.Builder` with `DrainToImmutable`, `ImmutableList.Builder`, dictionary and set builders) and
+a `ResizeArray` otherwise. Map expressions accept `yield struct (key, value)` and `yield KeyValuePair`. Map and set
+expression classes have a constructor without arguments, for the default comparers, and one that takes the key or
+element comparer, as the structs of D12 do. Their instances are type functions,
+`[<GeneralizableValue>] let hashSet<'T> = HashSetCE<'T> ()`, because the class holds a comparer of the element type; the
+sorted ones require `'T : comparison` for their default comparer (D5). The duplicate `FlatListBuilderCE` is dropped.
 
 ### D8. Tests: shared contract suites
 
@@ -338,7 +347,8 @@ unwraps the array, calls `Array.Parallel.*` and wraps the fresh result (`map`, `
 `tryFind`, `tryFindIndex`, `tryPick`); the three `sortInPlace*` functions are omitted because they mutate. The nested module
 lives in `FlatList.fsi`/`FlatList.fs` (as `Array.Parallel` lives in `array.fs`) with its own category banners, and has its
 `Option` and `Tuple` counterparts (`choose`, `tryFind`, `tryFindIndex`, `tryPick`; `groupBy`, `partition`, `partitionWith`,
-`zip`). Its tests compare every function with the sequential `FlatList` counterpart on the same inputs.
+`zip`). Its tests compare every function with the sequential `FlatList` counterpart on the same inputs; `reduceBy`, which has
+none, with `Array.Parallel.reduceBy` and with the sequential `reduce` after `map`.
 
 `FrozenMap` and `FrozenSet` expose `alternateLookup<'Alternate>` (`GetAlternateLookup`) and `tryAlternateLookup<'Alternate>`
 (`TryGetAlternateLookup`, returning `voption`) under `#if NET10_0_OR_GREATER`, because the API exists only in the `net9.0`
