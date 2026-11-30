@@ -6,7 +6,7 @@ open System.Collections.Generic
 open FSharp.Collections.Immutable
 
 /// <summary>
-/// Creates hash sets that compare their elements with an equality comparer (ADR 0001, D12).
+/// Creates hash sets that compare their elements with an equality comparer.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -38,9 +38,7 @@ type CustomComparerHashSet<'T> =
 
     // ---- Creation ----
 
-    /// <summary>
-    /// The empty hash set that compares with the comparer.
-    /// </summary>
+    /// <summary>The empty hash set that compares with the comparer.</summary>
     /// <remarks>
     /// O(1). The member wraps
     /// <see cref="M:System.Collections.Immutable.ImmutableHashSet.Create``1(System.Collections.Generic.IEqualityComparer{``0})"/>.
@@ -73,9 +71,7 @@ type CustomComparerHashSet<'T> =
     /// it holds the first one.
     /// </returns>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/>.</exception>
-    /// <remarks>
-    /// O(n log n).
-    /// </remarks>
+    /// <remarks>O(n log n).</remarks>
     [<CompiledName "OfList">]
     member ofList : elements : 'T list -> HashSet<'T>
 
@@ -113,7 +109,7 @@ type CustomComparerHashSet<'T> =
     /// <see cref="M:System.Collections.Immutable.ImmutableHashSet`1.WithComparer(System.Collections.Generic.IEqualityComparer{`0})"/>
     /// gives it: the member returns the hash set itself in O(1) when its comparer is the same instance as the comparer of
     /// the struct, and otherwise a new hash set of its elements in the comparer. A comparer that is equal to the comparer
-    /// of the struct but is another instance does not count (ADR 0001, D14).
+    /// of the struct but is another instance does not count.
     /// </para>
     /// </remarks>
     [<CompiledName "OfSeq">]
@@ -162,9 +158,7 @@ type CustomComparerHashSet<'T> =
     [<CompiledName "Build">]
     member build : action : (HashSet<'T>.Builder -> unit) -> HashSet<'T>
 
-    /// <summary>
-    /// Creates an empty builder that compares with the comparer.
-    /// </summary>
+    /// <summary>Creates an empty builder that compares with the comparer.</summary>
     /// <returns>The builder.</returns>
     /// <remarks>
     /// O(1). The member wraps

@@ -1,5 +1,5 @@
 /// <summary>
-/// The algorithms that the set modules share, whatever the type of the set (ADR 0001, D5).
+/// The algorithms that the set modules share, whatever the type of the set.
 /// </summary>
 /// <remarks>
 /// The functions of the FSharp.Core <see cref="T:Microsoft.FSharp.Collections.SetModule"/> module take F# sets, and the sets
@@ -11,7 +11,7 @@ module internal FSharp.Collections.Immutable.Sets
 /// <summary>
 /// Combines the sets of a sequence from the first one to the last one, as
 /// <see cref="M:Microsoft.FSharp.Collections.SeqModule.Reduce``1(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``0,``0}},System.Collections.Generic.IEnumerable{``0})"/>
-/// does, or returns <c>ValueNone</c> for
+/// does, or returns <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> for
 /// an empty sequence.
 /// </summary>
 /// <param name="checkSet">
@@ -20,7 +20,9 @@ module internal FSharp.Collections.Immutable.Sets
 /// </param>
 /// <param name="combine">The function that combines the result so far with the next set: the union or the intersection.</param>
 /// <param name="sets">The sets, which the caller has checked for <see langword="null"/>.</param>
-/// <returns>The combined set, or <c>ValueNone</c> when the sequence has no set.</returns>
+/// <returns>
+/// The combined set, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when the sequence has no set.
+/// </returns>
 /// <remarks>
 /// <para>
 /// This is an O(k) operation besides the k - 1 calls of <paramref name="combine"/>, where k is the number of sets in the

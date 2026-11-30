@@ -6,9 +6,9 @@ open System.Collections.Immutable
 // Opened after System.Collections.Generic, so that HashSet names the abbreviation of this library, not the mutable set
 open FSharp.Collections.Immutable
 
-// A struct with a primary constructor cannot check its argument, so the field and the constructor are explicit (ADR 0001,
-// D12). The field is null only in the default value of the struct, which no constructor creates; the BCL treats a null
-// comparer as the default comparer, and the Comparer property says so.
+// A struct with a primary constructor cannot check its argument, so the field and the constructor are explicit. The field
+// is null only in the default value of the struct, which no constructor creates; the BCL treats a null comparer as the
+// default comparer, and the Comparer property says so.
 [<Struct; NoComparison; NoEquality>]
 type CustomComparerHashSet<'T> =
 
@@ -31,7 +31,7 @@ type CustomComparerHashSet<'T> =
 
     [<CompiledName "OfList">]
     member this.ofList (elements : 'T list) : HashSet<'T> =
-        // Set.ofList dereferences a null list without a check; a null input throws ArgumentNullException here (D6)
+        // Set.ofList dereferences a null list without a check; a null input throws ArgumentNullException here
         checkNotNull (nameof elements) elements
         let builder = ImmutableHashSet.CreateBuilder<'T> this.Comparer
 
@@ -46,10 +46,10 @@ type CustomComparerHashSet<'T> =
 
     [<CompiledName "OfSeq">]
     member this.ofSeq (elements : seq<'T>) : HashSet<'T> =
-        // A default flat list given as a sequence would fail with InvalidOperationException in the BCL call (ADR 0001, D6)
+        // A default flat list given as a sequence would fail with InvalidOperationException in the BCL call
         checkNotNullOrDefaultSeq (nameof elements) elements
         // A hash set gets the comparer through WithComparer, which returns the hash set itself for the same comparer
-        // instance (the test is reference equality, ADR 0001, D14)
+        // instance (the test is reference equality)
         ImmutableHashSet.CreateRange<'T>(this.Comparer, elements)
 
     // Create takes a read-only span; F# converts the span of the argument

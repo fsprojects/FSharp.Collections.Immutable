@@ -1,5 +1,5 @@
 /// <summary>
-/// Algorithms that build hash sets with the default comparer of their element type (ADR 0001, D5, Comparers).
+/// Algorithms that build hash sets with the default comparer of their element type.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -81,14 +81,16 @@ let inline map ([<InlineIfLambda>] mapping : 'T -> 'U) (source : seq<'T>) : Immu
     builder.ToImmutable ()
 
 /// <summary>
-/// Splits the set into two sets, by applying the given partitioning function to each element. Returns <c>Choice1Of2</c>
-/// elements in the first set and <c>Choice2Of2</c> elements in the second set.
+/// Splits the set into two sets, by applying the given partitioning function to each element. Returns
+/// <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice1Of2"/> elements in the first set and
+/// <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice2Of2"/> elements in the second set.
 /// </summary>
 /// <param name="partitioner">The function to transform and classify each input element into one of two output types.</param>
 /// <param name="source">The elements of the input set.</param>
 /// <returns>
-/// A struct tuple of two hash sets. The first containing values from <c>Choice1Of2</c> results and the second containing
-/// values from <c>Choice2Of2</c> results.
+/// A struct tuple of two hash sets. The first containing values from
+/// <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice1Of2"/> results and the second containing values from
+/// <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice2Of2"/> results.
 /// </returns>
 /// <remarks>
 /// <para>
@@ -97,8 +99,8 @@ let inline map ([<InlineIfLambda>] mapping : 'T -> 'U) (source : seq<'T>) : Immu
 /// <para>
 /// It exists because
 /// <see cref="M:Microsoft.FSharp.Collections.SetModule.PartitionWith``3(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpChoice{``1,``2}},Microsoft.FSharp.Collections.FSharpSet{``0})"/>
-/// takes an F# set and returns a tuple of F# sets. The default functions return struct
-/// tuples (ADR 0001, D3), and the results are hash sets with the default comparers of their element types.
+/// takes an F# set and returns a tuple of F# sets. The default functions return struct tuples, and the results are hash
+/// sets with the default comparers of their element types.
 /// </para>
 /// </remarks>
 /// <seealso cref="M:FSharp.Collections.Immutable.HashSet.PartitionWith``3(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpChoice{``1,``2}},System.Collections.Immutable.ImmutableHashSet{``0})"/>

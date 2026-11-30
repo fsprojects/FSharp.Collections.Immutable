@@ -3,10 +3,10 @@
 /// </summary>
 /// <remarks>
 /// <para>
-/// The module mirrors <see cref="T:Microsoft.FSharp.Collections.SetModule"/> as <see cref="T:FSharp.Collections.Immutable.HashSet"/>
-/// does: each function has the semantics, the argument order and the exceptions of the function with the same name in
-/// that module (ADR 0001). Functions that FSharp.Core lacks wrap a member of the interface. Every function throws
-/// <see cref="T:System.ArgumentNullException"/> for a <see langword="null"/> set.
+/// The module mirrors <see cref="T:Microsoft.FSharp.Collections.SetModule"/> as
+/// <see cref="T:FSharp.Collections.Immutable.HashSet"/> does: each function has the semantics, the argument order and the
+/// exceptions of the function with the same name in that module. Functions that FSharp.Core lacks wrap a member of the
+/// interface. Every function throws <see cref="T:System.ArgumentNullException"/> for a <see langword="null"/> set.
 /// </para>
 /// <para>
 /// The module has no type abbreviation, because an abbreviation named after it would shadow
@@ -34,9 +34,7 @@ open System.Collections.Immutable
 
 // ---- Properties ----
 
-/// <summary>
-/// Returns the number of elements of the set.
-/// </summary>
+/// <summary>Returns the number of elements of the set.</summary>
 /// <param name="set">The input set.</param>
 /// <returns>The number of elements.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
@@ -47,9 +45,7 @@ open System.Collections.Immutable
 [<CompiledName "Count">]
 val count : set : IImmutableSet<'T> -> int
 
-/// <summary>
-/// Returns whether the set has no elements.
-/// </summary>
+/// <summary>Returns whether the set has no elements.</summary>
 /// <param name="set">The input set.</param>
 /// <returns><see langword="true"/> when the set is empty.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
@@ -63,11 +59,15 @@ val isEmpty : set : IImmutableSet<'T> -> bool
 // ---- Access ----
 
 /// <summary>
-/// Returns the element of the set that equals a value, or <c>ValueNone</c> when there is none.
+/// Returns the element of the set that equals a value, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when there is none.
 /// </summary>
 /// <param name="value">The value to search for.</param>
 /// <param name="set">The input set.</param>
-/// <returns>The element that the comparer of the set considers equal to the value, or <c>ValueNone</c>.</returns>
+/// <returns>
+/// The element that the comparer of the set considers equal to the value, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
 /// <remarks>
 /// The complexity depends on the implementation: O(log n) for
@@ -95,9 +95,7 @@ val tryGetValue : value : 'T -> set : IImmutableSet<'T> -> 'T voption
 [<CompiledName "Contains">]
 val contains : element : 'T -> set : IImmutableSet<'T> -> bool
 
-/// <summary>
-/// Returns whether any element satisfies the predicate.
-/// </summary>
+/// <summary>Returns whether any element satisfies the predicate.</summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="set">The input set.</param>
 /// <returns><see langword="true"/> when an element satisfies the predicate.</returns>
@@ -108,9 +106,7 @@ val contains : element : 'T -> set : IImmutableSet<'T> -> bool
 [<CompiledName "Exists">]
 val exists : predicate : ('T -> bool) -> set : IImmutableSet<'T> -> bool
 
-/// <summary>
-/// Returns whether all elements satisfy the predicate.
-/// </summary>
+/// <summary>Returns whether all elements satisfy the predicate.</summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="set">The input set.</param>
 /// <returns><see langword="true"/> when every element satisfies the predicate.</returns>
@@ -158,7 +154,7 @@ val isProperSubset : set1 : IImmutableSet<'T> -> set2 : IImmutableSet<'T> -> boo
 /// comparer finds equal count once, as the documentation of
 /// <see cref="M:System.Collections.Immutable.IImmutableSet`1.IsProperSupersetOf(System.Collections.Generic.IEnumerable{`0})"/>
 /// says, while <see cref="T:System.Collections.Immutable.ImmutableHashSet`1"/> and
-/// <see cref="T:System.Collections.Immutable.ImmutableSortedSet`1"/> count each of them (ADR 0001, D14). It answers with
+/// <see cref="T:System.Collections.Immutable.ImmutableSortedSet`1"/> count each of them. It answers with
 /// <see cref="M:System.Collections.Immutable.IImmutableSet`1.IsSupersetOf(System.Collections.Generic.IEnumerable{`0})"/>
 /// and <see cref="M:System.Collections.Immutable.IImmutableSet`1.IsSubsetOf(System.Collections.Generic.IEnumerable{`0})"/>.
 /// </para>
@@ -200,9 +196,7 @@ val isSubset : set1 : IImmutableSet<'T> -> set2 : IImmutableSet<'T> -> bool
 [<CompiledName "IsSuperset">]
 val isSuperset : set1 : IImmutableSet<'T> -> set2 : IImmutableSet<'T> -> bool
 
-/// <summary>
-/// Returns whether the sets have an element in common.
-/// </summary>
+/// <summary>Returns whether the sets have an element in common.</summary>
 /// <param name="set1">The first set.</param>
 /// <param name="set2">The second set.</param>
 /// <returns><see langword="true"/> when an element of the second set is in the first one.</returns>
@@ -217,9 +211,7 @@ val isSuperset : set1 : IImmutableSet<'T> -> set2 : IImmutableSet<'T> -> bool
 [<CompiledName "Overlaps">]
 val overlaps : set1 : IImmutableSet<'T> -> set2 : IImmutableSet<'T> -> bool
 
-/// <summary>
-/// Returns whether the sets have the same elements.
-/// </summary>
+/// <summary>Returns whether the sets have the same elements.</summary>
 /// <param name="set1">The first set.</param>
 /// <param name="set2">The second set.</param>
 /// <returns><see langword="true"/> when every element of each set is in the other one.</returns>
@@ -236,9 +228,7 @@ val setEquals : set1 : IImmutableSet<'T> -> set2 : IImmutableSet<'T> -> bool
 
 // ---- Transformation ----
 
-/// <summary>
-/// Returns a set with a value added.
-/// </summary>
+/// <summary>Returns a set with a value added.</summary>
 /// <param name="value">The value to add.</param>
 /// <param name="set">The input set.</param>
 /// <returns>A set of the elements and the value, with the implementation and the comparer of the input.</returns>
@@ -251,9 +241,7 @@ val setEquals : set1 : IImmutableSet<'T> -> set2 : IImmutableSet<'T> -> bool
 [<CompiledName "Add">]
 val add : value : 'T -> set : IImmutableSet<'T> -> IImmutableSet<'T>
 
-/// <summary>
-/// Returns a set with the elements of a sequence added.
-/// </summary>
+/// <summary>Returns a set with the elements of a sequence added.</summary>
 /// <param name="elements">The elements to add.</param>
 /// <param name="set">The input set.</param>
 /// <returns>
@@ -269,11 +257,11 @@ val add : value : 'T -> set : IImmutableSet<'T> -> IImmutableSet<'T>
 /// <see cref="M:System.Collections.Immutable.IImmutableSet`1.Union(System.Collections.Generic.IEnumerable{`0})"/>.
 /// </para>
 /// <para>
-/// Which of two elements that the comparer of the set considers equal stays depends on the implementation (ADR 0001,
-/// D14). An <see cref="T:System.Collections.Immutable.ImmutableHashSet`1"/> keeps the element of the set, and the first
-/// of several equal elements of the sequence. An <see cref="T:System.Collections.Immutable.ImmutableSortedSet`1"/> keeps
-/// the element of the set when the sequence is about as large as the set or smaller, and may replace it when the
-/// sequence is much larger.
+/// Which of two elements that the comparer of the set considers equal stays depends on the implementation. An
+/// <see cref="T:System.Collections.Immutable.ImmutableHashSet`1"/> keeps the element of the set, and the first of several
+/// equal elements of the sequence. An <see cref="T:System.Collections.Immutable.ImmutableSortedSet`1"/> keeps the element
+/// of the set when the sequence is about as large as the set or smaller, and may replace it when the sequence is much
+/// larger.
 /// </para>
 /// </remarks>
 [<CompiledName "AddRange">]
@@ -282,16 +270,17 @@ val addRange : elements : seq<'T> -> set : IImmutableSet<'T> -> IImmutableSet<'T
 /// <summary>
 /// Returns the values that the chooser returns for the elements.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>ValueNone</c> to skip the element.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to skip the
+/// element.
+/// </param>
 /// <param name="set">The input set.</param>
 /// <returns>
 /// The hash set of the distinct chosen values, which compares with
 /// <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>.
 /// </returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n log n).
-/// </remarks>
+/// <remarks>O(n log n).</remarks>
 [<CompiledName "Choose">]
 val choose : chooser : ('T -> 'U voption) -> set : IImmutableSet<'T> -> HashSet<'U>
 
@@ -325,9 +314,7 @@ val clear : set : IImmutableSet<'T> -> IImmutableSet<'T>
 [<CompiledName "Difference">]
 val difference : set1 : IImmutableSet<'T> -> set2 : IImmutableSet<'T> -> IImmutableSet<'T>
 
-/// <summary>
-/// Returns the elements that satisfy the predicate.
-/// </summary>
+/// <summary>Returns the elements that satisfy the predicate.</summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="set">The input set.</param>
 /// <returns>The set of the elements that satisfy the predicate, with the implementation and the comparer of the input.</returns>
@@ -339,9 +326,7 @@ val difference : set1 : IImmutableSet<'T> -> set2 : IImmutableSet<'T> -> IImmuta
 [<CompiledName "Filter">]
 val filter : predicate : ('T -> bool) -> set : IImmutableSet<'T> -> IImmutableSet<'T>
 
-/// <summary>
-/// Returns the elements that are in both sets.
-/// </summary>
+/// <summary>Returns the elements that are in both sets.</summary>
 /// <param name="set1">The first set.</param>
 /// <param name="set2">The second set.</param>
 /// <returns>The intersection, with the implementation and the comparer of the first set.</returns>
@@ -355,9 +340,7 @@ val filter : predicate : ('T -> bool) -> set : IImmutableSet<'T> -> IImmutableSe
 [<CompiledName "Intersect">]
 val intersect : set1 : IImmutableSet<'T> -> set2 : IImmutableSet<'T> -> IImmutableSet<'T>
 
-/// <summary>
-/// Returns the elements that are in every set of a sequence.
-/// </summary>
+/// <summary>Returns the elements that are in every set of a sequence.</summary>
 /// <param name="sets">The sets.</param>
 /// <returns>The intersection, with the implementation and the comparer of the first set.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="sets"/> is <see langword="null"/> or a default flat list, or one of its sets is <see langword="null"/>.</exception>
@@ -382,9 +365,7 @@ val intersectMany : sets : seq<IImmutableSet<'T>> -> IImmutableSet<'T>
 [<CompiledName "Map">]
 val map : mapping : ('T -> 'U) -> set : IImmutableSet<'T> -> HashSet<'U>
 
-/// <summary>
-/// Returns a set without an element equal to a value.
-/// </summary>
+/// <summary>Returns a set without an element equal to a value.</summary>
 /// <param name="value">The value to remove.</param>
 /// <param name="set">The input set.</param>
 /// <returns>A set of the other elements, with the implementation and the comparer of the input.</returns>
@@ -424,9 +405,7 @@ val remove : value : 'T -> set : IImmutableSet<'T> -> IImmutableSet<'T>
 [<CompiledName "RemoveRange">]
 val removeRange : elements : seq<'T> -> set : IImmutableSet<'T> -> IImmutableSet<'T>
 
-/// <summary>
-/// Returns the elements that are in exactly one of the sets.
-/// </summary>
+/// <summary>Returns the elements that are in exactly one of the sets.</summary>
 /// <param name="set1">The first set.</param>
 /// <param name="set2">The second set.</param>
 /// <returns>The symmetric difference, with the implementation and the comparer of the first set.</returns>
@@ -440,9 +419,7 @@ val removeRange : elements : seq<'T> -> set : IImmutableSet<'T> -> IImmutableSet
 [<CompiledName "SymmetricDifference">]
 val symmetricDifference : set1 : IImmutableSet<'T> -> set2 : IImmutableSet<'T> -> IImmutableSet<'T>
 
-/// <summary>
-/// Returns the elements that are in either set.
-/// </summary>
+/// <summary>Returns the elements that are in either set.</summary>
 /// <param name="set1">The first set.</param>
 /// <param name="set2">The second set.</param>
 /// <returns>The union, with the implementation and the comparer of the first set.</returns>
@@ -456,9 +433,7 @@ val symmetricDifference : set1 : IImmutableSet<'T> -> set2 : IImmutableSet<'T> -
 [<CompiledName "Union">]
 val union : set1 : IImmutableSet<'T> -> set2 : IImmutableSet<'T> -> IImmutableSet<'T>
 
-/// <summary>
-/// Returns the elements that are in any set of a sequence.
-/// </summary>
+/// <summary>Returns the elements that are in any set of a sequence.</summary>
 /// <param name="sets">The sets.</param>
 /// <returns>
 /// The union, with the implementation and the comparer of the first set; for an empty sequence, the empty
@@ -484,9 +459,7 @@ val unionMany : sets : seq<IImmutableSet<'T>> -> IImmutableSet<'T>
 /// <param name="set">The input set.</param>
 /// <returns>The final state.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Fold">]
 val fold : folder : ('State -> 'T -> 'State) -> state : 'State -> set : IImmutableSet<'T> -> 'State
 
@@ -498,9 +471,7 @@ val fold : folder : ('State -> 'T -> 'State) -> state : 'State -> set : IImmutab
 /// <param name="state">The initial state.</param>
 /// <returns>The final state.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n). The function copies the elements into an array first.
-/// </remarks>
+/// <remarks>O(n). The function copies the elements into an array first.</remarks>
 [<CompiledName "FoldBack">]
 val foldBack : folder : ('T -> 'State -> 'State) -> set : IImmutableSet<'T> -> state : 'State -> 'State
 
@@ -510,17 +481,13 @@ val foldBack : folder : ('T -> 'State -> 'State) -> set : IImmutableSet<'T> -> s
 /// <param name="action">The action.</param>
 /// <param name="set">The input set.</param>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Iterate">]
 val iter : action : ('T -> unit) -> set : IImmutableSet<'T> -> unit
 
 // ---- Partitioning ----
 
-/// <summary>
-/// Splits the elements by a predicate.
-/// </summary>
+/// <summary>Splits the elements by a predicate.</summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="set">The input set.</param>
 /// <returns>
@@ -538,16 +505,17 @@ val partition : predicate : ('T -> bool) -> set : IImmutableSet<'T> -> struct (I
 /// <summary>
 /// Splits the elements by the choice that a function returns for them.
 /// </summary>
-/// <param name="partitioner">The function that returns <c>Choice1Of2</c> or <c>Choice2Of2</c> for an element.</param>
+/// <param name="partitioner">
+/// The function that returns <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice1Of2"/> or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice2Of2"/> for an element.
+/// </param>
 /// <param name="set">The input set.</param>
 /// <returns>
 /// The hash set of the values of the first choices and the hash set of the values of the second choices, which compare
 /// with <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>.
 /// </returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n log n).
-/// </remarks>
+/// <remarks>O(n log n).</remarks>
 [<CompiledName "PartitionWith">]
 val partitionWith : partitioner : ('T -> Choice<'T1, 'T2>) -> set : IImmutableSet<'T> -> struct (HashSet<'T1> * HashSet<'T2>)
 
@@ -559,9 +527,7 @@ val partitionWith : partitioner : ('T -> Choice<'T1, 'T2>) -> set : IImmutableSe
 /// <param name="set">The input set.</param>
 /// <returns>A copy of the elements.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "ToArray">]
 val toArray : set : IImmutableSet<'T> -> 'T array
 

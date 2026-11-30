@@ -5,10 +5,10 @@ open System
 open System.Collections.Immutable
 open System.Linq
 
-// The functions call the members of IImmutableSet. A transformation that keeps the element type and builds a new set
-// starts from Clear, which keeps the implementation and the comparer of its input, and fills it with Union (ADR 0001,
-// D5). The interface cannot tell its comparer, so the transformations to another element type return a HashSet with the
-// default comparer of that type.
+// The functions call the members of IImmutableSet. A transformation that keeps the element type and builds a new set starts
+// from Clear, which keeps the implementation and the comparer of its input, and fills it with Union. The interface cannot
+// tell its comparer, so the transformations to another element type return a HashSet with the default comparer of that
+// type.
 
 // ---- Properties ----
 
@@ -65,7 +65,7 @@ let isProperSuperset (set1 : IImmutableSet<'T>) (set2 : IImmutableSet<'T>) =
     checkNotNull (nameof set2) set2
 
     // ImmutableHashSet and ImmutableSortedSet count every element of the other sequence in IsProperSupersetOf, so
-    // elements that the comparer of set1 finds equal count twice, against its documentation (ADR 0001, D14). A proper
+    // elements that the comparer of set1 finds equal count twice, against its documentation. A proper
     // superset is a superset that is not a subset; the interface does not tell the comparers, and only IsSubsetOf
     // allocates, one helper set of set2.
     set1.IsSupersetOf set2 && not (set1.IsSubsetOf set2)
@@ -109,7 +109,7 @@ let addRange (elements : seq<'T>) (set : IImmutableSet<'T>) =
 
     // ImmutableHashSet returns another instance when an empty set receives a hash set as the argument, and the interface
     // promises no instance at all. Union only adds, so an unchanged count means that nothing was added, and the input
-    // itself is the answer for every implementation (ADR 0001, D14).
+    // itself is the answer for every implementation.
     if result.Count = set.Count then set else result
 
 [<CompiledName "Choose">]
@@ -168,7 +168,7 @@ let remove (value : 'T) (set : IImmutableSet<'T>) =
 let removeRange (elements : seq<'T>) (set : IImmutableSet<'T>) =
     checkNotNullOrDefaultSeq (nameof elements) elements
     checkNotNull (nameof set) set
-    // ImmutableHashSet and ImmutableSortedSet return the input itself when nothing is removed (ADR 0001, D14), so unlike
+    // ImmutableHashSet and ImmutableSortedSet return the input itself when nothing is removed, so unlike
     // in addRange no check of the result is needed
     set.Except elements
 
