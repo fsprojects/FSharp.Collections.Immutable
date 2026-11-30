@@ -629,10 +629,10 @@ val zip3 : stack1 : IStack<'T1> -> stack2 : IStack<'T2> -> stack3 : IStack<'T3> 
 /// <remarks>O(n).</remarks>
 [<CompiledName "Average">]
 val inline average :
-    stack : IStack< ^T > -> ^T
-        when ^T : (static member (+) : ^T * ^T -> ^T)
-        and ^T : (static member DivideByInt : ^T * int -> ^T)
-        and ^T : (static member Zero : ^T)
+    stack : IStack<'T> -> 'T
+        when 'T : (static member (+) : 'T * 'T -> 'T)
+        and 'T : (static member DivideByInt : 'T * int -> 'T)
+        and 'T : (static member Zero : 'T)
 
 /// <summary>
 /// Returns the average of the results of a function applied to each element.
@@ -644,10 +644,10 @@ val inline average :
 /// <remarks>O(n).</remarks>
 [<CompiledName "AverageBy">]
 val inline averageBy :
-    projection : ('T -> ^U) -> stack : IStack<'T> -> ^U
-        when ^U : (static member (+) : ^U * ^U -> ^U)
-        and ^U : (static member DivideByInt : ^U * int -> ^U)
-        and ^U : (static member Zero : ^U)
+    projection : ('T -> 'U) -> stack : IStack<'T> -> 'U
+        when 'U : (static member (+) : 'U * 'U -> 'U)
+        and 'U : (static member DivideByInt : 'U * int -> 'U)
+        and 'U : (static member Zero : 'U)
 
 /// <summary>Compares two stacks element by element with a comparer.</summary>
 /// <param name="comparer">The function that compares two elements.</param>
@@ -862,7 +862,7 @@ val scanBack : folder : ('T -> 'State -> 'State) -> stack : IStack<'T> -> state 
 /// <returns>The sum; zero for an empty stack.</returns>
 /// <remarks>O(n).</remarks>
 [<CompiledName "Sum">]
-val inline sum : stack : IStack< ^T > -> ^T when ^T : (static member (+) : ^T * ^T -> ^T) and ^T : (static member Zero : ^T)
+val inline sum : stack : IStack<'T> -> 'T when 'T : (static member (+) : 'T * 'T -> 'T) and 'T : (static member Zero : 'T)
 
 /// <summary>
 /// Returns the sum of the results of a function applied to each element.
@@ -873,8 +873,8 @@ val inline sum : stack : IStack< ^T > -> ^T when ^T : (static member (+) : ^T * 
 /// <remarks>O(n).</remarks>
 [<CompiledName "SumBy">]
 val inline sumBy :
-    projection : ('T -> ^U) -> stack : IStack<'T> -> ^U
-        when ^U : (static member (+) : ^U * ^U -> ^U) and ^U : (static member Zero : ^U)
+    projection : ('T -> 'U) -> stack : IStack<'T> -> 'U
+        when 'U : (static member (+) : 'U * 'U -> 'U) and 'U : (static member Zero : 'U)
 
 // ---- Partitioning and grouping ----
 

@@ -486,38 +486,38 @@ let zip3 (stack1 : IStack<'T1>) (stack2 : IStack<'T2>) (stack3 : IStack<'T3>) =
 // The inline functions can use public members only, so they check the stack themselves; the empty stack throws what
 // List.average and List.averageBy throw, with the name "source"
 [<CompiledName "Average">]
-let inline average (stack : IStack< ^T >) : ^T =
+let inline average (stack : IStack<'T>) : 'T =
     if obj.ReferenceEquals (stack, null) then
         nullArg (nameof stack)
 
     if stack.IsEmpty then
         invalidArg "source" ErrorStrings.InputSequenceEmpty
 
-    let mutable sum = LanguagePrimitives.GenericZero< ^T>
+    let mutable sum = LanguagePrimitives.GenericZero<'T>
     let mutable count = 0
 
     for item in stack do
         sum <- Checked.(+) sum item
         count <- count + 1
 
-    LanguagePrimitives.DivideByInt< ^T> sum count
+    LanguagePrimitives.DivideByInt<'T> sum count
 
 [<CompiledName "AverageBy">]
-let inline averageBy ([<InlineIfLambda>] projection : 'T -> ^U) (stack : IStack<'T>) : ^U =
+let inline averageBy ([<InlineIfLambda>] projection : 'T -> 'U) (stack : IStack<'T>) : 'U =
     if obj.ReferenceEquals (stack, null) then
         nullArg (nameof stack)
 
     if stack.IsEmpty then
         invalidArg "source" ErrorStrings.InputSequenceEmpty
 
-    let mutable sum = LanguagePrimitives.GenericZero< ^U>
+    let mutable sum = LanguagePrimitives.GenericZero<'U>
     let mutable count = 0
 
     for item in stack do
         sum <- Checked.(+) sum (projection item)
         count <- count + 1
 
-    LanguagePrimitives.DivideByInt< ^U> sum count
+    LanguagePrimitives.DivideByInt<'U> sum count
 
 [<CompiledName "CompareWith">]
 let compareWith (comparer : 'T -> 'T -> int) (stack1 : IStack<'T>) (stack2 : IStack<'T>) =
@@ -665,11 +665,11 @@ let scanBack (folder : 'T -> 'State -> 'State) (stack : IStack<'T>) (state : 'St
     |> ofArrayUnchecked
 
 [<CompiledName "Sum">]
-let inline sum (stack : IStack< ^T >) : ^T =
+let inline sum (stack : IStack<'T>) : 'T =
     if obj.ReferenceEquals (stack, null) then
         nullArg (nameof stack)
 
-    let mutable sum = LanguagePrimitives.GenericZero< ^T>
+    let mutable sum = LanguagePrimitives.GenericZero<'T>
 
     for item in stack do
         sum <- Checked.(+) sum item
@@ -677,11 +677,11 @@ let inline sum (stack : IStack< ^T >) : ^T =
     sum
 
 [<CompiledName "SumBy">]
-let inline sumBy ([<InlineIfLambda>] projection : 'T -> ^U) (stack : IStack<'T>) : ^U =
+let inline sumBy ([<InlineIfLambda>] projection : 'T -> 'U) (stack : IStack<'T>) : 'U =
     if obj.ReferenceEquals (stack, null) then
         nullArg (nameof stack)
 
-    let mutable sum = LanguagePrimitives.GenericZero< ^U>
+    let mutable sum = LanguagePrimitives.GenericZero<'U>
 
     for item in stack do
         sum <- Checked.(+) sum (projection item)
