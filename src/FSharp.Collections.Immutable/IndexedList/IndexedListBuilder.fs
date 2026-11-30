@@ -103,7 +103,7 @@ let add (value : 'T) (builder : IndexedList<'T>.Builder) =
 
 [<CompiledName "AddRange">]
 let addRange (values : seq<'T>) (builder : IndexedList<'T>.Builder) =
-    // The member would name a null sequence items, and it fails while it enumerates a default flat list (ADR 0001, D6)
+    // The member would name a null sequence items, and it fails while it enumerates a default flat list
     checkNotNullOrDefaultSeq (nameof values) values
     builder.AddRange values
     builder

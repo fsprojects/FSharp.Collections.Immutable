@@ -1,6 +1,6 @@
 /// <summary>
 /// The range checks of the functions that wrap the members of <see cref="T:System.Collections.Immutable.ImmutableList`1"/>
-/// and of its builder, with the parameter names of the callers (ADR 0001, D6 and D14).
+/// and of its builder, with the parameter names of the callers.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -38,9 +38,7 @@ open System
 let private OffsetAndLengthOutOfBounds =
     "Offset and length were out of bounds for the list or count is greater than the number of elements from index to the end of the list."
 
-/// <summary>
-/// Checks a range of <paramref name="count"/> elements that starts at <paramref name="index"/> in a list.
-/// </summary>
+/// <summary>Checks a range of <paramref name="count"/> elements that starts at <paramref name="index"/> in a list.</summary>
 /// <param name="indexName">The name of the parameter of the index.</param>
 /// <param name="index">The index of the first element of the range.</param>
 /// <param name="countName">The name of the parameter of the count.</param>
@@ -134,7 +132,7 @@ let backward (startIndexName : string) (startIndex : int) (countName : string) (
 /// <exception cref="T:System.ArgumentException">
 /// The range extends beyond the list. The documentation of
 /// <see cref="M:System.Collections.Immutable.ImmutableList`1.BinarySearch(System.Int32,System.Int32,`0,System.Collections.Generic.IComparer{`0})"/>
-/// promises this exception, and the member returns a result instead (ADR 0001, D14).
+/// promises this exception, and the member returns a result instead.
 /// </exception>
 /// <remarks>
 /// It is a check of its own, besides

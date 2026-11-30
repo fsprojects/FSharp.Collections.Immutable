@@ -4,7 +4,7 @@
 /// </summary>
 /// <remarks>
 /// After <c>open FSharp.Collections.Immutable.Option</c>, these functions shadow the default ones, and the other functions
-/// of the default module stay available (ADR 0001, D3). Each function has the signature of the function with the same
+/// of the default module stay available. Each function has the signature of the function with the same
 /// name in <see cref="T:Microsoft.FSharp.Collections.ListModule"/> where that module has one, and the checks and the
 /// exceptions of the default function.
 /// </remarks>
@@ -16,69 +16,62 @@ open FSharp.Collections.Immutable
 // ---- Access ----
 
 /// <summary>
-/// Returns the only element of the list, or <c>None</c> when it does not have exactly one element.
+/// Returns the only element of the list, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/> when it does not have
+/// exactly one element.
 /// </summary>
 /// <param name="list">The input list.</param>
-/// <returns>The only element, or <c>None</c>.</returns>
-/// <remarks>
-/// O(1).
-/// </remarks>
+/// <returns>The only element, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.</returns>
+/// <remarks>O(1).</remarks>
 [<CompiledName "TryExactlyOne">]
 val tryExactlyOne : list : IIndexedList<'T> -> 'T option
 
 /// <summary>
-/// Returns the first element of the list, or <c>None</c> when it is empty.
+/// Returns the first element of the list, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/> when it is empty.
 /// </summary>
 /// <param name="list">The input list.</param>
-/// <returns>The first element, or <c>None</c>.</returns>
-/// <remarks>
-/// O(log n).
-/// </remarks>
+/// <returns>The first element, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.</returns>
+/// <remarks>O(log n).</remarks>
 [<CompiledName "TryHead">]
 val tryHead : list : IIndexedList<'T> -> 'T option
 
 /// <summary>
-/// Returns the element at an index, or <c>None</c> when the index is out of range.
+/// Returns the element at an index, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/> when the index is out of range.
 /// </summary>
 /// <param name="index">The index of the element.</param>
 /// <param name="list">The input list.</param>
-/// <returns>The element at the index, or <c>None</c>.</returns>
-/// <remarks>
-/// O(log n).
-/// </remarks>
+/// <returns>The element at the index, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.</returns>
+/// <remarks>O(log n).</remarks>
 [<CompiledName "TryItem">]
 val tryItem : index : int -> list : IIndexedList<'T> -> 'T option
 
 /// <summary>
-/// Returns the last element of the list, or <c>None</c> when it is empty.
+/// Returns the last element of the list, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/> when it is empty.
 /// </summary>
 /// <param name="list">The input list.</param>
-/// <returns>The last element, or <c>None</c>.</returns>
-/// <remarks>
-/// O(log n).
-/// </remarks>
+/// <returns>The last element, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.</returns>
+/// <remarks>O(log n).</remarks>
 [<CompiledName "TryLast">]
 val tryLast : list : IIndexedList<'T> -> 'T option
 
 /// <summary>
-/// Returns the list without its first element, or <c>None</c> when it is empty.
+/// Returns the list without its first element, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/> when it is empty.
 /// </summary>
 /// <param name="list">The input list.</param>
-/// <returns>The elements after the first one, in a list of the implementation of the input, or <c>None</c>.</returns>
-/// <remarks>
-/// O(log n).
-/// </remarks>
+/// <returns>
+/// The elements after the first one, in a list of the implementation of the input, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.
+/// </returns>
+/// <remarks>O(log n).</remarks>
 [<CompiledName "TryTail">]
 val tryTail : list : IIndexedList<'T> -> IIndexedList<'T> option
 
 /// <summary>
-/// Returns the first element and the other elements, or <c>None</c> when the list is empty.
+/// Returns the first element and the other elements, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/> when the
+/// list is empty.
 /// </summary>
 /// <param name="list">The input list.</param>
-/// <returns>The first element and the elements after it, or <c>None</c>.</returns>
-/// <remarks>
-/// O(log n).
-/// </remarks>
+/// <returns>The first element and the elements after it, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.</returns>
+/// <remarks>O(log n).</remarks>
 [<CompiledName "TryUncons">]
 val tryUncons : list : IIndexedList<'T> -> ('T * IIndexedList<'T>) option
 
@@ -86,10 +79,11 @@ val tryUncons : list : IIndexedList<'T> -> ('T * IIndexedList<'T>) option
 /// Matches a list with a first element, and returns that element and the other elements.
 /// </summary>
 /// <param name="list">The input list.</param>
-/// <returns>The first element and the elements after it, or <c>None</c> for an empty list.</returns>
-/// <remarks>
-/// O(log n).
-/// </remarks>
+/// <returns>
+/// The first element and the elements after it, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/> for an empty
+/// list.
+/// </returns>
+/// <remarks>O(log n).</remarks>
 [<CompiledName "ConsPattern">]
 val (|Cons|_|) : list : IIndexedList<'T> -> ('T * IIndexedList<'T>) option
 
@@ -98,73 +92,80 @@ val (|Cons|_|) : list : IIndexedList<'T> -> ('T * IIndexedList<'T>) option
 /// <summary>
 /// Returns the first value that the chooser returns for the elements.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>None</c> to go on.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/> to go on.
+/// </param>
 /// <param name="list">The input list.</param>
 /// <returns>The first chosen value.</returns>
-/// <exception cref="T:System.Collections.Generic.KeyNotFoundException">Thrown when the chooser returns <c>None</c> for every element.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <exception cref="T:System.Collections.Generic.KeyNotFoundException">
+/// Thrown when the chooser returns <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/> for every element.
+/// </exception>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Pick">]
 val pick : chooser : ('T -> 'U option) -> list : IIndexedList<'T> -> 'U
 
 /// <summary>
-/// Returns the first element that satisfies the predicate, or <c>None</c>.
+/// Returns the first element that satisfies the predicate, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.
 /// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="list">The input list.</param>
-/// <returns>The first element that satisfies the predicate, or <c>None</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>
+/// The first element that satisfies the predicate, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.
+/// </returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryFind">]
 val tryFind : predicate : ('T -> bool) -> list : IIndexedList<'T> -> 'T option
 
 /// <summary>
-/// Returns the last element that satisfies the predicate, or <c>None</c>.
+/// Returns the last element that satisfies the predicate, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.
 /// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="list">The input list.</param>
-/// <returns>The last element that satisfies the predicate, or <c>None</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>
+/// The last element that satisfies the predicate, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.
+/// </returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryFindBack">]
 val tryFindBack : predicate : ('T -> bool) -> list : IIndexedList<'T> -> 'T option
 
 /// <summary>
-/// Returns the index of the first element that satisfies the predicate, or <c>None</c>.
+/// Returns the index of the first element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.
 /// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="list">The input list.</param>
-/// <returns>The index of the first element that satisfies the predicate, or <c>None</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>
+/// The index of the first element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.
+/// </returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryFindIndex">]
 val tryFindIndex : predicate : ('T -> bool) -> list : IIndexedList<'T> -> int option
 
 /// <summary>
-/// Returns the index of the last element that satisfies the predicate, or <c>None</c>.
+/// Returns the index of the last element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.
 /// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="list">The input list.</param>
-/// <returns>The index of the last element that satisfies the predicate, or <c>None</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>
+/// The index of the last element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.
+/// </returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryFindIndexBack">]
 val tryFindIndexBack : predicate : ('T -> bool) -> list : IIndexedList<'T> -> int option
 
 /// <summary>
-/// Returns the first value that the chooser returns for the elements, or <c>None</c>.
+/// Returns the first value that the chooser returns for the elements, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>None</c> to go on.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/> to go on.
+/// </param>
 /// <param name="list">The input list.</param>
-/// <returns>The first chosen value, or <c>None</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>The first chosen value, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.</returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryPick">]
 val tryPick : chooser : ('T -> 'U option) -> list : IIndexedList<'T> -> 'U option
 
@@ -173,11 +174,11 @@ val tryPick : chooser : ('T -> 'U option) -> list : IIndexedList<'T> -> 'U optio
 /// <summary>
 /// Returns the values that the chooser returns for the elements.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>None</c> to skip the element.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/> to skip the element.
+/// </param>
 /// <param name="list">The input list.</param>
 /// <returns>The chosen values.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Choose">]
 val choose : chooser : ('T -> 'U option) -> list : IIndexedList<'T> -> IndexedList<'U>

@@ -1,6 +1,6 @@
 /// <summary>
 /// The accumulators that build an <see cref="T:System.Collections.Immutable.ImmutableList`1"/> from many collections, for
-/// the functions that concatenate them (ADR 0001, D5).
+/// the functions that concatenate them.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -66,9 +66,7 @@ type ListCollector<'T> () =
             builder.AddRange pending
             pending.Clear ()
 
-    /// <summary>
-    /// Appends the elements of a collection to the result.
-    /// </summary>
+    /// <summary>Appends the elements of a collection to the result.</summary>
     /// <param name="items">The collection, which can be an indexed list.</param>
     /// <exception cref="T:System.ArgumentNullException">
     /// <paramref name="items"/> is <see langword="null"/>.
@@ -84,9 +82,7 @@ type ListCollector<'T> () =
             builder.AddRange list
         | _ -> pending.AddRange items
 
-    /// <summary>
-    /// The indexed list of the elements that were added.
-    /// </summary>
+    /// <summary>The indexed list of the elements that were added.</summary>
     /// <returns>The elements of the collections, in the order in which the collections were added.</returns>
     member this.ToImmutable () =
         this.Flush ()

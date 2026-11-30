@@ -1,8 +1,7 @@
 /// <summary>
 /// The snapshots that the modules of the collections without an underlying array take before they apply an algorithm of
 /// the FSharp.Core <see cref="T:Microsoft.FSharp.Collections.ArrayModule"/> module, of
-/// <see cref="T:FSharp.Collections.Immutable.Arrays"/> or of <see cref="T:FSharp.Collections.Immutable.ListArrays"/>
-/// (ADR 0001, D5).
+/// <see cref="T:FSharp.Collections.Immutable.Arrays"/> or of <see cref="T:FSharp.Collections.Immutable.ListArrays"/>.
 /// </summary>
 /// <remarks>
 /// The algorithms work on arrays. A collection such as an <see cref="T:System.Collections.Immutable.ImmutableList`1"/>, or
@@ -34,9 +33,9 @@ open System.Linq
 /// caller, where
 /// <see cref="M:Microsoft.FSharp.Collections.SeqModule.ToArray``1(System.Collections.Generic.IEnumerable{``0})"/> and
 /// <see cref="M:Microsoft.FSharp.Collections.ArrayModule.OfSeq``1(System.Collections.Generic.IEnumerable{``0})"/>
-/// report <c>"source"</c> (ADR 0001, D6). The copy goes through
-/// <see cref="M:System.Linq.Enumerable.ToArray``1(System.Collections.Generic.IEnumerable{``0})"/>, because the priority of
-/// ADR 0001, D5 puts System.Linq before FSharp.Core.
+/// report <c>"source"</c>. The copy goes through
+/// <see cref="M:System.Linq.Enumerable.ToArray``1(System.Collections.Generic.IEnumerable{``0})"/>, because the library
+/// prefers System.Linq to FSharp.Core where both do the same work.
 /// </para>
 /// </remarks>
 let ofSeq (name : string) (source : seq<'T>) : 'T array =

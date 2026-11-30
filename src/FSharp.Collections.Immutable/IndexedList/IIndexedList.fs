@@ -9,7 +9,7 @@ open System.Linq
 // The interface has no members of ImmutableList such as ConvertAll or GetRange, so the functions take a snapshot of the
 // elements, apply an Array function or a shared algorithm and build the result. A result with the element type of the
 // input keeps the implementation of the input: it comes from Clear and AddRange or another member of the input. The
-// checks of ListChecks throw what the List functions throw (ADR 0001, D5 and D6).
+// checks of ListChecks throw what the List functions throw.
 
 /// A list of the implementation of the input with the given elements.
 let private rebuild (list : IIndexedList<'T>) (items : seq<'T>) = list.Clear().AddRange items
@@ -413,7 +413,7 @@ let concat (lists : seq<IIndexedList<'T>>) =
 
     for list in lists do
         // A null list is a null input, and so is a default flat list, which implements the interface and fails when it is
-        // read, as a default element is for FlatList.concat (ADR 0001, D6)
+        // read, as a default element is for FlatList.concat
         checkNotNullOrDefaultSeq (nameof lists) list
         collector.Add list
 
@@ -552,7 +552,7 @@ let replaceWith (comparer : IEqualityComparer<'T>) (oldValue : 'T) (newValue : '
 
 [<CompiledName "Reverse">]
 let rev (list : IIndexedList<'T>) =
-    // The copy is fresh, so it is reversed in place, as IndexedList.rev does (ADR 0001, D5)
+    // The copy is fresh, so it is reversed in place, as IndexedList.rev does
     let array = Snapshot.ofSeq (nameof list) list
     Array.Reverse array
     rebuild list array
@@ -1010,10 +1010,10 @@ let truncate count (list : IIndexedList<'T>) =
 
 // ---- Sorting ----
 
-// The sorts are stable, as the sorts of List are (ADR 0001, D5). The functions that compare the elements, or that call
+// The sorts are stable, as the sorts of List are. The functions that compare the elements, or that call
 // the projection in the comparison as List.sortByDescending does, sort with the Seq functions of FSharp.Core, which share
 // the stable sort of List: the same comparisons run in Array.Sort, which wraps the exception of a comparison in an
-// InvalidOperationException (D6). Seq.sortDescending and Seq.sortByDescending are inline and box the elements in every
+// InvalidOperationException. Seq.sortDescending and Seq.sortByDescending are inline and box the elements in every
 // comparison once they are compiled into a generic function, so the two descending sorts call Seq.sortWith through
 // DescendingSorts, with the cached comparer. sortBy and sortWithComparer sort with LINQ, which computes the keys first, as
 // List.sortBy does, and wraps the exception of a comparison as Array.Sort does. A list of one element is returned without
