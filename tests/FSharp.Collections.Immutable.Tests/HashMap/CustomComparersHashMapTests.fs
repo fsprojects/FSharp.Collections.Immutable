@@ -5,8 +5,8 @@ open System.Collections.Generic
 open FSharp.Collections.Immutable
 open Microsoft.VisualStudio.TestTools.UnitTesting
 
-/// The comparer struct of `HashMap`, `CustomComparersHashMap`, and the functions of the module that create it (ADR 0001,
-/// D12). The creation contract runs its members with a key comparer; these tests cover the comparers themselves.
+/// The comparer struct of `HashMap`, `CustomComparersHashMap`, and the functions of the module that create it. The creation
+/// contract runs its members with a key comparer; these tests cover the comparers themselves.
 [<TestClass; HashMapTestCategory>]
 type CustomComparersHashMapTests () =
 
@@ -143,7 +143,7 @@ type CustomComparersHashMapTests () =
         |]
 
     /// The bindings that a hash map with keys that ignore the case and values that compare ordinally holds after the given
-    /// bindings are set in order, sorted by key (ADR 0001, D14): a binding replaces the binding of an equal key only when its
+    /// bindings are set in order, sorted by key: a binding replaces the binding of an equal key only when its
     /// value is different.
     static let expectedBindings (bindings : struct (string * string) array) =
         let expected = ResizeArray<struct (string * string)>()
@@ -378,7 +378,7 @@ type CustomComparersHashMapTests () =
     member _.``every member keeps the earlier binding of a key for a value that the value comparer finds equal``
         (creation : string)
         =
-        // The indexer of the builder and ToImmutableDictionary keep the earlier binding, its key included (ADR 0001, D14)
+        // The indexer of the builder and ToImmutableDictionary keep the earlier binding, its key included
         let table =
             equalValueCreations[creation](HashMap.forComparers StringComparer.OrdinalIgnoreCase byLength)
 
@@ -410,7 +410,7 @@ type CustomComparersHashMapTests () =
     member _.``the span members keep the first key and value of bindings that the comparers find equal``
         (creation : SpanCreation, path : string)
         =
-        // The copies are equal in the comparers and tell the two bindings apart (ADR 0001, D14)
+        // The copies are equal in the comparers and tell the two bindings apart
         let firstKey = MapInputs.Copy "one"
         let firstValue = MapInputs.Copy "uno"
 
@@ -515,7 +515,7 @@ type CustomComparersHashMapTests () =
 
     [<TestMethod>]
     member _.``ofSeq keeps the first of the keys that become equal when the value comparer finds their values equal`` () =
-        // "uno" and "abc" have the same length, so the earlier binding stays, its key included (ADR 0001, D14)
+        // "uno" and "abc" have the same length, so the earlier binding stays, its key included
         let table = HashMap.ofArray [| "a", "uno"; "A", "abc"; "b", "dos" |]
 
         let struct (firstKey, firstValue) =

@@ -58,7 +58,7 @@ let transform : MapTransformOps<HashMap<int, string>> = {
 }
 
 /// The functions of the mutation facet: `addRange` and `setItems` of the module over key/value pairs, and of its nested
-/// modules over tuples (ADR 0001, D13).
+/// modules over tuples.
 let mutation : MapMutationOps<HashMap<int, string>> = {
     Name = nameof HashMap
     ParamName = id
@@ -81,7 +81,7 @@ let mutation : MapMutationOps<HashMap<int, string>> = {
 }
 
 /// The functions of the creation facet with the default comparers: the functions of the module and the overloads of the
-/// extension members, one shape per field (ADR 0001, D13).
+/// extension members, one shape per field.
 let creation : MapCreationOps<HashMap<int, string>> = {
     Name = nameof HashMap
     ParamName = id
@@ -102,7 +102,7 @@ let creation : MapCreationOps<HashMap<int, string>> = {
 let private absoluteKeys : CustomComparersHashMap<int, string> =
     HashMap.forKeyComparer absoluteKeyEquality
 
-/// The functions of the creation facet through the comparer struct with a key comparer of absolute values (ADR 0001, D12):
+/// The functions of the creation facet through the comparer struct with a key comparer of absolute values:
 /// every created map finds a key by its negation.
 let customComparersCreation : MapCreationOps<HashMap<int, string>> = {
     Name = nameof CustomComparersHashMap

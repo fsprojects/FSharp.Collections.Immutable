@@ -37,7 +37,7 @@ type BindingPredicate =
 /// </summary>
 /// <remarks>
 /// <para>
-/// Every map module mirrors the FSharp.Core <c>Map</c> module (ADR 0001, D6), so the map contracts take no
+/// Every map module mirrors the FSharp.Core <c>Map</c> module, so the map contracts take no
 /// <see cref="T:FSharp.Collections.Immutable.Tests.Mirror"/>: they compare the exceptions with the <c>Map</c> oracle through
 /// <c>ExceptionAssert.Same</c>, and <c>Mirror</c> stays about the sequence-like modules.
 /// </para>
@@ -76,7 +76,7 @@ type MapContractBase<'M>
 
 /// <summary>
 /// The contract of the reading functions that every map module provides: <c>HashMap</c>, <c>SortedMap</c>, <c>IMap</c>
-/// and <c>FrozenMap</c> (ADR 0001, Appendix B).
+/// and <c>FrozenMap</c>.
 /// </summary>
 [<AbstractClass>]
 type MapContract<'M> (ops : MapOps<'M>) =

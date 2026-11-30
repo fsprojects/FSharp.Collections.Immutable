@@ -14,7 +14,7 @@ open System.Collections.Generic
 /// <see cref="T:Microsoft.FSharp.Collections.MapModule"/>
 /// module computes the expectations. A hash map enumerates its bindings in an unspecified order, so the contracts compare
 /// the bindings sorted by key, and compute the expectations of the functions that visit the bindings one by one over the
-/// order in which the map under test enumerates them (ADR 0001, D8).
+/// order in which the map under test enumerates them.
 /// </para>
 /// <para>
 /// Every property builds new arrays on each read: MSTest hands the arrays of a row source to the tests as they are, so an
@@ -90,17 +90,15 @@ type MapInputs =
     /// The keys of bindings, in their order.
     static member KeysOf (bindings : struct (int * 'T) array) = bindings |> Array.map (fun struct (key, _) -> key)
 
-    /// A binding as a key/value pair, the shape that every .NET dictionary enumerates (ADR 0001, D13).
+    /// A binding as a key/value pair, the shape that every .NET dictionary enumerates.
     static member ToKeyValuePair (struct (key : 'Key, value : 'T)) = KeyValuePair (key, value)
 
-    /// A binding as a reference tuple, the shape of most F# code (ADR 0001, D13).
+    /// A binding as a reference tuple, the shape of most F# code.
     static member ToTuple (struct (key : 'Key, value : 'T)) = key, value
 
-    /// <summary>
-    /// A new string equal to the given one.
-    /// </summary>
+    /// <summary>A new string equal to the given one.</summary>
     /// <remarks>
     /// The default comparer finds the copy equal to the original, and a reference comparison tells them apart: the tests
-    /// of the values that a value comparer finds equal see which one a map keeps (ADR 0001, D14).
+    /// of the values that a value comparer finds equal see which one a map keeps.
     /// </remarks>
     static member Copy (text : string) = String (text.ToCharArray ())

@@ -439,7 +439,7 @@ type HashMapTests () =
 
     [<TestMethod; DynamicData(nameof HashMapTests.NullTableCalls)>]
     member _.``functions reject a null map`` (name : string) =
-        // Map throws NullReferenceException for a null map; this library checks its arguments (ADR 0001, D6)
+        // Map throws NullReferenceException for a null map; this library checks its arguments
         let ex =
             Assert.ThrowsExactly<ArgumentNullException>(Action nullTableCalls[name], $"HashMap.%s{name} must reject a null map")
 
@@ -580,7 +580,7 @@ type HashMapTests () =
 
     [<TestMethod>]
     member _.``ofSeqBy keeps the first of the elements of a key that the default comparer finds equal`` () =
-        // ImmutableDictionary.ToImmutableDictionary keeps the first binding of a key for an equal value (ADR 0001, D14)
+        // ImmutableDictionary.ToImmutableDictionary keeps the first binding of a key for an equal value
         let first = MapInputs.Copy "uno"
         let table = HashMap.ofSeqBy (fun (value : string) -> value.Length) [| first; MapInputs.Copy "uno" |]
 
@@ -663,7 +663,7 @@ type HashMapTests () =
 
     [<TestMethod; DynamicData(nameof HashMapTests.EqualValueCalls)>]
     member _.``a value that the value comparer finds equal leaves the binding as it is`` (name : string) =
-        // ImmutableDictionary.SetItem and AddRange keep the binding, its key included, for an equal value (ADR 0001, D14)
+        // ImmutableDictionary.SetItem and AddRange keep the binding, its key included, for an equal value
         let table = customTable ()
         let result = equalValueCalls[name] table
         Assert.AreEqual<string>("uno", HashMap.find "one" result, $"HashMap.%s{name} must keep the current value")
@@ -800,7 +800,7 @@ type HashMapTests () =
 
     [<TestMethod; DynamicData(nameof SpanCreation.All, typeof<SpanCreation>)>]
     member _.``the span functions keep the first of the bindings of a key with equal values`` (creation : SpanCreation) =
-        // The default comparers find the copies equal; the first key and the first value stay (ADR 0001, D14)
+        // The default comparers find the copies equal; the first key and the first value stay
         let firstKey = MapInputs.Copy "one"
         let firstValue = MapInputs.Copy "uno"
 

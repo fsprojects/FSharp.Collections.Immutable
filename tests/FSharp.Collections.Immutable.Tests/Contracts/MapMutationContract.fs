@@ -39,19 +39,19 @@ type BindingChange =
 
 /// <summary>
 /// The contract of the incremental changes of the map modules that have them: <c>HashMap</c>, <c>SortedMap</c> and
-/// <c>IMap</c> (ADR 0001, Appendix B).
+/// <c>IMap</c>.
 /// </summary>
 /// <remarks>
 /// <para>
 /// <c>change</c>, <c>remove</c>, <c>setItem</c> and <c>setItems</c> have the semantics of the FSharp.Core <c>Map</c> module
 /// where <c>Map</c> has them, and <c>add</c>, <c>addRange</c> and <c>removeRange</c> wrap the immutable dictionaries of the
 /// BCL, which share their semantics: <c>add</c> and <c>addRange</c> reject another value of a key and accept an equal
-/// binding, <c>setItem</c> and <c>setItems</c> replace the value (ADR 0001, D14). <c>Map.add</c> replaces the value, so the
+/// binding, <c>setItem</c> and <c>setItems</c> replace the value. <c>Map.add</c> replaces the value, so the
 /// tests compare <c>add</c> with it only for keys without a binding.
 /// </para>
 /// <para>
 /// <c>addRange</c> and <c>setItems</c> take key/value pairs, and the nested modules <c>Tuple</c> and <c>ValueTuple</c> take
-/// reference and struct tuples (ADR 0001, D13). Their tests run once per shape and input.
+/// reference and struct tuples. Their tests run once per shape and input.
 /// </para>
 /// </remarks>
 [<AbstractClass>]
