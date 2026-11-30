@@ -555,12 +555,15 @@ type IQueueTests () =
 
     [<TestMethod>]
     member _.``Cons matches the first element and the other elements`` () =
-        let rec sum (rest : IQueue<int>) =
-            match rest with
-            | IQueue.Cons (struct (head, tail)) -> head + sum tail
-            | _ -> 0
+        let heads =
+            tagged ()
+            |> Array.unfold (fun rest ->
+                match rest with
+                | IQueue.Cons (struct (head, tail)) -> Some (head, tail)
+                | _ -> None
+            )
 
-        Assert.AreEqual<int>(Array.sum Inputs.Several, sum (tagged ()), "IQueue.Cons must match every element in turn")
+        CollectionAssert.AreEqual (Inputs.Several, heads, "IQueue.Cons must match every element in turn")
 
         match tagged () with
         | IQueue.Cons (struct (_, tail)) ->
