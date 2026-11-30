@@ -77,13 +77,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the parameter for a `null` sequence and for a default `FlatList` given as a sequence, which would fail with
   `InvalidOperationException` while the function enumerates it; the `IStack` module and the `stack { }` expression do the
   same.
-* The `IStack` module has the functions of `Stack` for `IImmutableStack<'T>`, without the creation functions, plus
-  `clear`. Its functions keep the implementation of the input stack where the result has the element type of the input,
-  and return a `Stack` otherwise. `append` pushes the first stack onto the second one, which receives the elements, so
-  its result keeps the implementation and the nodes of the second stack, as `List.append` shares its second list.
+* The `IStack` module has the functions of `Stack` for `IImmutableStack<'T>`, without the creation functions. Its
+  functions keep the implementation of the input stack where the result has the element type of the input, and return a
+  `Stack` otherwise. `append` pushes the first stack onto the second one, which receives the elements, so its result
+  keeps the implementation and the nodes of the second stack, as `List.append` shares its second list.
 * The `FSharp.Collections.Immutable.Option` and `FSharp.Collections.Immutable.Tuple` namespaces have `Stack` and `IStack`
   modules that repeat the functions that use value options or struct tuples with options and reference tuples.
-* `stack { }` builds a stack whose first element is on top.
+* `stack { }` builds a stack whose first element is on top. Its `yield!` and `for` take spans and memories too.
 
 ### Changed
 
