@@ -14,14 +14,21 @@
 /// <see cref="M:System.Collections.Immutable.IImmutableList`1.AddRange(System.Collections.Generic.IEnumerable{`0})"/>,
 /// <see cref="M:System.Collections.Immutable.IImmutableList`1.Insert(System.Int32,`0)"/> or
 /// <see cref="M:System.Collections.Immutable.IImmutableList`1.RemoveAt(System.Int32)"/>. A function that changes the
-/// element type, or that combines several lists into one, returns an <see cref="T:System.Collections.Immutable.ImmutableList`1"/>.
+/// element type, or that combines several lists into one, returns an
+/// <see cref="T:System.Collections.Immutable.ImmutableList`1"/>, except
+/// <see cref="M:FSharp.Collections.Immutable.IIndexedList.Append``1(System.Collections.Immutable.IImmutableList{``0},System.Collections.Immutable.IImmutableList{``0})"/>:
+/// it adds the second list to the first one, so its result has the implementation of the first list.
 /// </para>
 /// <para>
 /// Every function throws <see cref="T:System.ArgumentNullException"/> for a <see langword="null"/> list. A function that
 /// takes a sequence throws it for a <see langword="null"/> sequence and for a default
 /// <see cref="T:System.Collections.Immutable.ImmutableArray`1"/> that is given as a sequence, which would fail with
-/// <see cref="T:System.InvalidOperationException"/> when the function enumerates it. The complexities in the remarks are
-/// the ones of an <see cref="T:System.Collections.Immutable.ImmutableList`1"/>.
+/// <see cref="T:System.InvalidOperationException"/> when the function enumerates it.
+/// </para>
+/// <para>
+/// The complexities in the remarks are the ones of an <see cref="T:System.Collections.Immutable.ImmutableList`1"/>. The
+/// members of another implementation can cost more: an <see cref="T:System.Collections.Immutable.ImmutableArray`1"/> copies
+/// the other elements to remove the first one.
 /// </para>
 /// <para>
 /// Functions that return an optional value return a <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1"/>, and functions
@@ -394,8 +401,8 @@ val lastIndexOf : value : 'T -> list : IIndexedList<'T> -> int
 /// the start, or its last element, at <paramref name="startIndex"/>, is at or after the length.
 /// </exception>
 /// <remarks>
-/// O(log n + count). A count of 0 is an empty range, which has no equal element, for any start index. The function checks
-/// the range for every implementation of the interface, and wraps
+/// O(log n + count). A count of 0 is an empty range, which has no equal element, for any nonnegative start index. The
+/// function checks the range for every implementation of the interface, and wraps
 /// <see cref="M:System.Collections.Immutable.ImmutableList.LastIndexOf``1(System.Collections.Immutable.IImmutableList{``0},``0,System.Int32,System.Int32)"/>.
 /// </remarks>
 [<CompiledName "LastIndexOfRange">]
@@ -417,8 +424,8 @@ val lastIndexOfRange : startIndex : int -> count : int -> value : 'T -> list : I
 /// the start, or its last element, at <paramref name="startIndex"/>, is at or after the length.
 /// </exception>
 /// <remarks>
-/// O(log n + count). A count of 0 is an empty range, which has no equal element, for any start index. The function checks
-/// the range for every implementation of the interface, and wraps
+/// O(log n + count). A count of 0 is an empty range, which has no equal element, for any nonnegative start index. The
+/// function checks the range for every implementation of the interface, and wraps
 /// <see cref="M:System.Collections.Immutable.IImmutableList`1.LastIndexOf(`0,System.Int32,System.Int32,System.Collections.Generic.IEqualityComparer{`0})"/>.
 /// </remarks>
 [<CompiledName "LastIndexOfRangeWith">]
@@ -540,7 +547,9 @@ val add : value : 'T -> list : IIndexedList<'T> -> IIndexedList<'T>
 /// <param name="list1">The first list.</param>
 /// <param name="list2">The second list.</param>
 /// <returns>The pairs, in the order of the first list and then of the second one.</returns>
-/// <remarks>O(n × m).</remarks>
+/// <remarks>
+/// O(n + m + n × m): the function copies both lists first, also when one of them is empty.
+/// </remarks>
 [<CompiledName "AllPairs">]
 val allPairs : list1 : IIndexedList<'T1> -> list2 : IIndexedList<'T2> -> IndexedList<struct ('T1 * 'T2)>
 
@@ -587,8 +596,9 @@ val chunkBySize : chunkSize : int -> list : IIndexedList<'T> -> IndexedList<Inde
 /// <param name="list">The input list.</param>
 /// <returns>The concatenation of the returned lists.</returns>
 /// <remarks>
-/// O(n + the total length of the returned lists that have fewer than 16 elements), and O(log m) for each returned
-/// indexed list of at least 16 elements, where m is the length of the result: the result shares the nodes of such a list.
+/// O(n + the total length of the returned lists that have fewer than 16 elements, and of those that are not indexed
+/// lists), and O(log m) for each returned indexed list of at least 16 elements, where m is the length of the result: the
+/// result shares the nodes of such a list.
 /// </remarks>
 [<CompiledName "Collect">]
 val collect : mapping : ('T -> IIndexedList<'U>) -> list : IIndexedList<'T> -> IndexedList<'U>
@@ -598,9 +608,9 @@ val collect : mapping : ('T -> IIndexedList<'U>) -> list : IIndexedList<'T> -> I
 /// <returns>The concatenation, in an indexed list, because the lists can have different implementations.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="lists"/> is <see langword="null"/> or a default flat list, or one of its lists is <see langword="null"/> or a default flat list.</exception>
 /// <remarks>
-/// O(the total length of the lists that have fewer than 16 elements, and of the lists that are not indexed lists), and
-/// O(log m) for each indexed list of at least 16 elements, where m is the length of the result: the result shares the
-/// nodes of such a list.
+/// O(the number of the lists + the total length of those that have fewer than 16 elements, and of those that are not
+/// indexed lists), and O(log m) for each indexed list of at least 16 elements, where m is the length of the result: the
+/// result shares the nodes of such a list.
 /// </remarks>
 [<CompiledName "Concat">]
 val concat : lists : seq<IIndexedList<'T>> -> IndexedList<'T>
@@ -1452,7 +1462,10 @@ val truncate : count : int -> list : IIndexedList<'T> -> IIndexedList<'T>
 /// <param name="list">The input list.</param>
 /// <returns>The sorted elements, in a list of the implementation of the input.</returns>
 /// <exception cref="T:System.InvalidOperationException">
-/// Thrown when the comparison of two elements throws, as in <see cref="M:Microsoft.FSharp.Collections.ListModule.Sort``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>.
+/// Thrown when the comparison of two elements throws during the sort, as in
+/// <see cref="M:Microsoft.FSharp.Collections.ListModule.Sort``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>.
+/// The comparisons that follow the sort, which find the equal elements to restore their order, throw their exceptions
+/// unwrapped.
 /// </exception>
 /// <remarks>
 /// O(n log n). This is a stable sort, as <see cref="M:Microsoft.FSharp.Collections.ListModule.Sort``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>:
@@ -1480,8 +1493,11 @@ val sortBy : projection : ('T -> 'Key) -> list : IIndexedList<'T> -> IIndexedLis
 /// <param name="list">The input list.</param>
 /// <returns>The sorted elements, in a list of the implementation of the input.</returns>
 /// <exception cref="T:System.InvalidOperationException">
-/// Thrown when the projection or the comparison of two keys throws: the projection runs in the comparison, as in
+/// Thrown when the projection or the comparison of two keys throws during the sort: the projection runs in the comparison,
+/// as in
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.SortByDescending``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},Microsoft.FSharp.Collections.FSharpList{``0})"/>.
+/// The comparisons that follow the sort, which find the elements with equal keys to restore their order, throw their
+/// exceptions unwrapped.
 /// </exception>
 /// <remarks>
 /// O(n log n). This is a stable sort: elements with equal keys keep their order.
@@ -1495,7 +1511,10 @@ val sortByDescending : projection : ('T -> 'Key) -> list : IIndexedList<'T> -> I
 /// <param name="list">The input list.</param>
 /// <returns>The sorted elements, in a list of the implementation of the input.</returns>
 /// <exception cref="T:System.InvalidOperationException">
-/// Thrown when the comparison of two elements throws, as in <see cref="M:Microsoft.FSharp.Collections.ListModule.SortDescending``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>.
+/// Thrown when the comparison of two elements throws during the sort, as in
+/// <see cref="M:Microsoft.FSharp.Collections.ListModule.SortDescending``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>.
+/// The comparisons that follow the sort, which find the equal elements to restore their order, throw their exceptions
+/// unwrapped.
 /// </exception>
 /// <remarks>
 /// O(n log n). This is a stable sort: equal elements keep their order.
@@ -1508,8 +1527,10 @@ val sortDescending : list : IIndexedList<'T> -> IIndexedList<'T> when 'T : compa
 /// <param name="list">The input list.</param>
 /// <returns>The sorted elements, in a list of the implementation of the input.</returns>
 /// <exception cref="T:System.InvalidOperationException">
-/// Thrown when the comparer throws, as in
+/// Thrown when the comparer throws during the sort, as in
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.SortWith``1(Microsoft.FSharp.Core.FSharpFunc{``0,Microsoft.FSharp.Core.FSharpFunc{``0,System.Int32}},Microsoft.FSharp.Collections.FSharpList{``0})"/>.
+/// The comparisons that follow the sort, which find the equal elements to restore their order, throw their exceptions
+/// unwrapped.
 /// </exception>
 /// <remarks>
 /// O(n log n). This is a stable sort: elements that compare equal keep their order.

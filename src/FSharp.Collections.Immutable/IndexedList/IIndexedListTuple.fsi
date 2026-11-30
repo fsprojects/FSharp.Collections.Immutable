@@ -3,12 +3,19 @@
 /// tuples instead of struct tuples.
 /// </summary>
 /// <remarks>
+/// <para>
 /// After <c>open FSharp.Collections.Immutable.Tuple</c>, these functions shadow the default ones, and the other functions
 /// of the default module stay available. Optional values stay
 /// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1"/>; open the namespace
 /// <see cref="N:FSharp.Collections.Immutable.Option"/> after this one for the shapes of
 /// <see cref="T:Microsoft.FSharp.Collections.ListModule"/>. Each function has the checks and the exceptions of the default
 /// function, and the results keep the implementation of the input where the default function keeps it.
+/// </para>
+/// <para>
+/// The complexities in the remarks are the ones of an <see cref="T:System.Collections.Immutable.ImmutableList`1"/>. The
+/// members of another implementation can cost more: an <see cref="T:System.Collections.Immutable.ImmutableArray`1"/> copies
+/// the other elements to remove the first one.
+/// </para>
 /// </remarks>
 [<RequireQualifiedAccess>]
 module FSharp.Collections.Immutable.Tuple.IIndexedList
@@ -60,7 +67,9 @@ val (|Cons|_|) : list : IIndexedList<'T> -> ('T * IIndexedList<'T>) voption
 /// <param name="list1">The first list.</param>
 /// <param name="list2">The second list.</param>
 /// <returns>The pairs, in the order of the first list and then of the second one.</returns>
-/// <remarks>O(n × m).</remarks>
+/// <remarks>
+/// O(n + m + n × m): the function copies both lists first, also when one of them is empty.
+/// </remarks>
 [<CompiledName "AllPairs">]
 val allPairs : list1 : IIndexedList<'T1> -> list2 : IIndexedList<'T2> -> IndexedList<'T1 * 'T2>
 

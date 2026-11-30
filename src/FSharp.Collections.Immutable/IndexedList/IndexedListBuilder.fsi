@@ -185,7 +185,8 @@ val lastIndexOf : value : 'T -> builder : IndexedList<'T>.Builder -> int
 /// </exception>
 /// <remarks>
 /// <para>
-/// O(log n + count). A count of 0 is an empty range, which has no equal element, for any start index. The function wraps
+/// O(log n + count). A count of 0 is an empty range, which has no equal element, for any nonnegative start index. The
+/// function wraps
 /// <see cref="M:System.Collections.Immutable.ImmutableList`1.Builder.LastIndexOf(`0,System.Int32,System.Int32,System.Collections.Generic.IEqualityComparer{`0})"/>.
 /// </para>
 /// <para>
@@ -214,7 +215,8 @@ val lastIndexOfRange : startIndex : int -> count : int -> value : 'T -> builder 
 /// </exception>
 /// <remarks>
 /// <para>
-/// O(log n + count). A count of 0 is an empty range, which has no equal element, for any start index. The function wraps
+/// O(log n + count). A count of 0 is an empty range, which has no equal element, for any nonnegative start index. The
+/// function wraps
 /// <see cref="M:System.Collections.Immutable.ImmutableList`1.Builder.LastIndexOf(`0,System.Int32,System.Int32,System.Collections.Generic.IEqualityComparer{`0})"/>.
 /// </para>
 /// <para>

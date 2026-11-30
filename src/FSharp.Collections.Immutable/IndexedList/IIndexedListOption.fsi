@@ -3,10 +3,17 @@
 /// <see cref="T:Microsoft.FSharp.Core.FSharpOption`1"/> instead of <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1"/>.
 /// </summary>
 /// <remarks>
+/// <para>
 /// After <c>open FSharp.Collections.Immutable.Option</c>, these functions shadow the default ones, and the other functions
 /// of the default module stay available. Each function has the signature of the function with the same
 /// name in <see cref="T:Microsoft.FSharp.Collections.ListModule"/> where that module has one, and the checks and the
 /// exceptions of the default function.
+/// </para>
+/// <para>
+/// The complexities in the remarks are the ones of an <see cref="T:System.Collections.Immutable.ImmutableList`1"/>. The
+/// members of another implementation can cost more: an <see cref="T:System.Collections.Immutable.ImmutableArray`1"/> copies
+/// the other elements to remove the first one.
+/// </para>
 /// </remarks>
 [<RequireQualifiedAccess>]
 module FSharp.Collections.Immutable.Option.IIndexedList
