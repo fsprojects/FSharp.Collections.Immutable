@@ -1,4 +1,4 @@
-/// The default comparers of the collections (ADR 0001, D5).
+/// The default comparers of the collections.
 [<AutoOpen>]
 module internal FSharp.Collections.Immutable.Comparers
 

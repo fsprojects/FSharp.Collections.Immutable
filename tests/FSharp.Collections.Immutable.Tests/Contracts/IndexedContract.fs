@@ -5,8 +5,7 @@ open FSharp.Collections.Immutable
 open Microsoft.VisualStudio.TestTools.UnitTesting
 
 /// <summary>
-/// The contract of the index-based functions of <c>FlatList</c>, <c>IndexedList</c> and <c>IIndexedList</c>
-/// (ADR 0001, Appendix A).
+/// The contract of the index-based functions of <c>FlatList</c>, <c>IndexedList</c> and <c>IIndexedList</c>.
 /// </summary>
 /// <remarks>
 /// The tests run on the input with several elements; the indices of their rows are computed from its length.

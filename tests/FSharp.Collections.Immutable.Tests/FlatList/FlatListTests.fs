@@ -192,7 +192,7 @@ type FlatListTests () =
                     ))
             struct (nameof FlatList.clear, "array", (fun () -> FlatList.clear defaultArray |> ignore))
             struct (nameof FlatList.blit, "source", (fun () -> FlatList.blit defaultArray 0 [| 0 |] 0 0))
-            // Array.concat dereferences a null element array without a check; a default element is a default flat list (D6)
+            // Array.concat dereferences a null element array without a check; a default element is a default flat list
             struct (nameof FlatList.concat, "arrays", (fun () -> FlatList.concat [ defaultArray ] |> ignore))
             struct (nameof FlatList.transpose, "arrays", (fun () -> FlatList.transpose [ defaultArray ] |> ignore))
             // Array.collect dereferences a null result of the mapping; a default result is rejected as in concat

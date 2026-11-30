@@ -1,7 +1,7 @@
 namespace FSharp.Collections.Immutable.Tests
 
 /// The inputs that the contract tests run the functions on.
-/// Expectations are computed with FSharp.Core over the order in which the collection enumerates its elements (ADR 0001, D8).
+/// Expectations are computed with FSharp.Core over the order in which the collection enumerates its elements.
 /// Every property builds new arrays on each read: MSTest hands the arrays of a row source to the tests as they are, so an
 /// array that the tests shared would carry the change that one test made into the others.
 [<AbstractClass; Sealed>]

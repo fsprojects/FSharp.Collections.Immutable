@@ -1,9 +1,7 @@
 /// <summary>
 /// The exceptions of the <c>DetailedExceptions</c> module of FSharp.Core, with the same types, messages and parameter names.
 /// </summary>
-/// <remarks>
-/// The callers pass the names of their own parameters (ADR 0001, D6).
-/// </remarks>
+/// <remarks>The callers pass the names of their own parameters.</remarks>
 module internal FSharp.Collections.Immutable.Raise
 
 open System

@@ -2,7 +2,7 @@
 /// The exception messages of FSharp.Core (<c>FSCore.resx</c>) and of the .NET libraries, in English.
 /// </summary>
 /// <remarks>
-/// The modules throw what the FSharp.Core function that they mirror throws (ADR 0001, D6). FSharp.Core keeps its resources
+/// The modules throw what the FSharp.Core function that they mirror throws. FSharp.Core keeps its resources
 /// internal, so the texts are copied. The texts of the .NET libraries are for the functions that report a BCL exception
 /// under the name of their own parameter. Each constant is the text of one resource and its comment names the resource,
 /// so a text that no resource of FSharp.Core or of the .NET libraries holds does not belong here.

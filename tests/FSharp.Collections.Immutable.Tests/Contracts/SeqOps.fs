@@ -8,7 +8,7 @@ open System.Collections.Generic
 /// </summary>
 /// <remarks>
 /// <para>
-/// A record of functions checks at compile time that a module provides every function of a facet (ADR 0001, D8). The
+/// A record of functions checks at compile time that a module provides every function of a facet. The
 /// fields follow the order of the signature files.
 /// </para>
 /// <para>

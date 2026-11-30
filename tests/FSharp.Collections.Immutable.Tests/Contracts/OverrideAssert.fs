@@ -2,7 +2,7 @@ namespace FSharp.Collections.Immutable.Tests
 
 open Microsoft.VisualStudio.TestTools.UnitTesting
 
-/// Compares a function of the `Option` or `Tuple` namespace with the default function after conversion (ADR 0001, D3).
+/// Compares a function of the `Option` or `Tuple` namespace with the default function after conversion.
 [<AbstractClass; Sealed>]
 type OverrideAssert =
 

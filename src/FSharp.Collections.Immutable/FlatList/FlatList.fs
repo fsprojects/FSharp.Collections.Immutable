@@ -7,7 +7,7 @@ open System.Collections.Immutable
 open System.Runtime.InteropServices
 
 // Most functions unwrap the underlying array without a copy, call the FSharp.Core Array function, and wrap its fresh
-// result without a copy (ADR 0001, D5), so that they have the semantics and the exceptions of the Array module (D6).
+// result without a copy, so that they have the semantics and the exceptions of the Array module.
 
 // ---- Creation ----
 
@@ -26,7 +26,7 @@ let ofArray (array : 'T array) = Array.copy array |> wrapArray
 
 [<CompiledName "OfList">]
 let ofList (list : 'T list) =
-    // Array.ofList dereferences a null list without a check; a null input throws ArgumentNullException here (ADR 0001, D6)
+    // Array.ofList dereferences a null list without a check; a null input throws ArgumentNullException here
     checkNotNull (nameof list) list
     Array.ofList list |> wrapArray
 
@@ -36,7 +36,7 @@ let ofReadOnlySpan (span : ReadOnlySpan<'T>) = ImmutableArray.Create<'T> span
 [<CompiledName "OfSeq">]
 let ofSeq (source : seq<'T>) =
     match source with
-    // An immutable array needs no copy; a default one is a default FlatList, which no function accepts (ADR 0001, D6)
+    // An immutable array needs no copy; a default one is a default FlatList, which no function accepts
     | :? ImmutableArray<'T> as array ->
         checkNotDefault (nameof source) array
         array
@@ -752,7 +752,7 @@ let partitionWith (partitioner : 'T -> Choice<'T1, 'T2>) (array : FlatList<'T>) 
     struct (wrapArray first, wrapArray second)
 
 // The range functions repeat the checks of Array.skip, Array.take and Array.splitAt and then slice: a slice copies the
-// selected elements, unless the range is empty or covers the whole array (ADR 0001, D5)
+// selected elements, unless the range is empty or covers the whole array
 
 [<CompiledName "Skip">]
 let skip count (array : FlatList<'T>) =
@@ -990,7 +990,7 @@ let asSpan (array : FlatList<'T>) =
 [<CompiledName "CopyTo">]
 let blit (source : FlatList<'T>) sourceIndex (target : 'T array) targetIndex count =
     let items = unwrapArray (nameof source) source
-    // Array.blit reports a null target under the name of the BCL, destinationArray; the name is the parameter's here (D6)
+    // Array.blit reports a null target under the name of the BCL, destinationArray; the name is the parameter's here
     checkNotNull (nameof target) target
     Array.blit items sourceIndex target targetIndex count
 
@@ -1019,7 +1019,7 @@ let isDefault (array : FlatList<'T>) = array.IsDefault
 let isDefaultOrEmpty (array : FlatList<'T>) = array.IsDefaultOrEmpty
 
 // Most functions unwrap the underlying array without a copy, call the Array.Parallel function, and wrap its fresh result
-// without a copy (ADR 0001, D11), so that they have the semantics and the exceptions of Array.Parallel. Where the
+// without a copy, so that they have the semantics and the exceptions of Array.Parallel. Where the
 // Array.Parallel function takes or returns options or builds a tuple per element or per group (choose, tryFind,
 // tryFindIndex, tryPick, zip, groupBy), an algorithm of ParallelArrays with value options and struct tuples runs instead.
 // Array.Parallel sorts a copy of its input, so the shared array is never changed.
@@ -1065,7 +1065,7 @@ module Parallel =
     let collect (mapping : 'T -> FlatList<'U>) (array : FlatList<'T>) =
         // As in Array.Parallel.collect, the mapping runs in parallel, and the results are copied in their order into one
         // array of their total length. Array.Parallel.collect dereferences a null result; a default flat list from the
-        // mapping throws ArgumentNullException instead, as in the sequential collect (ADR 0001, D6).
+        // mapping throws ArgumentNullException instead, as in the sequential collect.
         let results = Array.Parallel.map mapping (unwrapArray (nameof array) array)
         let mutable length = 0
 
