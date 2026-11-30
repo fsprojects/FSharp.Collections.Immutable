@@ -193,7 +193,7 @@ type HashSetTests () =
     /// </summary>
     /// <remarks>
     /// A default flat list converts to a sequence without a check and fails when the sequence is enumerated, so the other
-    /// inputs are valid and the function would enumerate the sequence (ADR 0001, D6).
+    /// inputs are valid and the function would enumerate the sequence.
     /// </remarks>
     static let sequenceRejections : Map<string, struct (string * (unit -> unit))> =
         let set = HashSet.ofArray Inputs.Several
@@ -351,7 +351,7 @@ type HashSetTests () =
             "CustomComparerHashSet.ofSeq of a hash set with the comparer must return it"
         )
 
-    // The BCL tests the instance of the comparer, not its behaviour, so two equal comparers are two comparers (D14)
+    // The BCL tests the instance of the comparer, not its behaviour, so two equal comparers are two comparers
     [<TestMethod>]
     member _.``the struct returns a hash set only for the same comparer instance`` () =
         let first : IEqualityComparer<string> = StringComparer.Create (CultureInfo.InvariantCulture, true)
@@ -395,7 +395,7 @@ type HashSetTests () =
 
     [<TestMethod>]
     member _.``addRange adds the elements that are not equal in the comparer to an element of the hash set`` () =
-        // "APPLE" equals "apple" without case, so the hash set keeps "apple" (ADR 0001, D14)
+        // "APPLE" equals "apple" without case, so the hash set keeps "apple"
         CollectionAssert.AreEqual (
             [| "Banana"; "apple"; "cherry"; "date" |],
             sorted (HashSet.addRange [| "APPLE"; "date" |] (words ())),
@@ -411,7 +411,7 @@ type HashSetTests () =
         Assert.HasCount (1, result, "HashSet.addRange must compare with the comparer of the hash set")
 
     // ImmutableHashSet.Union answers an empty input that receives a hash set with that hash set, or with a copy of it that
-    // has the comparer of the input, so the empty input itself never comes back from the BCL member (ADR 0001, D14)
+    // has the comparer of the input, so the empty input itself never comes back from the BCL member
     [<TestMethod>]
     member _.``addRange returns an empty input for an empty hash set`` () =
         let set = caseless.empty
@@ -464,7 +464,7 @@ type HashSetTests () =
     [<TestMethod>]
     member _.``isProperSuperset counts the elements that the comparer of the first set finds equal once`` () =
         // The second set tells "apple" and "APPLE" apart; for the first set they are one element, and it holds "Banana"
-        // besides, as the mutable HashSet answers (ADR 0001, D14)
+        // besides, as the mutable HashSet answers
         Assert.IsTrue (
             HashSet.isProperSuperset (caseless.ofArray [| "apple"; "Banana" |]) (HashSet.ofArray [| "apple"; "APPLE" |]),
             "HashSet.isProperSuperset must count the elements that the comparer of the first set finds equal once"
@@ -749,7 +749,7 @@ type HashSetTests () =
 
         Assert.AreEqual<string | null>("builder", ex.ParamName, "HashSet.ofBuilder must name the parameter builder")
 
-    // forComparer calls the constructor of the struct, which checks the comparer, so both name its parameter (D12)
+    // forComparer calls the constructor of the struct, which checks the comparer, so both name its parameter
     [<TestMethod>]
     member _.``forComparer rejects a null comparer`` () =
         let ex =

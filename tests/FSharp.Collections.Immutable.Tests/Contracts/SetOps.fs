@@ -5,7 +5,7 @@ namespace FSharp.Collections.Immutable.Tests
 /// </summary>
 /// <remarks>
 /// <para>
-/// A record of functions checks at compile time that a module provides every function of a facet (ADR 0001, D8). The
+/// A record of functions checks at compile time that a module provides every function of a facet. The
 /// fields follow the order of the signature files. Every set module has this facet: <c>HashSet</c>, <c>SortedSet</c>,
 /// <c>ISet</c> and <c>FrozenSet</c>.
 /// </para>
@@ -84,7 +84,7 @@ type SetTransformOps<'S> = {
 
 /// <summary>
 /// The incremental changes of a set module for the contract tests: every set module except <c>FrozenSet</c>, which is
-/// built once (ADR 0001, D1).
+/// built once.
 /// </summary>
 type SetMutationOps<'S> = {
     /// The name of the module, for the messages of the assertions.
@@ -94,7 +94,7 @@ type SetMutationOps<'S> = {
     /// Creates a set of the given elements.
     OfSeq : seq<int> -> 'S
     /// Creates a set of the given elements that compares them by their remainders in the division by 5, as the field of
-    /// `SetOps` does: the contract states which of two elements that the comparer finds equal stays (ADR 0001, D14).
+    /// `SetOps` does: the contract states which of two elements that the comparer finds equal stays.
     OfSeqByRemainder : seq<int> -> 'S
     /// The elements in the order in which the set enumerates them.
     ToArray : 'S -> int array
@@ -107,7 +107,7 @@ type SetMutationOps<'S> = {
 }
 
 /// <summary>
-/// The members of the struct that creates the sets of a module with a comparer (ADR 0001, D12) for the creation contract:
+/// The members of the struct that creates the sets of a module with a comparer for the creation contract:
 /// <c>CustomComparerHashSet</c>, <c>CustomComparerSortedSet</c> and <c>CustomComparerFrozenSet</c>.
 /// </summary>
 /// <remarks>

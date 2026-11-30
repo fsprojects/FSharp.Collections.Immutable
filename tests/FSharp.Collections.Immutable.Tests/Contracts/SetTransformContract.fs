@@ -51,7 +51,7 @@ type SetMapping =
 
 /// <summary>
 /// The contract of the transformations that every set module provides: <c>HashSet</c>, <c>SortedSet</c>, <c>ISet</c> and
-/// <c>FrozenSet</c> (ADR 0001, Appendix C). The set algebra takes its arguments in the order of FSharp.Core.
+/// <c>FrozenSet</c>. The set algebra takes its arguments in the order of FSharp.Core.
 /// </summary>
 [<AbstractClass>]
 type SetTransformContract<'S> (ops : SetTransformOps<'S>) =

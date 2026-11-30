@@ -5,7 +5,7 @@ open System.Collections.Generic
 
 /// <summary>
 /// The inputs that the set contracts run the functions on, and the comparers of the structs that create sets with a
-/// comparer (ADR 0001, D12).
+/// comparer.
 /// </summary>
 /// <remarks>
 /// Every property builds new arrays on each read: MSTest hands the arrays of a row source to the tests as they are, so an
@@ -91,9 +91,7 @@ type SetInputs =
                 struct (input, value)
     }
 
-    /// <summary>
-    /// The remainder of a number in the division by 5, from 0 to 4.
-    /// </summary>
+    /// <summary>The remainder of a number in the division by 5, from 0 to 4.</summary>
     /// <remarks>
     /// The comparers of the structs that create sets with a comparer consider two numbers equal when their remainders are
     /// equal, so that they merge elements of the inputs that the default comparer tells apart: 5 and 0, or -3, 12 and 7
@@ -113,8 +111,7 @@ type SetInputs =
 
 /// <summary>
 /// The inputs of the tests that pass a sequence to a relation or to an operation of the set algebra. The functions of the
-/// set modules take sets, where the members of the BCL types take sequences, so a sequence is converted to a set first
-/// (ADR 0001, D14).
+/// set modules take sets, where the members of the BCL types take sequences, so a sequence is converted to a set first.
 /// </summary>
 /// <remarks>
 /// <para>
