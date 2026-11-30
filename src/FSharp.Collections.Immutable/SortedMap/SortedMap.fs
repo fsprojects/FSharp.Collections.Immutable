@@ -176,9 +176,9 @@ let containsValue (value : 'Value) (table : SortedMap<'Key, 'Value>) =
     table.ContainsValue value
 
 // exists and forall loop over the struct enumerator of the sorted map, which allocates nothing. The algorithm that the map
-// modules share, over the key/value pairs of any dictionary, allocated 56 bytes per call, the boxed enumerator; LINQ Any
-// and All allocated 136 bytes, and Seq.exists and Seq.forall 80 bytes (measured in Release; a measured faster path
-// replaces a higher priority, D5). Dispose returns the pooled stack of the enumerator.
+// modules share, over the key/value pairs of any dictionary, allocated 56 bytes per call, the boxed enumerator; LINQ Any and
+// All allocated 136 bytes, and Seq.exists and Seq.forall 80 bytes (measured in Release). Dispose returns the pooled stack of
+// the enumerator.
 
 [<CompiledName "Exists">]
 let exists (predicate : 'Key -> 'Value -> bool) (table : SortedMap<'Key, 'Value>) =
