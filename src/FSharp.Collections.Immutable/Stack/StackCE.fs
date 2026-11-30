@@ -10,7 +10,7 @@ type StackCE () =
     member inline _.Yield (item : 'T) : StackBuffer<'T> = fun buffer -> buffer.Add item
 
     // The checks run when the expression calls the member, as in flatList { }, and name the parameter of the expression:
-    // List<'T>.AddRange names a null input "collection" (ADR 0001, D6)
+    // List<'T>.AddRange names a null input "collection"
 
     member inline _.YieldFrom (items : seq<'T>) : StackBuffer<'T> =
         // A default flat list given as a sequence is a null input, as in Stack.ofSeq

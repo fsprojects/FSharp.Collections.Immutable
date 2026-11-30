@@ -7,13 +7,11 @@ open System
 /// </summary>
 type StackBuffer<'T> = ResizeArray<'T> -> unit
 
-/// <summary>
-/// The builder of the <c>stack { }</c> computation expression.
-/// </summary>
+/// <summary>The builder of the <c>stack { }</c> computation expression.</summary>
 /// <remarks>
 /// The expression collects its elements in a <see cref="T:System.Collections.Generic.List`1"/> and pushes them onto an empty
 /// stack from the last one to the first one, so that the first element of the expression ends on top and the stack
-/// enumerates the elements in the order of the expression (ADR 0001, D7).
+/// enumerates the elements in the order of the expression.
 /// </remarks>
 [<Sealed>]
 type StackCE =

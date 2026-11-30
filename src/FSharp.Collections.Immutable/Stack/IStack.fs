@@ -10,7 +10,7 @@ open FSharp.Collections.Immutable.StackConstruction
 // The interface has the members Clear, Push, Peek and Pop of the stacks. A result with the element type of the input keeps
 // the implementation of the input: it comes from Pop, or from Clear followed by Push from the last element of a snapshot to
 // the first one. A result of another element type is an ImmutableStack in the same order. The checks of ListChecks throw
-// what the List functions throw, with the names of the parameters of this module (ADR 0001, D5 and D6); Lengths.stackUpTo
+// what the List functions throw, with the names of the parameters of this module; Lengths.stackUpTo
 // counts a stack only as far as a check needs it.
 
 /// A stack of the implementation of the input with the given elements, the first one on top.
@@ -823,10 +823,10 @@ let truncate count (stack : IStack<'T>) =
 
 // ---- Sorting ----
 
-// The sorts are stable, as the sorts of List are (ADR 0001, D5). The functions that compare the elements, or that call the
+// The sorts are stable, as the sorts of List are. The functions that compare the elements, or that call the
 // projection in the comparison as List.sortByDescending does, sort with the Seq functions of FSharp.Core, which share the
 // stable sort of List: the same comparisons run in Array.Sort, which wraps the exception of a comparison in an
-// InvalidOperationException (D6). Seq.sortDescending and Seq.sortByDescending are inline and box the elements in every
+// InvalidOperationException. Seq.sortDescending and Seq.sortByDescending are inline and box the elements in every
 // comparison once they are compiled into a generic function, so the two descending sorts call Seq.sortWith through
 // DescendingSorts, with the cached comparer. sortBy and sortWithComparer sort with LINQ, which computes the keys first, as
 // List.sortBy does, and wraps the exception of a comparison as Array.Sort does. The sorted elements go to an array, which

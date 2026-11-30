@@ -1,10 +1,8 @@
-/// <summary>
-/// Functions for the immutable stack <see cref="T:System.Collections.Immutable.ImmutableStack`1"/>.
-/// </summary>
+/// <summary>Functions for the immutable stack <see cref="T:System.Collections.Immutable.ImmutableStack`1"/>.</summary>
 /// <remarks>
 /// <para>
 /// The module mirrors <see cref="T:Microsoft.FSharp.Collections.ListModule"/>: each function has the semantics, the
-/// argument checks and the exceptions of the function with the same name in that module (ADR 0001), and its sorting
+/// argument checks and the exceptions of the function with the same name in that module, and its sorting
 /// functions are stable. Where that module names a parameter <c>list</c>, <c>list1</c>, <c>list2</c>, <c>list3</c> or
 /// <c>lists</c>, this module names it <c>stack</c>, <c>stack1</c>, <c>stack2</c>, <c>stack3</c> or <c>stacks</c>, and the
 /// exceptions report these names. Functions that FSharp.Core lacks wrap a member of
@@ -52,12 +50,8 @@ open FSharp.Collections.Immutable
 
 // ---- Creation ----
 
-/// <summary>
-/// The empty stack.
-/// </summary>
-/// <remarks>
-/// O(1). The value is <see cref="P:System.Collections.Immutable.ImmutableStack`1.Empty"/>.
-/// </remarks>
+/// <summary>The empty stack.</summary>
+/// <remarks>O(1). The value is <see cref="P:System.Collections.Immutable.ImmutableStack`1.Empty"/>.</remarks>
 [<GeneralizableValue>]
 [<CompiledName "Empty">]
 val empty<'T> : Stack<'T>
@@ -71,9 +65,7 @@ val empty<'T> : Stack<'T>
 [<CompiledName "Initialize">]
 val init : length : int -> initializer : (int -> 'T) -> Stack<'T>
 
-/// <summary>
-/// Creates a stack from a copy of an array.
-/// </summary>
+/// <summary>Creates a stack from a copy of an array.</summary>
 /// <param name="array">The input array.</param>
 /// <returns>The stack of the elements of the array, with the first element on top.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="array"/> is <see langword="null"/>.</exception>
@@ -83,9 +75,7 @@ val init : length : int -> initializer : (int -> 'T) -> Stack<'T>
 [<CompiledName "OfArray">]
 val ofArray : array : 'T array -> Stack<'T>
 
-/// <summary>
-/// Creates a stack from a list.
-/// </summary>
+/// <summary>Creates a stack from a list.</summary>
 /// <param name="list">The input list.</param>
 /// <returns>The stack of the elements of the list, with the first element on top.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="list"/> is <see langword="null"/>.</exception>
@@ -95,9 +85,7 @@ val ofArray : array : 'T array -> Stack<'T>
 [<CompiledName "OfList">]
 val ofList : list : 'T list -> Stack<'T>
 
-/// <summary>
-/// Creates a stack from a copy of a read-only span.
-/// </summary>
+/// <summary>Creates a stack from a copy of a read-only span.</summary>
 /// <param name="span">The input span.</param>
 /// <returns>The stack of the elements of the span, with the first element on top.</returns>
 /// <remarks>
@@ -108,9 +96,7 @@ val ofList : list : 'T list -> Stack<'T>
 [<CompiledName "OfReadOnlySpan">]
 val ofReadOnlySpan : span : ReadOnlySpan<'T> -> Stack<'T>
 
-/// <summary>
-/// Creates a stack from a sequence.
-/// </summary>
+/// <summary>Creates a stack from a sequence.</summary>
 /// <param name="source">The input sequence.</param>
 /// <returns>The stack of the elements of the sequence, with the first element on top.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="source"/> is <see langword="null"/> or a default flat list.</exception>
@@ -124,9 +110,7 @@ val ofReadOnlySpan : span : ReadOnlySpan<'T> -> Stack<'T>
 [<CompiledName "OfSeq">]
 val ofSeq : source : seq<'T> -> Stack<'T>
 
-/// <summary>
-/// Creates a stack from a copy of a span.
-/// </summary>
+/// <summary>Creates a stack from a copy of a span.</summary>
 /// <param name="span">The input span.</param>
 /// <returns>The stack of the elements of the span, with the first element on top.</returns>
 /// <remarks>
@@ -156,31 +140,26 @@ val singleton : value : 'T -> Stack<'T>
 /// <summary>
 /// Creates a stack from a generator, which returns the next element and the next state.
 /// </summary>
-/// <param name="generator">The function that returns the next element and state, or <c>ValueNone</c> to stop.</param>
+/// <param name="generator">
+/// The function that returns the next element and state, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to stop.
+/// </param>
 /// <param name="state">The initial state.</param>
 /// <returns>The generated stack, with the first generated element on top.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Unfold">]
 val unfold : generator : ('State -> struct ('T * 'State) voption) -> state : 'State -> Stack<'T>
 
 // ---- Properties ----
 
-/// <summary>
-/// Returns whether the stack has no elements.
-/// </summary>
+/// <summary>Returns whether the stack has no elements.</summary>
 /// <param name="stack">The input stack.</param>
 /// <returns><see langword="true"/> when the stack is empty.</returns>
-/// <remarks>
-/// O(1). The function wraps <see cref="P:System.Collections.Immutable.ImmutableStack`1.IsEmpty"/>.
-/// </remarks>
+/// <remarks>O(1). The function wraps <see cref="P:System.Collections.Immutable.ImmutableStack`1.IsEmpty"/>.</remarks>
 [<CompiledName "IsEmpty">]
 val isEmpty : stack : Stack<'T> -> bool
 
-/// <summary>
-/// Returns the number of elements of the stack.
-/// </summary>
+/// <summary>Returns the number of elements of the stack.</summary>
 /// <param name="stack">The input stack.</param>
 /// <returns>The length of the stack.</returns>
 /// <remarks>
@@ -199,15 +178,11 @@ val length : stack : Stack<'T> -> int
 [<CompiledName "ExactlyOne">]
 val exactlyOne : stack : Stack<'T> -> 'T
 
-/// <summary>
-/// Returns the first element of the stack, the element on top.
-/// </summary>
+/// <summary>Returns the first element of the stack, the element on top.</summary>
 /// <param name="stack">The input stack.</param>
 /// <returns>The first element.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the stack is empty.</exception>
-/// <remarks>
-/// O(1). The function wraps <see cref="M:System.Collections.Immutable.ImmutableStack`1.Peek"/>.
-/// </remarks>
+/// <remarks>O(1). The function wraps <see cref="M:System.Collections.Immutable.ImmutableStack`1.Peek"/>.</remarks>
 [<CompiledName "Peek">]
 val head : stack : Stack<'T> -> 'T
 
@@ -217,9 +192,7 @@ val head : stack : Stack<'T> -> 'T
 /// <param name="stack">The input stack.</param>
 /// <returns>The last element.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the stack is empty.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Last">]
 val last : stack : Stack<'T> -> 'T
 
@@ -237,43 +210,41 @@ val last : stack : Stack<'T> -> 'T
 val tail : stack : Stack<'T> -> Stack<'T>
 
 /// <summary>
-/// Returns the only element of the stack, or <c>ValueNone</c> when it does not have exactly one element.
+/// Returns the only element of the stack, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when it
+/// does not have exactly one element.
 /// </summary>
 /// <param name="stack">The input stack.</param>
-/// <returns>The only element, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(1).
-/// </remarks>
+/// <returns>The only element, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
+/// <remarks>O(1).</remarks>
 [<CompiledName "TryExactlyOne">]
 val tryExactlyOne : stack : Stack<'T> -> 'T voption
 
 /// <summary>
-/// Returns the first element of the stack, or <c>ValueNone</c> when it is empty.
+/// Returns the first element of the stack, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when it
+/// is empty.
 /// </summary>
 /// <param name="stack">The input stack.</param>
-/// <returns>The first element, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(1).
-/// </remarks>
+/// <returns>The first element, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
+/// <remarks>O(1).</remarks>
 [<CompiledName "TryPeek">]
 val tryHead : stack : Stack<'T> -> 'T voption
 
 /// <summary>
-/// Returns the last element of the stack, or <c>ValueNone</c> when it is empty.
+/// Returns the last element of the stack, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when it is
+/// empty.
 /// </summary>
 /// <param name="stack">The input stack.</param>
-/// <returns>The last element, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>The last element, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryLast">]
 val tryLast : stack : Stack<'T> -> 'T voption
 
 /// <summary>
-/// Returns the stack without its first element, or <c>ValueNone</c> when it is empty.
+/// Returns the stack without its first element, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> when
+/// it is empty.
 /// </summary>
 /// <param name="stack">The input stack.</param>
-/// <returns>The elements after the first one, or <c>ValueNone</c>.</returns>
+/// <returns>The elements after the first one, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
 /// <remarks>
 /// O(1). The result is the stack that the top was pushed onto, without a copy.
 /// </remarks>
@@ -281,19 +252,18 @@ val tryLast : stack : Stack<'T> -> 'T voption
 val tryTail : stack : Stack<'T> -> Stack<'T> voption
 
 /// <summary>
-/// Returns the first element and the other elements, or <c>ValueNone</c> when the stack is empty.
+/// Returns the first element and the other elements, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>
+/// when the stack is empty.
 /// </summary>
 /// <param name="stack">The input stack.</param>
-/// <returns>The first element and the elements after it, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(1).
-/// </remarks>
+/// <returns>
+/// The first element and the elements after it, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
+/// <remarks>O(1).</remarks>
 [<CompiledName "TryPeekPop">]
 val tryUncons : stack : Stack<'T> -> struct ('T * Stack<'T>) voption
 
-/// <summary>
-/// Returns the first element and the other elements.
-/// </summary>
+/// <summary>Returns the first element and the other elements.</summary>
 /// <param name="stack">The input stack.</param>
 /// <returns>The first element and the elements after it.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the stack is empty.</exception>
@@ -308,7 +278,10 @@ val uncons : stack : Stack<'T> -> struct ('T * Stack<'T>)
 /// Matches a stack with a first element, and returns that element and the other elements.
 /// </summary>
 /// <param name="stack">The input stack.</param>
-/// <returns>The first element and the elements after it, or <c>ValueNone</c> for an empty stack.</returns>
+/// <returns>
+/// The first element and the elements after it, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> for
+/// an empty stack.
+/// </returns>
 /// <remarks>
 /// O(1). A struct partial pattern, so that a match allocates no option.
 /// </remarks>
@@ -331,9 +304,7 @@ val (|Nil|_|) : stack : Stack<'T> -> bool
 /// <param name="value">The value to find.</param>
 /// <param name="source">The input stack.</param>
 /// <returns><see langword="true"/> when an element equals the value.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Contains">]
 val contains : value : 'T -> source : Stack<'T> -> bool when 'T : equality
 
@@ -353,9 +324,7 @@ val exists : predicate : ('T -> bool) -> stack : Stack<'T> -> bool
 /// <param name="stack2">The second stack.</param>
 /// <returns><see langword="true"/> when a pair satisfies the predicate.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when no pair satisfies the predicate and the stacks have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Exists2">]
 val exists2 : predicate : ('T1 -> 'T2 -> bool) -> stack1 : Stack<'T1> -> stack2 : Stack<'T2> -> bool
 
@@ -384,9 +353,7 @@ val findBack : predicate : ('T -> bool) -> stack : Stack<'T> -> 'T
 /// <param name="stack">The input stack.</param>
 /// <returns>The index of the first element that satisfies the predicate; the top has the index 0.</returns>
 /// <exception cref="T:System.Collections.Generic.KeyNotFoundException">Thrown when no element satisfies the predicate.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "FindIndex">]
 val findIndex : predicate : ('T -> bool) -> stack : Stack<'T> -> int
 
@@ -397,9 +364,7 @@ val findIndex : predicate : ('T -> bool) -> stack : Stack<'T> -> int
 /// <param name="stack">The input stack.</param>
 /// <returns>The index of the last element that satisfies the predicate; the top has the index 0.</returns>
 /// <exception cref="T:System.Collections.Generic.KeyNotFoundException">Thrown when no element satisfies the predicate.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "FindIndexBack">]
 val findIndexBack : predicate : ('T -> bool) -> stack : Stack<'T> -> int
 
@@ -419,82 +384,88 @@ val forall : predicate : ('T -> bool) -> stack : Stack<'T> -> bool
 /// <param name="stack2">The second stack.</param>
 /// <returns><see langword="true"/> when every pair satisfies the predicate.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when every pair satisfies the predicate and the stacks have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "ForAll2">]
 val forall2 : predicate : ('T1 -> 'T2 -> bool) -> stack1 : Stack<'T1> -> stack2 : Stack<'T2> -> bool
 
 /// <summary>
 /// Returns the first value that the chooser returns for the elements.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>ValueNone</c> to go on.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to go on.
+/// </param>
 /// <param name="stack">The input stack.</param>
 /// <returns>The first chosen value.</returns>
-/// <exception cref="T:System.Collections.Generic.KeyNotFoundException">Thrown when the chooser returns <c>ValueNone</c> for every element.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <exception cref="T:System.Collections.Generic.KeyNotFoundException">
+/// Thrown when the chooser returns <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> for every element.
+/// </exception>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Pick">]
 val pick : chooser : ('T -> 'U voption) -> stack : Stack<'T> -> 'U
 
 /// <summary>
-/// Returns the first element that satisfies the predicate, or <c>ValueNone</c>.
+/// Returns the first element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="stack">The input stack.</param>
-/// <returns>The first element that satisfies the predicate, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>
+/// The first element that satisfies the predicate, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryFind">]
 val tryFind : predicate : ('T -> bool) -> stack : Stack<'T> -> 'T voption
 
 /// <summary>
-/// Returns the last element that satisfies the predicate, or <c>ValueNone</c>.
+/// Returns the last element that satisfies the predicate, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="stack">The input stack.</param>
-/// <returns>The last element that satisfies the predicate, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>
+/// The last element that satisfies the predicate, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryFindBack">]
 val tryFindBack : predicate : ('T -> bool) -> stack : Stack<'T> -> 'T voption
 
 /// <summary>
-/// Returns the index of the first element that satisfies the predicate, or <c>ValueNone</c>.
+/// Returns the index of the first element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="stack">The input stack.</param>
-/// <returns>The index of the first element that satisfies the predicate, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>
+/// The index of the first element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryFindIndex">]
 val tryFindIndex : predicate : ('T -> bool) -> stack : Stack<'T> -> int voption
 
 /// <summary>
-/// Returns the index of the last element that satisfies the predicate, or <c>ValueNone</c>.
+/// Returns the index of the last element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="stack">The input stack.</param>
-/// <returns>The index of the last element that satisfies the predicate, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>
+/// The index of the last element that satisfies the predicate, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
+/// </returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryFindIndexBack">]
 val tryFindIndexBack : predicate : ('T -> bool) -> stack : Stack<'T> -> int voption
 
 /// <summary>
-/// Returns the first value that the chooser returns for the elements, or <c>ValueNone</c>.
+/// Returns the first value that the chooser returns for the elements, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>ValueNone</c> to go on.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to go on.
+/// </param>
 /// <param name="stack">The input stack.</param>
-/// <returns>The first chosen value, or <c>ValueNone</c>.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <returns>The first chosen value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/>.</returns>
+/// <remarks>O(n).</remarks>
 [<CompiledName "TryPick">]
 val tryPick : chooser : ('T -> 'U voption) -> stack : Stack<'T> -> 'U voption
 
@@ -506,9 +477,7 @@ val tryPick : chooser : ('T -> 'U voption) -> stack : Stack<'T> -> 'U voption
 /// <param name="stack1">The first stack.</param>
 /// <param name="stack2">The second stack.</param>
 /// <returns>The pairs, in the order of the first stack and then of the second one.</returns>
-/// <remarks>
-/// O(n × m).
-/// </remarks>
+/// <remarks>O(n × m).</remarks>
 [<CompiledName "AllPairs">]
 val allPairs : stack1 : Stack<'T1> -> stack2 : Stack<'T2> -> Stack<struct ('T1 * 'T2)>
 
@@ -529,12 +498,13 @@ val append : stack1 : Stack<'T> -> stack2 : Stack<'T> -> Stack<'T>
 /// <summary>
 /// Returns the values that the chooser returns for the elements.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>ValueNone</c> to skip the element.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpValueOption`1.ValueNone"/> to skip the
+/// element.
+/// </param>
 /// <param name="stack">The input stack.</param>
 /// <returns>The chosen values, in the order of their elements.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Choose">]
 val choose : chooser : ('T -> 'U voption) -> stack : Stack<'T> -> Stack<'U>
 
@@ -553,9 +523,7 @@ val chunkBySize : chunkSize : int -> stack : Stack<'T> -> Stack<Stack<'T>>
 /// <param name="mapping">The function that returns a stack for each element.</param>
 /// <param name="stack">The input stack.</param>
 /// <returns>The concatenation of the returned stacks.</returns>
-/// <remarks>
-/// O(n + the total length of the returned stacks).
-/// </remarks>
+/// <remarks>O(n + the total length of the returned stacks).</remarks>
 [<CompiledName "Collect">]
 val collect : mapping : ('T -> Stack<'U>) -> stack : Stack<'T> -> Stack<'U>
 
@@ -625,9 +593,7 @@ val map : mapping : ('T -> 'U) -> stack : Stack<'T> -> Stack<'U>
 /// <param name="stack2">The second stack.</param>
 /// <returns>The results.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the stacks have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Map2">]
 val map2 : mapping : ('T1 -> 'T2 -> 'U) -> stack1 : Stack<'T1> -> stack2 : Stack<'T2> -> Stack<'U>
 
@@ -640,9 +606,7 @@ val map2 : mapping : ('T1 -> 'T2 -> 'U) -> stack1 : Stack<'T1> -> stack2 : Stack
 /// <param name="stack3">The third stack.</param>
 /// <returns>The results.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the stacks have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Map3">]
 val map3 : mapping : ('T1 -> 'T2 -> 'T3 -> 'U) -> stack1 : Stack<'T1> -> stack2 : Stack<'T2> -> stack3 : Stack<'T3> -> Stack<'U>
 
@@ -652,9 +616,7 @@ val map3 : mapping : ('T1 -> 'T2 -> 'T3 -> 'U) -> stack1 : Stack<'T1> -> stack2 
 /// <param name="mapping">The function to transform the elements.</param>
 /// <param name="stack">The input stack.</param>
 /// <returns>The results.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MapIndexed">]
 val mapi : mapping : (int -> 'T -> 'U) -> stack : Stack<'T> -> Stack<'U>
 
@@ -666,9 +628,7 @@ val mapi : mapping : (int -> 'T -> 'U) -> stack : Stack<'T> -> Stack<'U>
 /// <param name="stack2">The second stack.</param>
 /// <returns>The results.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the stacks have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MapIndexed2">]
 val mapi2 : mapping : (int -> 'T1 -> 'T2 -> 'U) -> stack1 : Stack<'T1> -> stack2 : Stack<'T2> -> Stack<'U>
 
@@ -686,15 +646,11 @@ val pairwise : stack : Stack<'T> -> Stack<struct ('T * 'T)>
 /// <param name="stack">The input stack.</param>
 /// <returns>The permuted stack.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the function does not compute a permutation.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Permute">]
 val permute : indexMap : (int -> int) -> stack : Stack<'T> -> Stack<'T>
 
-/// <summary>
-/// Returns the elements in reverse order.
-/// </summary>
+/// <summary>Returns the elements in reverse order.</summary>
 /// <param name="stack">The input stack.</param>
 /// <returns>The reversed stack, whose first element is the last element of the input.</returns>
 /// <remarks>
@@ -710,9 +666,7 @@ val rev : stack : Stack<'T> -> Stack<'T>
 /// <returns>A stack whose element i holds the element i of every input stack.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="stacks"/> is <see langword="null"/> or a default flat list, or one of its stacks is <see langword="null"/>.</exception>
 /// <exception cref="T:System.ArgumentException">Thrown when the stacks have different lengths.</exception>
-/// <remarks>
-/// O(the total length).
-/// </remarks>
+/// <remarks>O(the total length).</remarks>
 [<CompiledName "Transpose">]
 val transpose : stacks : seq<Stack<'T>> -> Stack<Stack<'T>>
 
@@ -730,9 +684,7 @@ val unzip : stack : Stack<struct ('T1 * 'T2)> -> struct (Stack<'T1> * Stack<'T2>
 [<CompiledName "Unzip3">]
 val unzip3 : stack : Stack<struct ('T1 * 'T2 * 'T3)> -> struct (Stack<'T1> * Stack<'T2> * Stack<'T3>)
 
-/// <summary>
-/// Returns the elements that satisfy the predicate.
-/// </summary>
+/// <summary>Returns the elements that satisfy the predicate.</summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="stack">The input stack.</param>
 /// <returns>The elements that satisfy the predicate, in their order.</returns>
@@ -749,9 +701,7 @@ val where : predicate : ('T -> bool) -> stack : Stack<'T> -> Stack<'T>
 /// <param name="stack">The input stack.</param>
 /// <returns>The windows; empty when the stack is shorter than a window.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when <paramref name="windowSize"/> is not positive.</exception>
-/// <remarks>
-/// O(n × windowSize).
-/// </remarks>
+/// <remarks>O(n × windowSize).</remarks>
 [<CompiledName "Windowed">]
 val windowed : windowSize : int -> stack : Stack<'T> -> Stack<Stack<'T>>
 
@@ -795,9 +745,7 @@ val inline average :
 /// <param name="stack">The input stack.</param>
 /// <returns>The average of the results.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the stack is empty.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "AverageBy">]
 val inline averageBy :
     projection : ('T -> ^U) -> stack : Stack<'T> -> ^U
@@ -823,9 +771,7 @@ val compareWith : comparer : ('T -> 'T -> int) -> stack1 : Stack<'T> -> stack2 :
 /// <param name="state">The initial state.</param>
 /// <param name="stack">The input stack.</param>
 /// <returns>The final state.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Fold">]
 val fold : folder : ('State -> 'T -> 'State) -> state : 'State -> stack : Stack<'T> -> 'State
 
@@ -838,9 +784,7 @@ val fold : folder : ('State -> 'T -> 'State) -> state : 'State -> stack : Stack<
 /// <param name="stack2">The second stack.</param>
 /// <returns>The final state.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the stacks have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Fold2">]
 val fold2 : folder : ('State -> 'T1 -> 'T2 -> 'State) -> state : 'State -> stack1 : Stack<'T1> -> stack2 : Stack<'T2> -> 'State
 
@@ -851,9 +795,7 @@ val fold2 : folder : ('State -> 'T1 -> 'T2 -> 'State) -> state : 'State -> stack
 /// <param name="stack">The input stack.</param>
 /// <param name="state">The initial state.</param>
 /// <returns>The final state.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "FoldBack">]
 val foldBack : folder : ('T -> 'State -> 'State) -> stack : Stack<'T> -> state : 'State -> 'State
 
@@ -866,9 +808,7 @@ val foldBack : folder : ('T -> 'State -> 'State) -> stack : Stack<'T> -> state :
 /// <param name="state">The initial state.</param>
 /// <returns>The final state.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the stacks have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "FoldBack2">]
 val foldBack2 :
     folder : ('T1 -> 'T2 -> 'State -> 'State) -> stack1 : Stack<'T1> -> stack2 : Stack<'T2> -> state : 'State -> 'State
@@ -887,9 +827,7 @@ val iter : action : ('T -> unit) -> stack : Stack<'T> -> unit
 /// <param name="stack1">The first stack.</param>
 /// <param name="stack2">The second stack.</param>
 /// <exception cref="T:System.ArgumentException">Thrown when the stacks have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Iterate2">]
 val iter2 : action : ('T1 -> 'T2 -> unit) -> stack1 : Stack<'T1> -> stack2 : Stack<'T2> -> unit
 
@@ -907,9 +845,7 @@ val iteri : action : (int -> 'T -> unit) -> stack : Stack<'T> -> unit
 /// <param name="stack1">The first stack.</param>
 /// <param name="stack2">The second stack.</param>
 /// <exception cref="T:System.ArgumentException">Thrown when the stacks have different lengths.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "IterateIndexed2">]
 val iteri2 : action : (int -> 'T1 -> 'T2 -> unit) -> stack1 : Stack<'T1> -> stack2 : Stack<'T2> -> unit
 
@@ -920,9 +856,7 @@ val iteri2 : action : (int -> 'T1 -> 'T2 -> unit) -> stack1 : Stack<'T1> -> stac
 /// <param name="state">The initial state.</param>
 /// <param name="stack">The input stack.</param>
 /// <returns>The results and the final state.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MapFold">]
 val mapFold :
     mapping : ('State -> 'T -> struct ('Result * 'State)) ->
@@ -937,9 +871,7 @@ val mapFold :
 /// <param name="stack">The input stack.</param>
 /// <param name="state">The initial state.</param>
 /// <returns>The results, in the order of the elements, and the final state.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MapFoldBack">]
 val mapFoldBack :
     mapping : ('T -> 'State -> struct ('Result * 'State)) ->
@@ -962,9 +894,7 @@ val max : stack : Stack<'T> -> 'T when 'T : comparison
 /// <param name="stack">The input stack.</param>
 /// <returns>The first element with the greatest result.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the stack is empty.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MaxBy">]
 val maxBy : projection : ('T -> 'U) -> stack : Stack<'T> -> 'T when 'U : comparison
 
@@ -983,9 +913,7 @@ val min : stack : Stack<'T> -> 'T when 'T : comparison
 /// <param name="stack">The input stack.</param>
 /// <returns>The first element with the smallest result.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the stack is empty.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "MinBy">]
 val minBy : projection : ('T -> 'U) -> stack : Stack<'T> -> 'T when 'U : comparison
 
@@ -996,9 +924,7 @@ val minBy : projection : ('T -> 'U) -> stack : Stack<'T> -> 'T when 'U : compari
 /// <param name="stack">The input stack.</param>
 /// <returns>The combined value.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the stack is empty.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Reduce">]
 val reduce : reduction : ('T -> 'T -> 'T) -> stack : Stack<'T> -> 'T
 
@@ -1009,9 +935,7 @@ val reduce : reduction : ('T -> 'T -> 'T) -> stack : Stack<'T> -> 'T
 /// <param name="stack">The input stack.</param>
 /// <returns>The combined value.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the stack is empty.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "ReduceBack">]
 val reduceBack : reduction : ('T -> 'T -> 'T) -> stack : Stack<'T> -> 'T
 
@@ -1022,9 +946,7 @@ val reduceBack : reduction : ('T -> 'T -> 'T) -> stack : Stack<'T> -> 'T
 /// <param name="state">The initial state.</param>
 /// <param name="stack">The input stack.</param>
 /// <returns>The states; one more than the elements.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Scan">]
 val scan : folder : ('State -> 'T -> 'State) -> state : 'State -> stack : Stack<'T> -> Stack<'State>
 
@@ -1035,9 +957,7 @@ val scan : folder : ('State -> 'T -> 'State) -> state : 'State -> stack : Stack<
 /// <param name="stack">The input stack.</param>
 /// <param name="state">The initial state.</param>
 /// <returns>The states; one more than the elements.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "ScanBack">]
 val scanBack : folder : ('T -> 'State -> 'State) -> stack : Stack<'T> -> state : 'State -> Stack<'State>
 
@@ -1054,9 +974,7 @@ val inline sum : stack : Stack< ^T > -> ^T when ^T : (static member (+) : ^T * ^
 /// <param name="projection">The function to transform the elements.</param>
 /// <param name="stack">The input stack.</param>
 /// <returns>The sum of the results; zero for an empty stack.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "SumBy">]
 val inline sumBy :
     projection : ('T -> ^U) -> stack : Stack<'T> -> ^U
@@ -1077,9 +995,7 @@ val countBy : projection : ('T -> 'Key) -> stack : Stack<'T> -> Stack<struct ('K
 /// </summary>
 /// <param name="stack">The input stack.</param>
 /// <returns>The first occurrence of each element, in their order.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "Distinct">]
 val distinct : stack : Stack<'T> -> Stack<'T> when 'T : equality
 
@@ -1089,9 +1005,7 @@ val distinct : stack : Stack<'T> -> Stack<'T> when 'T : equality
 /// <param name="projection">The function that returns the key of an element.</param>
 /// <param name="stack">The input stack.</param>
 /// <returns>The first element of each key, in their order.</returns>
-/// <remarks>
-/// O(n). The keys compare in F# structural equality.
-/// </remarks>
+/// <remarks>O(n). The keys compare in F# structural equality.</remarks>
 [<CompiledName "DistinctBy">]
 val distinctBy : projection : ('T -> 'Key) -> stack : Stack<'T> -> Stack<'T> when 'Key : equality
 
@@ -1127,18 +1041,17 @@ val partition : predicate : ('T -> bool) -> stack : Stack<'T> -> struct (Stack<'
 /// <summary>
 /// Splits the elements by the choice that a function returns for them.
 /// </summary>
-/// <param name="partitioner">The function that returns <c>Choice1Of2</c> or <c>Choice2Of2</c> for an element.</param>
+/// <param name="partitioner">
+/// The function that returns <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice1Of2"/> or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice2Of2"/> for an element.
+/// </param>
 /// <param name="stack">The input stack.</param>
 /// <returns>The values of the first choices and of the second choices, both in the order of the elements.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "PartitionWith">]
 val partitionWith : partitioner : ('T -> Choice<'T1, 'T2>) -> stack : Stack<'T> -> struct (Stack<'T1> * Stack<'T2>)
 
-/// <summary>
-/// Returns the stack without its first elements.
-/// </summary>
+/// <summary>Returns the stack without its first elements.</summary>
 /// <param name="count">The number of elements to skip; a negative count skips nothing.</param>
 /// <param name="stack">The input stack.</param>
 /// <returns>The remaining elements.</returns>
@@ -1149,9 +1062,7 @@ val partitionWith : partitioner : ('T -> Choice<'T1, 'T2>) -> stack : Stack<'T> 
 [<CompiledName "Skip">]
 val skip : count : int -> stack : Stack<'T> -> Stack<'T>
 
-/// <summary>
-/// Returns the stack without its last elements.
-/// </summary>
+/// <summary>Returns the stack without its last elements.</summary>
 /// <param name="count">The number of elements to skip; a negative count skips nothing.</param>
 /// <param name="stack">The input stack.</param>
 /// <returns>The remaining elements.</returns>
@@ -1175,9 +1086,7 @@ val skipLast : count : int -> stack : Stack<'T> -> Stack<'T>
 [<CompiledName "SkipWhile">]
 val skipWhile : predicate : ('T -> bool) -> stack : Stack<'T> -> Stack<'T>
 
-/// <summary>
-/// Splits the stack at an index.
-/// </summary>
+/// <summary>Splits the stack at an index.</summary>
 /// <param name="index">The index of the first element of the second part.</param>
 /// <param name="stack">The input stack.</param>
 /// <returns>The elements before the index and the elements from the index.</returns>
@@ -1197,15 +1106,11 @@ val splitAt : index : int -> stack : Stack<'T> -> struct (Stack<'T> * Stack<'T>)
 /// <param name="stack">The input stack.</param>
 /// <returns>The parts; the first ones are one element longer when the length does not divide evenly.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when <paramref name="count"/> is not positive.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "SplitInto">]
 val splitInto : count : int -> stack : Stack<'T> -> Stack<Stack<'T>>
 
-/// <summary>
-/// Returns the first elements of the stack.
-/// </summary>
+/// <summary>Returns the first elements of the stack.</summary>
 /// <param name="count">The number of elements to take.</param>
 /// <param name="stack">The input stack.</param>
 /// <returns>The first elements.</returns>
@@ -1217,9 +1122,7 @@ val splitInto : count : int -> stack : Stack<'T> -> Stack<Stack<'T>>
 [<CompiledName "Take">]
 val take : count : int -> stack : Stack<'T> -> Stack<'T>
 
-/// <summary>
-/// Returns the last elements of the stack.
-/// </summary>
+/// <summary>Returns the last elements of the stack.</summary>
 /// <param name="count">The number of elements to take.</param>
 /// <param name="stack">The input stack.</param>
 /// <returns>The last elements.</returns>
@@ -1244,9 +1147,7 @@ val takeLast : count : int -> stack : Stack<'T> -> Stack<'T>
 [<CompiledName "TakeWhile">]
 val takeWhile : predicate : ('T -> bool) -> stack : Stack<'T> -> Stack<'T>
 
-/// <summary>
-/// Returns at most a given number of first elements.
-/// </summary>
+/// <summary>Returns at most a given number of first elements.</summary>
 /// <param name="count">The maximum number of elements; a count that is not positive returns an empty stack.</param>
 /// <param name="stack">The input stack.</param>
 /// <returns>The first elements.</returns>
@@ -1258,9 +1159,7 @@ val truncate : count : int -> stack : Stack<'T> -> Stack<'T>
 
 // ---- Sorting ----
 
-/// <summary>
-/// Sorts the elements in the order of F# generic comparison.
-/// </summary>
+/// <summary>Sorts the elements in the order of F# generic comparison.</summary>
 /// <param name="stack">The input stack.</param>
 /// <returns>The sorted stack, with the smallest element on top.</returns>
 /// <exception cref="T:System.InvalidOperationException">
@@ -1315,9 +1214,7 @@ val sortByDescending : projection : ('T -> 'Key) -> stack : Stack<'T> -> Stack<'
 [<CompiledName "SortDescending">]
 val sortDescending : stack : Stack<'T> -> Stack<'T> when 'T : comparison
 
-/// <summary>
-/// Sorts the elements with a comparison function.
-/// </summary>
+/// <summary>Sorts the elements with a comparison function.</summary>
 /// <param name="comparer">The function that compares two elements.</param>
 /// <param name="stack">The input stack.</param>
 /// <returns>The sorted stack.</returns>
@@ -1331,9 +1228,7 @@ val sortDescending : stack : Stack<'T> -> Stack<'T> when 'T : comparison
 [<CompiledName "SortWith">]
 val sortWith : comparer : ('T -> 'T -> int) -> stack : Stack<'T> -> Stack<'T>
 
-/// <summary>
-/// Sorts the elements with a comparer.
-/// </summary>
+/// <summary>Sorts the elements with a comparer.</summary>
 /// <param name="comparer">The comparer.</param>
 /// <param name="stack">The input stack.</param>
 /// <returns>The sorted stack.</returns>
@@ -1346,15 +1241,11 @@ val sortWithComparer : comparer : IComparer<'T> -> stack : Stack<'T> -> Stack<'T
 
 // ---- Random ----
 
-/// <summary>
-/// Returns a random element, chosen with <see cref="P:System.Random.Shared"/>.
-/// </summary>
+/// <summary>Returns a random element, chosen with <see cref="P:System.Random.Shared"/>.</summary>
 /// <param name="source">The input stack.</param>
 /// <returns>A random element.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the stack is empty.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "RandomChoice">]
 val randomChoice : source : Stack<'T> -> 'T
 
@@ -1366,9 +1257,7 @@ val randomChoice : source : Stack<'T> -> 'T
 /// <returns>A random element.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the stack is empty.</exception>
 /// <exception cref="T:System.ArgumentOutOfRangeException">Thrown when the randomizer returns a number outside [0, 1).</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "RandomChoiceBy">]
 val randomChoiceBy : randomizer : (unit -> float) -> source : Stack<'T> -> 'T
 
@@ -1380,9 +1269,7 @@ val randomChoiceBy : randomizer : (unit -> float) -> source : Stack<'T> -> 'T
 /// <returns>A random element.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="random"/> is <see langword="null"/>.</exception>
 /// <exception cref="T:System.ArgumentException">Thrown when the stack is empty.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "RandomChoiceWith">]
 val randomChoiceWith : random : Random -> source : Stack<'T> -> 'T
 
@@ -1393,9 +1280,7 @@ val randomChoiceWith : random : Random -> source : Stack<'T> -> 'T
 /// <param name="source">The input stack.</param>
 /// <returns>The chosen elements.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the count is negative, or positive for an empty stack.</exception>
-/// <remarks>
-/// O(n + count).
-/// </remarks>
+/// <remarks>O(n + count).</remarks>
 [<CompiledName "RandomChoices">]
 val randomChoices : count : int -> source : Stack<'T> -> Stack<'T>
 
@@ -1408,9 +1293,7 @@ val randomChoices : count : int -> source : Stack<'T> -> Stack<'T>
 /// <returns>The chosen elements.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the count is negative, or positive for an empty stack.</exception>
 /// <exception cref="T:System.ArgumentOutOfRangeException">Thrown when the randomizer returns a number outside [0, 1).</exception>
-/// <remarks>
-/// O(n + count).
-/// </remarks>
+/// <remarks>O(n + count).</remarks>
 [<CompiledName "RandomChoicesBy">]
 val randomChoicesBy : randomizer : (unit -> float) -> count : int -> source : Stack<'T> -> Stack<'T>
 
@@ -1423,22 +1306,16 @@ val randomChoicesBy : randomizer : (unit -> float) -> count : int -> source : St
 /// <returns>The chosen elements.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="random"/> is <see langword="null"/>.</exception>
 /// <exception cref="T:System.ArgumentException">Thrown when the count is negative, or positive for an empty stack.</exception>
-/// <remarks>
-/// O(n + count).
-/// </remarks>
+/// <remarks>O(n + count).</remarks>
 [<CompiledName "RandomChoicesWith">]
 val randomChoicesWith : random : Random -> count : int -> source : Stack<'T> -> Stack<'T>
 
-/// <summary>
-/// Returns random elements at distinct indices, chosen with <see cref="P:System.Random.Shared"/>.
-/// </summary>
+/// <summary>Returns random elements at distinct indices, chosen with <see cref="P:System.Random.Shared"/>.</summary>
 /// <param name="count">The number of elements to choose.</param>
 /// <param name="source">The input stack.</param>
 /// <returns>The chosen elements.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the count is negative or exceeds the length.</exception>
-/// <remarks>
-/// O(n + count).
-/// </remarks>
+/// <remarks>O(n + count).</remarks>
 [<CompiledName "RandomSample">]
 val randomSample : count : int -> source : Stack<'T> -> Stack<'T>
 
@@ -1451,9 +1328,7 @@ val randomSample : count : int -> source : Stack<'T> -> Stack<'T>
 /// <returns>The chosen elements.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the count is negative or exceeds the length.</exception>
 /// <exception cref="T:System.ArgumentOutOfRangeException">Thrown when the randomizer returns a number outside [0, 1).</exception>
-/// <remarks>
-/// O(n + count).
-/// </remarks>
+/// <remarks>O(n + count).</remarks>
 [<CompiledName "RandomSampleBy">]
 val randomSampleBy : randomizer : (unit -> float) -> count : int -> source : Stack<'T> -> Stack<'T>
 
@@ -1466,20 +1341,14 @@ val randomSampleBy : randomizer : (unit -> float) -> count : int -> source : Sta
 /// <returns>The chosen elements.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="random"/> is <see langword="null"/>.</exception>
 /// <exception cref="T:System.ArgumentException">Thrown when the count is negative or exceeds the length.</exception>
-/// <remarks>
-/// O(n + count).
-/// </remarks>
+/// <remarks>O(n + count).</remarks>
 [<CompiledName "RandomSampleWith">]
 val randomSampleWith : random : Random -> count : int -> source : Stack<'T> -> Stack<'T>
 
-/// <summary>
-/// Returns the elements in a random order, chosen with <see cref="P:System.Random.Shared"/>.
-/// </summary>
+/// <summary>Returns the elements in a random order, chosen with <see cref="P:System.Random.Shared"/>.</summary>
 /// <param name="source">The input stack.</param>
 /// <returns>The shuffled stack.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "RandomShuffle">]
 val randomShuffle : source : Stack<'T> -> Stack<'T>
 
@@ -1490,9 +1359,7 @@ val randomShuffle : source : Stack<'T> -> Stack<'T>
 /// <param name="source">The input stack.</param>
 /// <returns>The shuffled stack.</returns>
 /// <exception cref="T:System.ArgumentOutOfRangeException">Thrown when the randomizer returns a number outside [0, 1).</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "RandomShuffleBy">]
 val randomShuffleBy : randomizer : (unit -> float) -> source : Stack<'T> -> Stack<'T>
 
@@ -1503,9 +1370,7 @@ val randomShuffleBy : randomizer : (unit -> float) -> source : Stack<'T> -> Stac
 /// <param name="source">The input stack.</param>
 /// <returns>The shuffled stack.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="random"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "RandomShuffleWith">]
 val randomShuffleWith : random : Random -> source : Stack<'T> -> Stack<'T>
 
@@ -1516,15 +1381,11 @@ val randomShuffleWith : random : Random -> source : Stack<'T> -> Stack<'T>
 /// </summary>
 /// <param name="stack">The input stack.</param>
 /// <returns>A copy of the elements.</returns>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "ToArray">]
 val toArray : stack : Stack<'T> -> 'T array
 
-/// <summary>
-/// Returns a list of the elements, from the top to the bottom.
-/// </summary>
+/// <summary>Returns a list of the elements, from the top to the bottom.</summary>
 /// <param name="stack">The input stack.</param>
 /// <returns>The list of the elements.</returns>
 /// <remarks>
@@ -1539,8 +1400,6 @@ val toList : stack : Stack<'T> -> 'T list
 /// </summary>
 /// <param name="stack">The input stack.</param>
 /// <returns>The sequence of the elements.</returns>
-/// <remarks>
-/// O(1).
-/// </remarks>
+/// <remarks>O(1).</remarks>
 [<CompiledName "ToSeq">]
 val toSeq : stack : Stack<'T> -> seq<'T>

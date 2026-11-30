@@ -4,7 +4,7 @@
 /// <remarks>
 /// <see cref="M:System.Collections.Immutable.ImmutableStack.CreateRange``1(System.Collections.Generic.IEnumerable{``0})"/>
 /// pushes the elements in order and leaves the last element on top. The stack modules keep the first element on top
-/// instead, so that a stack enumerates its elements in the order in which it was created (ADR 0001, D5). The module serves
+/// instead, so that a stack enumerates its elements in the order in which it was created. The module serves
 /// the stack modules, their <c>Tuple</c> counterparts and the computation expression, so that they build their stacks with
 /// one implementation.
 /// </remarks>
