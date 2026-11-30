@@ -152,8 +152,8 @@ type ChosenBuffer<'T> (bound : int, pool : ArrayPool<'T>) =
 /// <returns>The indexed list, and the value that <paramref name="fill"/> returned.</returns>
 /// <remarks>
 /// <para>
-/// The array is rented from the pool for <see cref="F:FSharp.Collections.Immutable.Buffers.PooledFrom"/> to
-/// <see cref="F:FSharp.Collections.Immutable.Buffers.PooledUpTo"/> elements. It goes back to the pool, cleared as far as
+/// The array is rented from the pool for <see cref="P:FSharp.Collections.Immutable.Buffers.PooledFrom"/> to
+/// <see cref="P:FSharp.Collections.Immutable.Buffers.PooledUpTo"/> elements. It goes back to the pool, cleared as far as
 /// it was written when it holds references, also when <paramref name="fill"/> throws.
 /// </para>
 /// <para>
