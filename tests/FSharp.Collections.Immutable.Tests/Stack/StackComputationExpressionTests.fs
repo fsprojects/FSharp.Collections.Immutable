@@ -214,6 +214,7 @@ type StackComputationExpressionTests () =
 
     /// The places of yield! of another body, as the rows of their test.
     static member Bodies = bodies.Keys
+
     /// The shapes of the null inputs of yield!, as the rows of their test.
     static member NullYields = nullYields.Keys
 
@@ -242,7 +243,11 @@ type StackComputationExpressionTests () =
     [<TestMethod>]
     member _.``what yield! gets holds the elements that were added before`` () =
         let counts = ResizeArray<int>()
-        let probe (collected : ResizeArray<int>) = counts.Add collected.Count
+        let targets = ResizeArray<ResizeArray<int>>()
+
+        let probe (collected : ResizeArray<int>) =
+            counts.Add collected.Count
+            targets.Add collected
 
         let result = stack {
             yield! probe
@@ -254,6 +259,8 @@ type StackComputationExpressionTests () =
         }
 
         CollectionAssert.AreEqual ([| 0; 2; 5 |], counts.ToArray (), "each part must receive what the parts before it filled")
+        Assert.AreSame (targets[0], targets[1], "the second probe must get the instance that the first one got")
+        Assert.AreSame (targets[0], targets[2], "the third probe must get the instance that the first one got")
         CollectionAssert.AreEqual ([| 1; 2; 3; 4; 5 |], Stack.toArray result, "the parts must not replace the elements")
 
     [<TestMethod>]
