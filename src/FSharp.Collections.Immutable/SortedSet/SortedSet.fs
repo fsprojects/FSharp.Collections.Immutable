@@ -148,11 +148,11 @@ let contains (element : 'T) (set : SortedSet<'T>) =
 
 // exists and forall loop over the struct enumerator of the sorted set for a value type, which allocates nothing. LINQ Any and
 // All allocated 152 bytes per call, a delegate and the boxed enumerator, and Seq.exists and Seq.forall 64 bytes, the boxed
-// enumerator (measured in Release; a measured faster path replaces a higher priority, D5). A set of a reference type is walked
-// through the interface instead, at the price of that boxed enumerator: the code that all reference types share needs a
-// lookup of the exact type at run time for each call of a member of the generic struct enumerator, and for strings of 100 to
-// 100 000 elements exists and forall took 0.47 to 0.57 times as long, where for integers the interface took 1.3 to 1.7 times
-// as long. Dispose returns the pooled stack of the enumerator.
+// enumerator (measured in Release). A set of a reference type is walked through the interface instead, at the price of that
+// boxed enumerator: the code that all reference types share needs a lookup of the exact type at run time for each call of a
+// member of the generic struct enumerator, and for strings of 100 to 100 000 elements exists and forall took 0.47 to 0.57
+// times as long, where for integers the interface took 1.3 to 1.7 times as long. Dispose returns the pooled stack of the
+// enumerator.
 
 [<CompiledName "Exists">]
 let exists (predicate : 'T -> bool) (set : SortedSet<'T>) =
