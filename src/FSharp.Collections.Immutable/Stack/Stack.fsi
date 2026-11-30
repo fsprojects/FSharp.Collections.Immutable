@@ -1403,3 +1403,15 @@ val toList : stack : Stack<'T> -> 'T list
 /// <remarks>O(1).</remarks>
 [<CompiledName "ToSeq">]
 val toSeq : stack : Stack<'T> -> seq<'T>
+
+// ---- Type-specific ----
+
+/// <summary>Returns the empty stack.</summary>
+/// <param name="stack">The input stack.</param>
+/// <returns>The empty stack.</returns>
+/// <remarks>
+/// O(1). The function wraps <see cref="M:System.Collections.Immutable.ImmutableStack`1.Clear"/>, which returns the empty
+/// stack of <see cref="M:FSharp.Collections.Immutable.Stack.Empty``1"/>, whatever the input is.
+/// </remarks>
+[<CompiledName "Clear">]
+val clear : stack : Stack<'T> -> Stack<'T>

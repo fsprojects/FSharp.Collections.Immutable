@@ -1068,3 +1068,10 @@ let toList (stack : Stack<'T>) =
 let toSeq (stack : Stack<'T>) =
     checkNotNull (nameof stack) stack
     stack :> seq<'T>
+
+// ---- Type-specific ----
+
+[<CompiledName "Clear">]
+let clear (stack : Stack<'T>) =
+    checkNotNull (nameof stack) stack
+    stack.Clear ()
