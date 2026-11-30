@@ -40,9 +40,7 @@ type EquatableArray<[<EqualityConditionalOn; ComparisonConditionalOn>] 'T> =
     /// <param name="items">The elements. A default array gives the empty array.</param>
     new : items : ImmutableArray<'T> -> EquatableArray<'T>
 
-    /// <summary>
-    /// Gets the elements as an <see cref="T:System.Collections.Immutable.ImmutableArray`1"/>, without a copy.
-    /// </summary>
+    /// <summary>Gets the elements as an <see cref="T:System.Collections.Immutable.ImmutableArray`1"/>, without a copy.</summary>
     /// <remarks>
     /// The value is never a default array. For the default value of this type, it is
     /// <see cref="F:System.Collections.Immutable.ImmutableArray`1.Empty"/>.
@@ -159,9 +157,7 @@ type EquatableArray<[<EqualityConditionalOn; ComparisonConditionalOn>] 'T> =
     interface IReadOnlyList<'T>
     interface IList<'T>
 
-/// <summary>
-/// Creates <see cref="T:FSharp.Collections.Immutable.EquatableArray`1"/> values for C# collection expressions.
-/// </summary>
+/// <summary>Creates <see cref="T:FSharp.Collections.Immutable.EquatableArray`1"/> values for C# collection expressions.</summary>
 /// <remarks>
 /// The class has exactly one method. Collection expressions require one such method on a non-generic builder type, so do
 /// not add a second <see cref="M:FSharp.Collections.Immutable.EquatableArray.Create``1(System.ReadOnlySpan{``0})"/>.
