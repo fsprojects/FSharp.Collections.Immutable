@@ -82,8 +82,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * The `FSharp.Collections.Immutable.Option.HashSet`, `FSharp.Collections.Immutable.Tuple.HashSet`,
   `FSharp.Collections.Immutable.Option.ISet` and `FSharp.Collections.Immutable.Tuple.ISet` modules repeat `choose` and
   `tryGetValue` with options, and `partition` and `partitionWith` with reference tuples.
-* `hashSet { }` builds a hash set, and `HashSetCE` created with an equality comparer builds hash sets that compare with it;
-  a `null` comparer throws `ArgumentNullException`.
+* `hashSet { }` builds a hash set, and `HashSetCE` created with an equality comparer builds hash sets that compare with
+  it; a `null` comparer throws `ArgumentNullException`. Its `yield!` and `for` take spans and memories too.
 
 ### Changed
 
