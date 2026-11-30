@@ -208,7 +208,7 @@ type FrozenSetTests () =
     static let algebra : Map<string, struct ((FrozenSet<string> -> FrozenSet<string> -> FrozenSet<string>) * string array)> =
         Map.ofArray [|
             nameof FrozenSet.difference, struct (FrozenSet.difference, [| "Banana"; "cherry" |])
-            // Intersect keeps the elements of the second set (ADR 0001, D14)
+            // Intersect keeps the elements of the second set
             nameof FrozenSet.intersect, struct (FrozenSet.intersect, [| "APPLE" |])
             nameof FrozenSet.symmetricDifference, struct (FrozenSet.symmetricDifference, [| "Banana"; "cherry"; "date" |])
             nameof FrozenSet.union, struct (FrozenSet.union, [| "Banana"; "apple"; "cherry"; "date" |])
@@ -300,7 +300,7 @@ type FrozenSetTests () =
     /// </summary>
     /// <remarks>
     /// A default flat list converts to a sequence without a check and fails when the sequence is enumerated, so the other
-    /// inputs are valid and the function would enumerate the sequence (ADR 0001, D6).
+    /// inputs are valid and the function would enumerate the sequence.
     /// </remarks>
     static let sequenceRejections : Map<string, struct (string * (unit -> unit))> =
         let ints = FrozenSet.forComparer (EqualityComparer<int>.Default :> IEqualityComparer<int>)
@@ -357,9 +357,7 @@ type FrozenSetTests () =
             "reference comparer", struct (HashIdentity.Reference, false)
         |]
 
-    /// <summary>
-    /// The relations of a frozen set with a sequence, by name.
-    /// </summary>
+    /// <summary>The relations of a frozen set with a sequence, by name.</summary>
     /// <remarks>
     /// The strings tell the comparers apart: when the first frozen set compares by reference, each relation answers
     /// differently for the sequence that the default comparer converts, which keeps one of "a1" and "a2", than for the
@@ -668,8 +666,7 @@ type FrozenSetTests () =
     [<TestMethod>]
     member _.``isProperSuperset counts the elements that the comparer of the first set finds equal once`` () =
         // The second set tells "apple" and "APPLE" apart; for the first set they are one element, and it holds "Banana"
-        // besides. FrozenSet answers with set semantics already, as the documentation of IsProperSupersetOf says (ADR 0001,
-        // D14)
+        // besides. FrozenSet answers with set semantics already, as the documentation of IsProperSupersetOf says
         Assert.IsTrue (
             FrozenSet.isProperSuperset (caseless.ofArray [| "apple"; "Banana" |]) (FrozenSet.ofArray [| "apple"; "APPLE" |]),
             "FrozenSet.isProperSuperset must count the elements that the comparer of the first set finds equal once"
@@ -823,7 +820,7 @@ type FrozenSetTests () =
             "CustomComparerFrozenSet.ofSeq of a frozen set with the comparer must not copy it"
         )
 
-    // ToFrozenSet returns a frozen set whose comparer Equals the comparer, not only the same instance (ADR 0001, D14)
+    // ToFrozenSet returns a frozen set whose comparer Equals the comparer, not only the same instance
     [<TestMethod>]
     member _.``the struct returns a frozen set whose comparer equals its comparer`` () =
         let first : IEqualityComparer<string> = StringComparer.Create (CultureInfo.InvariantCulture, true)
@@ -950,7 +947,7 @@ type FrozenSetTests () =
             "FrozenSet.intersectMany must take the frozen sets of a flat list"
         )
 
-    // forComparer calls the constructor of the struct, which checks the comparer, so both name its parameter (D12)
+    // forComparer calls the constructor of the struct, which checks the comparer, so both name its parameter
     [<TestMethod>]
     member _.``forComparer rejects a null comparer`` () =
         let ex =
@@ -989,7 +986,7 @@ type FrozenSetTests () =
 
 #if NET10_0_OR_GREATER
 /// <summary>
-/// The alternate lookups of <c>FrozenSet</c>, which exist on <c>net10.0</c> only (ADR 0001, D11).
+/// The alternate lookups of <c>FrozenSet</c>, which exist on <c>net10.0</c> only.
 /// </summary>
 /// <remarks>
 /// The frozen sets of 64-bit integers whose comparer also compares 32-bit integers are rows of their sizes: the BCL scans

@@ -63,7 +63,7 @@ let transform : SetTransformOps<FrozenSet<int>> = {
 }
 
 /// The functions of the creation facet; the struct of `forComparer` compares with `SetInputs.SameRemainder`. A frozen set
-/// has no mutation facet: it is built once (ADR 0001, D1).
+/// has no mutation facet: it is built once.
 let creation : SetCreationOps<FrozenSet<int>> =
     let custom = FrozenSet.forComparer SetInputs.SameRemainder
 
