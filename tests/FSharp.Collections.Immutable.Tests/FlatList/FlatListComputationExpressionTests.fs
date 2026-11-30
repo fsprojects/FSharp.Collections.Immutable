@@ -22,6 +22,169 @@ type FlatListComputationExpressionTests () =
         | ExprShape.ShapeLambda (_, body) -> loopSources body
         | ExprShape.ShapeCombination (_, arguments) -> List.collect loopSources arguments
 
+    /// The sources of yield! and for that the compiler does not see as a sequence, an array or a flat list, by the construct and
+    /// the shape of the source, with the elements that the expression adds. The rows of the test are the names: a function
+    /// has no readable name in a row.
+    static let sources : Map<string, struct (int array * (unit -> FlatList<int>))> =
+        let array = [| 1; 2; 3; 4; 5 |]
+
+        Map.ofArray [|
+            "yield! of a span", struct ([| 2; 3 |], (fun () -> flatList { yield! array.AsSpan (1, 2) }))
+            "yield! of a read-only span", struct ([| 2; 3; 4 |], (fun () -> flatList { yield! ReadOnlySpan<int>(array, 1, 3) }))
+            "yield! of a memory", struct ([| 3; 4 |], (fun () -> flatList { yield! array.AsMemory (2, 2) }))
+            "yield! of a read-only memory",
+            struct ([| 1; 2; 3 |], (fun () -> flatList { yield! ReadOnlyMemory<int>(array, 0, 3) }))
+            "yield! of an empty span", struct ([||], (fun () -> flatList { yield! Span<int>.Empty }))
+            "yield! of an empty read-only span", struct ([||], (fun () -> flatList { yield! ReadOnlySpan<int>.Empty }))
+            "yield! of an empty memory", struct ([||], (fun () -> flatList { yield! Memory<int>.Empty }))
+            "yield! of an empty read-only memory", struct ([||], (fun () -> flatList { yield! ReadOnlyMemory<int>.Empty }))
+            "for over a span",
+            struct ([| 20; 30 |],
+                    (fun () -> flatList {
+                        for item in array.AsSpan (1, 2) do
+                            yield item * 10
+                    }))
+            "for over a read-only span",
+            struct ([| 10; 20; 30 |],
+                    (fun () -> flatList {
+                        for item in ReadOnlySpan<int>(array, 0, 3) do
+                            yield item * 10
+                    }))
+            "for over a memory",
+            struct ([| 20; 30; 40 |],
+                    (fun () -> flatList {
+                        for item in array.AsMemory (1, 3) do
+                            yield item * 10
+                    }))
+            "for over a read-only memory",
+            struct ([| 40; 50 |],
+                    (fun () -> flatList {
+                        for item in ReadOnlyMemory<int>(array, 3, 2) do
+                            yield item * 10
+                    }))
+            "for over an empty span",
+            struct ([||],
+                    (fun () -> flatList {
+                        for item in Span<int>.Empty do
+                            yield item
+                    }))
+            "for over an empty memory",
+            struct ([||],
+                    (fun () -> flatList {
+                        for item in Memory<int>.Empty do
+                            yield item
+                    }))
+            "yield! of memories between other elements",
+            struct ([| 0; 2; 3; 9; 1; 4; 8 |],
+                    (fun () ->
+                        let memory = ReadOnlyMemory<int> array
+
+                        flatList {
+                            yield 0
+                            yield! memory.Slice (1, 2)
+                            yield 9
+                            yield! [| 1; 4 |].AsMemory()
+                            yield 8
+                        }
+                    ))
+            "yield! of spans between other elements",
+            struct ([| 0; 2; 3; 9 |],
+                    (fun () -> flatList {
+                        yield 0
+                        yield! array.AsSpan (1, 2)
+                        yield 9
+                    }))
+        |]
+
+    /// The expressions that add the body of another expression, by the place of yield!, with the elements of the result. A
+    /// body is a function of what the expression collects in: it adds its elements to the ones that are there already.
+    static let bodies : Map<string, struct (int array * (unit -> FlatList<int>))> =
+        let ce = FlatListCE ()
+        let body = ce.YieldFrom [| 10; 11 |]
+
+        Map.ofArray [|
+            "alone", struct ([| 10; 11 |], (fun () -> flatList { yield! body }))
+            "between two elements",
+            struct ([| 1; 10; 11; 2 |],
+                    (fun () -> flatList {
+                        yield 1
+                        yield! body
+                        yield 2
+                    }))
+            "after an array and a sequence",
+            struct ([| 1; 2; 3; 10; 11 |],
+                    (fun () -> flatList {
+                        yield! [| 1; 2 |]
+                        yield! Seq.singleton 3
+                        yield! body
+                    }))
+            "in a loop",
+            struct ([| 0; 10; 11; 1; 10; 11 |],
+                    (fun () -> flatList {
+                        for item in 0..1 do
+                            yield item
+                            yield! body
+                    }))
+            "in the branch of a condition",
+            struct ([| 5; 10; 11 |],
+                    (fun () -> flatList {
+                        yield 5
+
+                        if true then
+                            yield! body
+                    }))
+            "in try with, before another element",
+            struct ([| 1; 10; 11; 2 |],
+                    (fun () -> flatList {
+                        yield 1
+
+                        try
+                            yield! body
+                        with _ ->
+                            yield -1
+
+                        yield 2
+                    }))
+        |]
+
+    /// The sources that are not a sequence for the compiler, as the rows of their test.
+    static member Sources = sources.Keys
+
+    /// The places of yield! of another body, as the rows of their test.
+    static member Bodies = bodies.Keys
+
+    [<TestMethod; DynamicData(nameof FlatListComputationExpressionTests.Sources)>]
+    member _.``yield! and for take spans and memories`` (name : string) =
+        let struct (expected, expression) = sources[name]
+
+        CollectionAssert.AreEqual (expected, FlatList.toArray (expression ()), $"flatList must add the elements with %s{name}")
+
+    [<TestMethod; DynamicData(nameof FlatListComputationExpressionTests.Bodies)>]
+    member _.``yield! of another body adds to the elements that the expression has`` (place : string) =
+        let struct (expected, expression) = bodies[place]
+
+        CollectionAssert.AreEqual (
+            expected,
+            FlatList.toArray (expression ()),
+            $"yield! of another body %s{place} must keep the elements of the expression"
+        )
+
+    [<TestMethod>]
+    member _.``what yield! gets holds the elements that were added before`` () =
+        let counts = ResizeArray<int>()
+        let probe (collected : FlatList<int>.Builder) = counts.Add collected.Count
+
+        let result = flatList {
+            yield! probe
+            yield 1
+            yield 2
+            yield! probe
+            yield! [| 3; 4; 5 |]
+            yield! probe
+        }
+
+        CollectionAssert.AreEqual ([| 0; 2; 5 |], counts.ToArray (), "each part must receive what the parts before it filled")
+        CollectionAssert.AreEqual ([| 1; 2; 3; 4; 5 |], FlatList.toArray result, "the parts must not replace the elements")
 
     [<TestMethod>]
     member _.``an expression without elements is empty`` () =
@@ -236,6 +399,10 @@ type FlatListComputationExpressionTests () =
         let listSource = [ 1; 2; 3 ]
         let sequenceSource = Seq.map id arraySource
         let rows = FlatList.ofArray [| flatListSource |]
+        let memorySource = arraySource.AsMemory ()
+        let readOnlyMemorySource = ReadOnlyMemory<int> arraySource
+        let segmentSource = ArraySegment<int> arraySource
+        let stringSource = "abc"
 
         Assert.AreEqual<Type list>(
             [ typeof<FlatList<int>> ],
@@ -308,6 +475,55 @@ type FlatListComputationExpressionTests () =
                     }
                 @>,
             "for must take the flat lists of a flat list as flat lists, the outer loop first"
+        )
+
+        Assert.AreEqual<Type list>(
+            [ typeof<Memory<int>> ],
+            loopSources
+                <@
+                    flatList {
+                        for item in memorySource do
+                            yield item
+                    }
+                @>,
+            "for must take a memory as a memory"
+        )
+
+        Assert.AreEqual<Type list>(
+            [ typeof<ReadOnlyMemory<int>> ],
+            loopSources
+                <@
+                    flatList {
+                        for item in readOnlyMemorySource do
+                            yield item
+                    }
+                @>,
+            "for must take a read-only memory as a read-only memory"
+        )
+
+        // An array segment and a string convert implicitly to a span, but they are sequences, which need no conversion
+        Assert.AreEqual<Type list>(
+            [ typeof<seq<int>> ],
+            loopSources
+                <@
+                    flatList {
+                        for item in segmentSource do
+                            yield item
+                    }
+                @>,
+            "for must take an array segment as a sequence"
+        )
+
+        Assert.AreEqual<Type list>(
+            [ typeof<seq<char>> ],
+            loopSources
+                <@
+                    flatList {
+                        for item in stringSource do
+                            yield item
+                    }
+                @>,
+            "for must take a string as a sequence"
         )
 
     [<TestMethod>]
