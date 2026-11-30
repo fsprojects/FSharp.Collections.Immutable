@@ -2104,9 +2104,7 @@ val toArray : array : FlatList<'T> -> 'T array
 [<CompiledName "ToList">]
 val toList : array : FlatList<'T> -> 'T list
 
-/// <summary>
-/// Returns the flat list as a sequence.
-/// </summary>
+/// <summary>Returns the flat list as a sequence.</summary>
 /// <param name="array">The input flat list.</param>
 /// <returns>The sequence of the elements.</returns>
 /// <remarks>
