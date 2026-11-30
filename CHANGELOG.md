@@ -76,13 +76,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a sequence throws `ArgumentNullException` that names the parameter for a `null` sequence and for a default `FlatList`
   given as a sequence, which the BCL would reject with `InvalidOperationException` while it enumerates it; the `IQueue`
   module and the `queue { }` expression do the same.
-* The `IQueue` module has the functions of `Queue` for `IImmutableQueue<'T>`, without the creation functions, plus
-  `clear`. Its functions keep the implementation of the input queue where the result has the element type of the input,
-  and return a `Queue` otherwise. `append` enqueues the second queue into the first one, so its result keeps the
-  implementation of the first queue, also when that queue is empty.
+* The `IQueue` module has the functions of `Queue` for `IImmutableQueue<'T>`, without the creation functions. Its
+  functions keep the implementation of the input queue where the result has the element type of the input, and return a
+  `Queue` otherwise. `append` enqueues the second queue into the first one, so its result keeps the implementation of
+  the first queue, also when that queue is empty.
 * The `FSharp.Collections.Immutable.Option` and `FSharp.Collections.Immutable.Tuple` namespaces have `Queue` and `IQueue`
   modules that repeat the functions that use value options or struct tuples with options and reference tuples.
-* `queue { }` builds a queue.
+* `queue { }` builds a queue. Its `yield!` and `for` take spans and memories too.
 
 ### Changed
 
@@ -192,7 +192,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * The `IndexedSeq` module and the `IIndexedSeq<'T>` abbreviation of `IReadOnlyList<'T>`: use `IReadOnlyList<'T>`, whose
   `Count` and indexer replace `IndexedSeq.length` and `IndexedSeq.item`. `IndexedSeq.check` needs no replacement, because
   every function of the list modules throws `ArgumentNullException` for a `null` list.
-* `Queue.clear`: use `Queue.empty`, or `IQueue.clear` to keep the implementation of an interface value.
 
 ## [2.0.0-alpha.1] - 2026-11-18
 
