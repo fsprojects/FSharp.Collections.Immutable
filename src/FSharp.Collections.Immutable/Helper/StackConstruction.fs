@@ -24,14 +24,14 @@ open System.Collections.Immutable
 /// <remarks>
 /// O(m), where m is the length of the array. The result shares the nodes of the stack and keeps its implementation.
 /// </remarks>
-let inline pushArray (items : 'T array) (stack : ^Stack) : ^Stack when ^Stack : (member Push : 'T -> ^Stack) =
+let inline pushArray (items : 'T array) (stack : 'Stack) : 'Stack when 'Stack : (member Push : 'T -> 'Stack) =
     // The constraint serves the concrete stack and the interface with one loop: each Push returns the type it is called
     // on, so the result keeps the implementation of the stack
     let mutable result = stack
 
     // Pushing from the last element leaves the first one on top, so that the result enumerates the array in its order
     for index = items.Length - 1 downto 0 do
-        result <- (^Stack : (member Push : 'T -> ^Stack) (result, items[index]))
+        result <- result.Push items[index]
 
     result
 
