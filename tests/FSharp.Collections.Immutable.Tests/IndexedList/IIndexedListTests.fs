@@ -12,9 +12,16 @@ open Microsoft.VisualStudio.TestTools.UnitTesting
 /// whether a function keeps the implementation of its input.
 /// </summary>
 /// <remarks>
+/// <para>
 /// Every member that returns a list returns a tagged list. A tagged list that treats null values as no values, where the
 /// members of <see cref="T:System.Collections.Immutable.ImmutableList`1"/> throw, shows whether a function rejects them
 /// itself.
+/// </para>
+/// <para>
+/// <see cref="M:System.Collections.Immutable.IImmutableList`1.AddRange(System.Collections.Generic.IEnumerable{`0})"/> reads
+/// its argument twice, where the one of <see cref="T:System.Collections.Immutable.ImmutableList`1"/> reads it once, so it
+/// shows whether a function gives it a sequence that does its work again at each read.
+/// </para>
 /// </remarks>
 type TaggedList<'T> (items : ImmutableList<'T>, nullValuesAreNothing : bool) =
 
@@ -24,7 +31,14 @@ type TaggedList<'T> (items : ImmutableList<'T>, nullValuesAreNothing : bool) =
 
     interface IImmutableList<'T> with
         member _.Add value = wrap (items.Add value)
-        member _.AddRange values = wrap (items.AddRange values)
+
+        member _.AddRange values =
+            // Counts the values, to make room for them, and then reads them again
+            let added = Array.zeroCreate (Seq.length values)
+            values
+            |> Seq.iteri (fun index value -> added[index] <- value)
+            wrap (items.AddRange added)
+
         member _.Clear () = wrap (items.Clear ())
         member _.IndexOf (item, index, count, comparer) = items.IndexOf (item, index, count, comparer)
         member _.Insert (index, element) = wrap (items.Insert (index, element))
@@ -59,8 +73,33 @@ type TaggedList<'T> (items : ImmutableList<'T>, nullValuesAreNothing : bool) =
     interface IEnumerable with
         member _.GetEnumerator () = (items :> IEnumerable).GetEnumerator()
 
+/// An element that counts its comparisons.
+[<CustomEquality; CustomComparison>]
+type CountedItem = {
+    /// The value that the equality and the comparison look at.
+    Value : int
+    /// The number of the comparisons, in a cell that the elements of a list share.
+    Comparisons : int ref
+} with
+
+    override this.Equals other =
+        match other with
+        | :? CountedItem as other -> this.Value = other.Value
+        | _ -> false
+
+    override this.GetHashCode () = this.Value.GetHashCode ()
+
+    // F# generic comparison calls the non-generic interface
+    interface IComparable with
+        member this.CompareTo other =
+            match other with
+            | :? CountedItem as other ->
+                this.Comparisons.Value <- this.Comparisons.Value + 1
+                compare this.Value other.Value
+            | _ -> invalidArg (nameof other) "A counted item compares with counted items only"
+
 /// The behaviour of `IIndexedList` that the shared contracts do not cover: the implementation of the results, null
-/// inputs and the patterns.
+/// inputs, the patterns and how often the sorts compare.
 [<TestClass; IIndexedListTestCategory; PatternMatchingTestCategory>]
 type IIndexedListTests () =
 
@@ -145,6 +184,17 @@ type IIndexedListTests () =
                  let struct (_, tail) = IIndexedList.uncons list
                  tail)
             nameof IIndexedList.clear, IIndexedList.clear
+        |]
+
+    /// The sorts, by name.
+    static let sorts : Map<string, IIndexedList<CountedItem> -> IIndexedList<CountedItem>> =
+        Map.ofArray [|
+            nameof IIndexedList.sort, IIndexedList.sort
+            nameof IIndexedList.sortBy, IIndexedList.sortBy id
+            nameof IIndexedList.sortByDescending, IIndexedList.sortByDescending id
+            nameof IIndexedList.sortDescending, IIndexedList.sortDescending
+            nameof IIndexedList.sortWith, IIndexedList.sortWith compare
+            nameof IIndexedList.sortWithComparer, IIndexedList.sortWithComparer Comparer<CountedItem>.Default
         |]
 
     /// The functions that take a list, by name, with the parameter that names the null list and the function on a null
@@ -500,6 +550,9 @@ type IIndexedListTests () =
     /// The names of the functions that take a list, as the rows of their test.
     static member NullListRejections = nullListRejections.Keys
 
+    /// The names of the sorts, as the rows of their test.
+    static member Sorts = sorts.Keys
+
     /// Each implementation with the index of the first element and the count of a range: the whole list, a range inside,
     /// one that ends with the list, and one of no elements at the end.
     static member ForwardRanges =
@@ -642,6 +695,25 @@ type IIndexedListTests () =
             ListOracles.lastIndexOfRange FlatListOracles.equalIgnoringCase startIndex count "A" ListNames.Several,
             IIndexedList.lastIndexOfRangeWith StringComparer.OrdinalIgnoreCase startIndex count "A" list,
             $"IIndexedList.lastIndexOfRangeWith must search the range of %s{implementation}"
+        )
+
+    [<TestMethod; DynamicData(nameof IIndexedListTests.Sorts)>]
+    member _.``sorts compare as often for a list that reads the values of AddRange twice as for an indexed list``
+        (name : string)
+        =
+        let comparisons (create : CountedItem array -> IIndexedList<CountedItem>) =
+            let count = ref 0
+            let list = create (Array.map (fun value -> { Value = value; Comparisons = count }) Inputs.Several)
+            sorts[name] list |> ignore
+            count.Value
+
+        let once = comparisons (fun items -> IndexedList.ofArray items)
+        Assert.IsPositive (once, $"IIndexedList.%s{name} must compare the elements of an indexed list")
+
+        Assert.AreEqual<int>(
+            once,
+            comparisons (fun items -> TaggedList (ImmutableList.CreateRange items)),
+            $"IIndexedList.%s{name} must sort once, also for a list that reads the values of AddRange twice"
         )
 
     [<TestMethod>]
