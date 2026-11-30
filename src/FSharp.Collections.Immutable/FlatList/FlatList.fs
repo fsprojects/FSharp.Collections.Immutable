@@ -1007,6 +1007,11 @@ let toSeq (array : FlatList<'T>) =
 
 // ---- Type-specific ----
 
+[<CompiledName "Clear">]
+let clear (array : FlatList<'T>) =
+    checkNotDefault (nameof array) array
+    array.Clear ()
+
 [<CompiledName "IsDefault">]
 let isDefault (array : FlatList<'T>) = array.IsDefault
 

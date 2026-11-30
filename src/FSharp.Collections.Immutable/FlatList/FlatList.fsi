@@ -2053,6 +2053,16 @@ val toSeq : array : FlatList<'T> -> seq<'T>
 
 // ---- Type-specific ----
 
+/// <summary>Returns the empty flat list.</summary>
+/// <param name="array">The input flat list.</param>
+/// <returns>The empty flat list.</returns>
+/// <remarks>
+/// O(1). The function wraps <see cref="M:System.Collections.Immutable.ImmutableArray`1.Clear"/>, which returns the empty
+/// flat list of <see cref="M:FSharp.Collections.Immutable.FlatList.Empty``1"/>, whatever the input is.
+/// </remarks>
+[<CompiledName "Clear">]
+val clear : array : FlatList<'T> -> FlatList<'T>
+
 /// <summary>
 /// Returns whether the immutable array is a default value without an underlying array.
 /// </summary>

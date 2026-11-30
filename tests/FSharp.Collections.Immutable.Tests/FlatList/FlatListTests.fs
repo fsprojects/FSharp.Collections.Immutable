@@ -190,6 +190,7 @@ type FlatListTests () =
                         FlatList.binarySearchWithComparer Comparer<int>.Default 1 defaultArray
                         |> ignore
                     ))
+            struct (nameof FlatList.clear, "array", (fun () -> FlatList.clear defaultArray |> ignore))
             struct (nameof FlatList.blit, "source", (fun () -> FlatList.blit defaultArray 0 [| 0 |] 0 0))
             // Array.concat dereferences a null element array without a check; a default element is a default flat list (D6)
             struct (nameof FlatList.concat, "arrays", (fun () -> FlatList.concat [ defaultArray ] |> ignore))
@@ -638,6 +639,18 @@ type FlatListTests () =
             (fun () -> Array.create -1 7 |> ignore),
             (fun () -> FlatList.create -1 7 |> ignore),
             "FlatList.create -1 must throw as Array.create does"
+        )
+
+    [<TestMethod>]
+    member _.``clear returns the empty flat list itself`` () =
+        Assert.AreSame (
+            underlying FlatList.empty<int>,
+            underlying (FlatList.clear (FlatList.ofArray Inputs.Several)),
+            "FlatList.clear must return FlatList.empty"
+        )
+        Assert.IsTrue (
+            FlatList.isEmpty (FlatList.clear FlatList.empty<int>),
+            "FlatList.clear of an empty flat list must be empty"
         )
 
     [<TestMethod>]
