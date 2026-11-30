@@ -359,20 +359,24 @@ type QueueComputationExpressionTests () =
     [<TestMethod>]
     member _.``try finally runs the compensation`` () =
         let mutable compensated = false
+        let mutable compensatedInBody = false
 
         let built = queue {
             try
                 yield 1
+                compensatedInBody <- compensated
             finally
                 compensated <- true
         }
 
+        Assert.IsFalse (compensatedInBody, "queue must not run the compensation of try finally before the end of the body")
         Assert.IsTrue (compensated, "queue must run the compensation of try finally")
         CollectionAssert.AreEqual ([| 1 |], Queue.toArray built, "queue must keep the elements of the body of try finally")
 
     [<TestMethod>]
     member _.``use disposes the resource after the body`` () =
         let mutable disposed = false
+        let mutable disposedInBody = false
 
         let built = queue {
             use _resource = {
@@ -381,7 +385,9 @@ type QueueComputationExpressionTests () =
             }
 
             yield 1
+            disposedInBody <- disposed
         }
 
+        Assert.IsFalse (disposedInBody, "queue must not dispose the resource of use before the end of the body")
         Assert.IsTrue (disposed, "queue must dispose the resource of use")
         CollectionAssert.AreEqual ([| 1 |], Queue.toArray built, "queue must keep the elements of the body of use")

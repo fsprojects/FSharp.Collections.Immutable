@@ -650,12 +650,15 @@ type QueueTests () =
 
     [<TestMethod>]
     member _.``Cons matches the first element and the other elements`` () =
-        let rec sum (rest : Queue<int>) =
-            match rest with
-            | Queue.Cons (struct (head, tail)) -> head + sum tail
-            | _ -> 0
+        let heads =
+            mixed ()
+            |> Array.unfold (fun rest ->
+                match rest with
+                | Queue.Cons (struct (head, tail)) -> Some (head, tail)
+                | _ -> None
+            )
 
-        Assert.AreEqual<int>(Array.sum Inputs.Several, sum (mixed ()), "Queue.Cons must match every element in turn")
+        CollectionAssert.AreEqual (Inputs.Several, heads, "Queue.Cons must match every element in turn")
 
         match Queue.empty<int> with
         | Queue.Cons _ -> Assert.Fail "Queue.Cons must not match an empty queue"
@@ -770,19 +773,17 @@ type QueueTests () =
     member _.``the functions of two queues walk the common prefix before they throw, as List does`` (name : string) =
         let struct (oracle, actual) = commonPrefixWalks[name]
 
-        let walk (run : (int -> int -> unit) -> unit) =
+        let walk (run : (int -> int -> unit) -> unit) (message : string) =
             let visited = ResizeArray<struct (int * int)>()
 
-            try
-                run (fun a b -> visited.Add (struct (a, b)))
-            with :? ArgumentException ->
-                ()
+            Assert.ThrowsExactly<ArgumentException>(Action (fun () -> run (fun a b -> visited.Add (struct (a, b)))), message)
+            |> ignore
 
             visited.ToArray ()
 
         CollectionAssert.AreEqual (
-            walk oracle,
-            walk actual,
+            walk oracle $"List.%s{name} must throw for lists of different lengths",
+            walk actual $"Queue.%s{name} must throw for queues of different lengths",
             $"Queue.%s{name} must call its function for the pairs that List calls it for"
         )
 
