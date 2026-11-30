@@ -1,5 +1,5 @@
 /// The functions of the `FrozenMap` module for the contract tests.
-/// A frozen map has no incremental changes, so the module has no mutation facet (ADR 0001, D1), and it has no value
+/// A frozen map has no incremental changes, so the module has no mutation facet, and it has no value
 /// comparer and no builder, so the creation facet holds neither.
 [<RequireQualifiedAccess>]
 module FSharp.Collections.Immutable.Tests.FrozenMapOps
@@ -8,7 +8,7 @@ open System.Collections.Generic
 open FSharp.Collections.Immutable
 
 #if NET10_0_OR_GREATER
-/// An equality comparer of `int64` keys that looks them up by `int` alternates, for the alternate lookups (ADR 0001, D11).
+/// An equality comparer of `int64` keys that looks them up by `int` alternates, for the alternate lookups.
 let int64ByInt32 = {
     new IEqualityComparer<int64> with
         member _.Equals (left, right) = left = right
@@ -67,7 +67,7 @@ let transform : MapTransformOps<FrozenMap<int, string>> = {
 }
 
 /// The functions of the creation facet with the default comparer: the functions of the module and the overloads of the
-/// extension members, one shape per field (ADR 0001, D13).
+/// extension members, one shape per field.
 let creation : MapCreationOps<FrozenMap<int, string>> = {
     Name = nameof FrozenMap
     ParamName = id
@@ -101,7 +101,7 @@ let creation : MapCreationOps<FrozenMap<int, string>> = {
 let private absoluteKeys : CustomComparersFrozenMap<int, string> =
     FrozenMap.forKeyComparer HashMapOps.absoluteKeyEquality
 
-/// The functions of the creation facet through the comparer struct with a key comparer of absolute values (ADR 0001, D12):
+/// The functions of the creation facet through the comparer struct with a key comparer of absolute values:
 /// every created map finds a key by its negation.
 let customComparersCreation : MapCreationOps<FrozenMap<int, string>> = {
     Name = nameof CustomComparersFrozenMap
