@@ -37,7 +37,7 @@ type ListMembersOps<'C> = {
 /// The contract of the functions that wrap members of <see cref="T:System.Collections.Immutable.IImmutableList`1"/>: the
 /// removal and the replacement of a value, and the search in a range.
 /// <see cref="T:FSharp.Collections.Immutable.IndexedList"/> and <see cref="T:FSharp.Collections.Immutable.IIndexedList"/>
-/// have them (ADR 0001, D14).
+/// have them.
 /// </summary>
 /// <remarks>
 /// <see cref="T:FSharp.Collections.Immutable.FlatList"/> is not a list of this contract: it has no interface, and the tests

@@ -123,8 +123,7 @@ type StableSortOps<'C> = {
 /// <summary>
 /// The contract of the modules that sort stably, as <see cref="T:Microsoft.FSharp.Collections.ListModule"/> does:
 /// <see cref="T:FSharp.Collections.Immutable.IndexedList"/>,
-/// <see cref="T:FSharp.Collections.Immutable.IIndexedList"/>, <c>Queue</c>, <c>IQueue</c>, <c>Stack</c> and <c>IStack</c>
-/// (ADR 0001, D5).
+/// <see cref="T:FSharp.Collections.Immutable.IIndexedList"/>, <c>Queue</c>, <c>IQueue</c>, <c>Stack</c> and <c>IStack</c>.
 /// </summary>
 /// <remarks>
 /// The expectations come from the stable sorts of <see cref="T:Microsoft.FSharp.Collections.ListModule"/> over the

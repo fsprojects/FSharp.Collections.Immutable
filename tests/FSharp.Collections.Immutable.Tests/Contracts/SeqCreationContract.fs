@@ -48,7 +48,7 @@ type SeqCreationContract<'C> (ops : SeqCreationOps<'C>) =
         let source = Unchecked.defaultof<int array>
 
         // List.ofArray reads a null array without a check and fails with NullReferenceException, while a null input throws
-        // ArgumentNullException (ADR 0001, D6), as Array.toList does for the same conversion
+        // ArgumentNullException, as Array.toList does for the same conversion
         this.ThrowsLikeFSharpCore (
             (fun () -> Array.copy source),
             (fun () -> Array.toList source),
