@@ -1,7 +1,7 @@
 /// <summary>
 /// The creation functions of <see cref="T:FSharp.Collections.Immutable.SortedMap`2"/> that take bindings in every shape:
 /// static members of <see cref="T:System.Collections.Immutable.ImmutableSortedDictionary`2"/>, each overloaded for
-/// key/value pairs, reference tuples and struct tuples (ADR 0001, D13).
+/// key/value pairs, reference tuples and struct tuples.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -18,7 +18,7 @@
 /// replaces an earlier one, as in
 /// <see cref="M:Microsoft.FSharp.Collections.MapModule.OfSeq``2(System.Collections.Generic.IEnumerable{System.Tuple{``0,``1}})"/>,
 /// unless the default comparer of the values finds the two values equal: then the earlier binding stays, its key included,
-/// as in the builder of <see cref="T:System.Collections.Immutable.ImmutableSortedDictionary`2"/> (ADR 0001, D14).
+/// as in the builder of <see cref="T:System.Collections.Immutable.ImmutableSortedDictionary`2"/>.
 /// </para>
 /// <para>
 /// F# generic comparison needs keys with F# comparison, and a member cannot constrain the type parameters of the type that
@@ -51,79 +51,67 @@ open System.Collections.Immutable
 // The extended type repeats the constraint of the BCL type (FS0957)
 type ImmutableSortedDictionary<'Key, 'Value when 'Key : not null> with
 
-    /// <summary>
-    /// Creates a sorted map from an array of key/value pairs.
-    /// </summary>
+    /// <summary>Creates a sorted map from an array of key/value pairs.</summary>
     /// <param name="elements">The input array of key/value pairs.</param>
     /// <returns>The sorted map of the bindings, which orders its keys with F# generic comparison.</returns>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/>.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the default comparer of the values finds the
-    /// two values equal: then the earlier binding stays, its key included (ADR 0001, D14).
+    /// two values equal: then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfArray">]
     static member ofArray<'K, 'V when 'K : not null and 'K : comparison> :
         elements : KeyValuePair<'K, 'V> array -> SortedMap<'K, 'V>
 
-    /// <summary>
-    /// Creates a sorted map from an array of reference tuples.
-    /// </summary>
+    /// <summary>Creates a sorted map from an array of reference tuples.</summary>
     /// <param name="elements">The input array of key/value tuples.</param>
     /// <returns>The sorted map of the bindings, which orders its keys with F# generic comparison.</returns>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/>.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the default comparer of the values finds the
-    /// two values equal: then the earlier binding stays, its key included (ADR 0001, D14).
+    /// two values equal: then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfArray">]
     static member ofArray<'K, 'V when 'K : not null and 'K : comparison> : elements : ('K * 'V) array -> SortedMap<'K, 'V>
 
-    /// <summary>
-    /// Creates a sorted map from an array of struct tuples.
-    /// </summary>
+    /// <summary>Creates a sorted map from an array of struct tuples.</summary>
     /// <param name="elements">The input array of key/value tuples.</param>
     /// <returns>The sorted map of the bindings, which orders its keys with F# generic comparison.</returns>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/>.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the default comparer of the values finds the
-    /// two values equal: then the earlier binding stays, its key included (ADR 0001, D14).
+    /// two values equal: then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfArray">]
     static member ofArray<'K, 'V when 'K : not null and 'K : comparison> : elements : struct ('K * 'V) array -> SortedMap<'K, 'V>
 
-    /// <summary>
-    /// Creates a sorted map from a list of key/value pairs.
-    /// </summary>
+    /// <summary>Creates a sorted map from a list of key/value pairs.</summary>
     /// <param name="elements">The input list of key/value pairs.</param>
     /// <returns>The sorted map of the bindings, which orders its keys with F# generic comparison.</returns>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the default comparer of the values finds the
-    /// two values equal: then the earlier binding stays, its key included (ADR 0001, D14).
+    /// two values equal: then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfList">]
     static member ofList<'K, 'V when 'K : not null and 'K : comparison> :
         elements : KeyValuePair<'K, 'V> list -> SortedMap<'K, 'V>
 
-    /// <summary>
-    /// Creates a sorted map from a list of reference tuples.
-    /// </summary>
+    /// <summary>Creates a sorted map from a list of reference tuples.</summary>
     /// <param name="elements">The input list of key/value tuples.</param>
     /// <returns>The sorted map of the bindings, which orders its keys with F# generic comparison.</returns>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the default comparer of the values finds the
-    /// two values equal: then the earlier binding stays, its key included (ADR 0001, D14).
+    /// two values equal: then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfList">]
     static member ofList<'K, 'V when 'K : not null and 'K : comparison> : elements : ('K * 'V) list -> SortedMap<'K, 'V>
 
-    /// <summary>
-    /// Creates a sorted map from a list of struct tuples.
-    /// </summary>
+    /// <summary>Creates a sorted map from a list of struct tuples.</summary>
     /// <param name="elements">The input list of key/value tuples.</param>
     /// <returns>The sorted map of the bindings, which orders its keys with F# generic comparison.</returns>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the default comparer of the values finds the
-    /// two values equal: then the earlier binding stays, its key included (ADR 0001, D14).
+    /// two values equal: then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfList">]
     static member ofList<'K, 'V when 'K : not null and 'K : comparison> : elements : struct ('K * 'V) list -> SortedMap<'K, 'V>
@@ -140,34 +128,30 @@ type ImmutableSortedDictionary<'Key, 'Value when 'Key : not null> with
     /// <remarks>
     /// O(n log n); O(1) for a sorted map that orders its keys with F# generic comparison. A later binding of a key replaces
     /// an earlier one, unless the default comparer of the values finds the two values equal: then the earlier binding
-    /// stays, its key included (ADR 0001, D14). Keys that only F# generic comparison considers equal follow the same rule
+    /// stays, its key included. Keys that only F# generic comparison considers equal follow the same rule
     /// in the order of enumeration.
     /// </remarks>
     [<CompiledName "OfSeq">]
     static member ofSeq<'K, 'V when 'K : not null and 'K : comparison> : elements : seq<KeyValuePair<'K, 'V>> -> SortedMap<'K, 'V>
 
-    /// <summary>
-    /// Creates a sorted map from a sequence of reference tuples.
-    /// </summary>
+    /// <summary>Creates a sorted map from a sequence of reference tuples.</summary>
     /// <param name="elements">The input sequence of key/value tuples.</param>
     /// <returns>The sorted map of the bindings, which orders its keys with F# generic comparison.</returns>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/> or a default flat list.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the default comparer of the values finds the
-    /// two values equal: then the earlier binding stays, its key included (ADR 0001, D14).
+    /// two values equal: then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfSeq">]
     static member ofSeq<'K, 'V when 'K : not null and 'K : comparison> : elements : seq<'K * 'V> -> SortedMap<'K, 'V>
 
-    /// <summary>
-    /// Creates a sorted map from a sequence of struct tuples.
-    /// </summary>
+    /// <summary>Creates a sorted map from a sequence of struct tuples.</summary>
     /// <param name="elements">The input sequence of key/value tuples.</param>
     /// <returns>The sorted map of the bindings, which orders its keys with F# generic comparison.</returns>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/> or a default flat list.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the default comparer of the values finds the
-    /// two values equal: then the earlier binding stays, its key included (ADR 0001, D14).
+    /// two values equal: then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfSeq">]
     static member ofSeq<'K, 'V when 'K : not null and 'K : comparison> : elements : seq<struct ('K * 'V)> -> SortedMap<'K, 'V>

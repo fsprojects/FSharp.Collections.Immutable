@@ -5,11 +5,11 @@ open System.Collections.Generic
 open System.Collections.Immutable
 
 // The members are the members of CustomComparersSortedMap with the default comparers, so that every shape of the bindings
-// has one implementation (ADR 0001, D13). Each member declares the type parameters of the map that it creates, because
+// has one implementation. Each member declares the type parameters of the map that it creates, because
 // only its own type parameters can require F# comparison of the keys (FS0340).
 
 /// The comparer struct with the default comparers: F# generic comparison of the keys, one cached comparer per type, and the
-/// default equality comparer of the values (D5).
+/// default equality comparer of the values.
 let private defaultComparers<'K, 'V when 'K : not null and 'K : comparison> () =
     CustomComparersSortedMap<'K, 'V> DefaultComparer<'K>.Instance
 

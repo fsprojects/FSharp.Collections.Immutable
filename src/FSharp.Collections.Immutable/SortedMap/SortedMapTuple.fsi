@@ -5,11 +5,11 @@
 /// <remarks>
 /// <para>
 /// After <c>open FSharp.Collections.Immutable.Tuple</c>, these functions shadow the default ones, and the other functions
-/// of the default module stay available (ADR 0001, D3). Each function has the signature of the function with the same
+/// of the default module stay available. Each function has the signature of the function with the same
 /// name in <see cref="T:Microsoft.FSharp.Collections.MapModule"/>.
 /// </para>
 /// <para>
-/// The functions that take bindings take every shape without this module (D13): <c>SortedMap.ofSeq</c> is overloaded for
+/// The functions that take bindings take every shape without this module: <c>SortedMap.ofSeq</c> is overloaded for
 /// reference tuples, and the nested module <see cref="T:FSharp.Collections.Immutable.SortedMap.Tuple"/> of the default
 /// module holds the functions that change a map by reference tuples.
 /// </para>
@@ -21,9 +21,7 @@ open FSharp.Collections.Immutable
 
 // ---- Access ----
 
-/// <summary>
-/// Returns the binding of the largest key of the sorted map.
-/// </summary>
+/// <summary>Returns the binding of the largest key of the sorted map.</summary>
 /// <param name="table">The input sorted map.</param>
 /// <returns>The key and the value of the last binding in the order of the keys.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
@@ -69,9 +67,7 @@ val partition :
 /// <param name="table">The input sorted map.</param>
 /// <returns>The array of key/value pairs.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "ToArray">]
 val toArray : table : SortedMap<'Key, 'Value> -> ('Key * 'Value) array
 
@@ -81,9 +77,7 @@ val toArray : table : SortedMap<'Key, 'Value> -> ('Key * 'Value) array
 /// <param name="table">The input sorted map.</param>
 /// <returns>The list of key/value pairs.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n).
-/// </remarks>
+/// <remarks>O(n).</remarks>
 [<CompiledName "ToList">]
 val toList : table : SortedMap<'Key, 'Value> -> ('Key * 'Value) list
 
@@ -93,8 +87,6 @@ val toList : table : SortedMap<'Key, 'Value> -> ('Key * 'Value) list
 /// <param name="table">The input sorted map.</param>
 /// <returns>The sequence of key/value pairs, computed on demand.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="table"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(1); O(n) to enumerate.
-/// </remarks>
+/// <remarks>O(1); O(n) to enumerate.</remarks>
 [<CompiledName "ToSeq">]
 val toSeq : table : SortedMap<'Key, 'Value> -> seq<'Key * 'Value>

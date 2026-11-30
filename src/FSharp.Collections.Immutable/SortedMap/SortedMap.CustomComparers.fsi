@@ -4,7 +4,7 @@ open System.Collections.Generic
 
 /// <summary>
 /// The comparer that orders the keys of sorted maps and the equality comparer of their values, with the creation functions
-/// of <see cref="T:FSharp.Collections.Immutable.SortedMap"/> that create sorted maps with them (ADR 0001, D12).
+/// of <see cref="T:FSharp.Collections.Immutable.SortedMap"/> that create sorted maps with them.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -13,14 +13,14 @@ open System.Collections.Generic
 /// create the struct. Its members have the names of the creation functions of the module and the comparers of the struct.
 /// </para>
 /// <para>
-/// <c>ofArray</c>, <c>ofList</c> and <c>ofSeq</c> take the bindings as key/value pairs, reference tuples or struct
-/// tuples (ADR 0001, D13). A later binding of a key replaces an earlier one, as in
+/// <c>ofArray</c>, <c>ofList</c> and <c>ofSeq</c> take the bindings as key/value pairs, reference tuples or struct tuples.
+/// A later binding of a key replaces an earlier one, as in
 /// <see cref="M:Microsoft.FSharp.Collections.MapModule.OfSeq``2(System.Collections.Generic.IEnumerable{System.Tuple{``0,``1}})"/>,
 /// unless the value comparer finds the two values equal: then the earlier binding stays, its key included, as in the
-/// builder of <see cref="T:System.Collections.Immutable.ImmutableSortedDictionary`2"/> (ADR 0001, D14). A repeated key never
-/// throws, where <see cref="M:System.Collections.Immutable.ImmutableSortedDictionary.CreateRange``2(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}})"/>
-/// rejects another value of it: to reject it, add the bindings to an empty map,
-/// <c>(SortedMap.forComparers keyComparer valueComparer).empty |> SortedMap.addRange pairs</c>.
+/// builder of <see cref="T:System.Collections.Immutable.ImmutableSortedDictionary`2"/>. A repeated key never throws, where
+/// <see cref="M:System.Collections.Immutable.ImmutableSortedDictionary.CreateRange``2(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}})"/>
+/// rejects another value of it: to reject it, add the bindings to an empty map, <c>(SortedMap.forComparers keyComparer
+/// valueComparer).empty |> SortedMap.addRange pairs</c>.
 /// </para>
 /// <para>
 /// <c>ofSeq</c> also takes an existing map, because a map is a sequence of key/value pairs, and gives its bindings the
@@ -30,11 +30,11 @@ open System.Collections.Generic
 /// </para>
 /// <para>
 /// The struct only holds the comparers, so creating it allocates nothing. Its default value holds no comparers and stands
-/// for the comparers that <see cref="T:System.Collections.Immutable.ImmutableSortedDictionary"/> takes for missing ones
-/// (ADR 0001, D14): <see cref="P:System.Collections.Generic.Comparer`1.Default"/> for the keys, which orders strings by the
-/// rules of the current culture, and <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/> for the values.
-/// The struct cannot fall back to F# generic comparison, which the functions of the module use, because it serves keys
-/// without F# comparison too.
+/// for the comparers that <see cref="T:System.Collections.Immutable.ImmutableSortedDictionary"/> takes for missing ones:
+/// <see cref="P:System.Collections.Generic.Comparer`1.Default"/> for the keys, which orders strings by the rules of the
+/// current culture, and <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/> for the values. The struct
+/// cannot fall back to F# generic comparison, which the functions of the module use, because it serves keys without F#
+/// comparison too.
 /// </para>
 /// </remarks>
 /// <example id="customComparersSortedMap-1">
@@ -72,16 +72,12 @@ type CustomComparersSortedMap<'Key, 'Value when 'Key : not null> =
     /// </summary>
     /// <param name="keyComparer">The comparer that orders the keys.</param>
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="keyComparer"/> is <see langword="null"/>.</exception>
-    /// <remarks>
-    /// The values compare with <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>.
-    /// </remarks>
+    /// <remarks>The values compare with <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>.</remarks>
     new : keyComparer : IComparer<'Key> -> CustomComparersSortedMap<'Key, 'Value>
 
     // ---- Creation ----
 
-    /// <summary>
-    /// The empty sorted map with the comparers.
-    /// </summary>
+    /// <summary>The empty sorted map with the comparers.</summary>
     /// <remarks>
     /// O(1). The property wraps
     /// <see cref="M:System.Collections.Immutable.ImmutableSortedDictionary.Create``2(System.Collections.Generic.IComparer{``0},System.Collections.Generic.IEqualityComparer{``1})"/>.
@@ -97,7 +93,7 @@ type CustomComparersSortedMap<'Key, 'Value when 'Key : not null> =
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/>.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the value comparer finds the two values equal:
-    /// then the earlier binding stays, its key included (ADR 0001, D14).
+    /// then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfArray">]
     member ofArray : elements : KeyValuePair<'Key, 'Value> array -> SortedMap<'Key, 'Value>
@@ -110,7 +106,7 @@ type CustomComparersSortedMap<'Key, 'Value when 'Key : not null> =
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/>.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the value comparer finds the two values equal:
-    /// then the earlier binding stays, its key included (ADR 0001, D14).
+    /// then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfArray">]
     member ofArray : elements : ('Key * 'Value) array -> SortedMap<'Key, 'Value>
@@ -123,7 +119,7 @@ type CustomComparersSortedMap<'Key, 'Value when 'Key : not null> =
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/>.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the value comparer finds the two values equal:
-    /// then the earlier binding stays, its key included (ADR 0001, D14).
+    /// then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfArray">]
     member ofArray : elements : struct ('Key * 'Value) array -> SortedMap<'Key, 'Value>
@@ -135,7 +131,7 @@ type CustomComparersSortedMap<'Key, 'Value when 'Key : not null> =
     /// <returns>The sorted map of the bindings.</returns>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the value comparer finds the two values equal:
-    /// then the earlier binding stays, its key included (ADR 0001, D14).
+    /// then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfList">]
     member ofList : elements : KeyValuePair<'Key, 'Value> list -> SortedMap<'Key, 'Value>
@@ -147,7 +143,7 @@ type CustomComparersSortedMap<'Key, 'Value when 'Key : not null> =
     /// <returns>The sorted map of the bindings.</returns>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the value comparer finds the two values equal:
-    /// then the earlier binding stays, its key included (ADR 0001, D14).
+    /// then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfList">]
     member ofList : elements : ('Key * 'Value) list -> SortedMap<'Key, 'Value>
@@ -159,7 +155,7 @@ type CustomComparersSortedMap<'Key, 'Value when 'Key : not null> =
     /// <returns>The sorted map of the bindings.</returns>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the value comparer finds the two values equal:
-    /// then the earlier binding stays, its key included (ADR 0001, D14).
+    /// then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfList">]
     member ofList : elements : struct ('Key * 'Value) list -> SortedMap<'Key, 'Value>
@@ -184,7 +180,7 @@ type CustomComparersSortedMap<'Key, 'Value when 'Key : not null> =
     /// </para>
     /// <para>
     /// A later binding of a key replaces an earlier one, unless the value comparer finds the two values equal: then the
-    /// earlier binding stays, its key included (ADR 0001, D14). Keys that only the comparer of the struct considers equal
+    /// earlier binding stays, its key included. Keys that only the comparer of the struct considers equal
     /// merge by the same rule, in the order of enumeration of the map, where <c>WithComparers</c> throws
     /// <see cref="T:System.ArgumentException"/> for another value of them.
     /// </para>
@@ -206,7 +202,7 @@ type CustomComparersSortedMap<'Key, 'Value when 'Key : not null> =
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/> or a default flat list.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the value comparer finds the two values equal:
-    /// then the earlier binding stays, its key included (ADR 0001, D14).
+    /// then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfSeq">]
     member ofSeq : elements : seq<'Key * 'Value> -> SortedMap<'Key, 'Value>
@@ -219,7 +215,7 @@ type CustomComparersSortedMap<'Key, 'Value when 'Key : not null> =
     /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/> or a default flat list.</exception>
     /// <remarks>
     /// O(n log n). A later binding of a key replaces an earlier one, unless the value comparer finds the two values equal:
-    /// then the earlier binding stays, its key included (ADR 0001, D14).
+    /// then the earlier binding stays, its key included.
     /// </remarks>
     [<CompiledName "OfSeq">]
     member ofSeq : elements : seq<struct ('Key * 'Value)> -> SortedMap<'Key, 'Value>
@@ -239,10 +235,10 @@ type CustomComparersSortedMap<'Key, 'Value when 'Key : not null> =
     /// O(n log n). The member wraps
     /// <see cref="M:System.Collections.Immutable.ImmutableSortedDictionary.ToImmutableSortedDictionary``3(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Func{``0,``2},System.Collections.Generic.IComparer{``1},System.Collections.Generic.IEqualityComparer{``2})"/>,
     /// which rejects a repeated key with another element and accepts one with an element that the value comparer finds
-    /// equal: the first element stays, its key included (ADR 0001, D14). The value of a binding is the element itself;
-    /// with an element selector, <c>(SortedMap.forComparers keyComparer valueComparer).empty |> SortedMap.addRange (source |> Seq.map (fun x -> KeyValuePair (key x, element x)))</c>
-    /// rejects a repeated key like <c>ToImmutableSortedDictionary</c> does, and <c>ofSeq</c> of the mapped pairs lets the
-    /// last binding win.
+    /// equal: the first element stays, its key included. The value of a binding is the element itself; with an element
+    /// selector, <c>(SortedMap.forComparers keyComparer valueComparer).empty |> SortedMap.addRange (source |> Seq.map (fun
+    /// x -> KeyValuePair (key x, element x)))</c> rejects a repeated key like <c>ToImmutableSortedDictionary</c> does, and
+    /// <c>ofSeq</c> of the mapped pairs lets the last binding win.
     /// </remarks>
     [<CompiledName "OfSeqBy">]
     member ofSeqBy : projection : ('Value -> 'Key) -> source : seq<'Value> -> SortedMap<'Key, 'Value>
@@ -268,15 +264,12 @@ type CustomComparersSortedMap<'Key, 'Value when 'Key : not null> =
     /// builder is the one that <see cref="M:FSharp.Collections.Immutable.CustomComparersSortedMap`2.CreateBuilder"/>
     /// creates, and the member returns it with
     /// <see cref="M:System.Collections.Immutable.ImmutableSortedDictionary`2.Builder.ToImmutable"/>. The indexer of the
-    /// builder keeps the earlier binding of a key for a value that the value comparer finds equal, its key included
-    /// (ADR 0001, D14).
+    /// builder keeps the earlier binding of a key for a value that the value comparer finds equal, its key included.
     /// </remarks>
     [<CompiledName "Build">]
     member build : action : (SortedMap<'Key, 'Value>.Builder -> unit) -> SortedMap<'Key, 'Value>
 
-    /// <summary>
-    /// Creates an empty builder with the comparers.
-    /// </summary>
+    /// <summary>Creates an empty builder with the comparers.</summary>
     /// <returns>The builder.</returns>
     /// <remarks>
     /// O(1). The member wraps
@@ -287,20 +280,16 @@ type CustomComparersSortedMap<'Key, 'Value when 'Key : not null> =
 
     // ---- Properties ----
 
-    /// <summary>
-    /// The comparer that orders the keys.
-    /// </summary>
+    /// <summary>The comparer that orders the keys.</summary>
     /// <remarks>
     /// O(1). The default value of the struct holds no comparer and returns
     /// <see cref="P:System.Collections.Generic.Comparer`1.Default"/>, as
-    /// <see cref="T:System.Collections.Immutable.ImmutableSortedDictionary"/> does for a missing key comparer (ADR 0001,
-    /// D14); it orders strings by the rules of the current culture, not ordinally as F# generic comparison does.
+    /// <see cref="T:System.Collections.Immutable.ImmutableSortedDictionary"/> does for a missing key comparer; it orders
+    /// strings by the rules of the current culture, not ordinally as F# generic comparison does.
     /// </remarks>
     member KeyComparer : IComparer<'Key>
 
-    /// <summary>
-    /// The equality comparer of the values.
-    /// </summary>
+    /// <summary>The equality comparer of the values.</summary>
     /// <remarks>
     /// O(1). The default value of the struct holds no comparer and returns
     /// <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>.
