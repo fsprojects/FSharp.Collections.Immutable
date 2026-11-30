@@ -9,14 +9,14 @@ open System.Linq
 open FSharp.Collections.Immutable
 
 // The functions call the members of ImmutableSortedSet: Contains, TryGetValue, IndexOf, the indexer, Reverse, Add,
-// Remove, Clear, the set algebra and the builders (ADR 0001, D5). The sorted sets created without a comparer compare with
-// F# generic comparison, the comparer of the F# set (D5, Comparers); DefaultComparer resolves it once per type, so that
+// Remove, Clear, the set algebra and the builders. The sorted sets created without a comparer compare with
+// F# generic comparison, the comparer of the F# set; DefaultComparer resolves it once per type, so that
 // the sorted sets of one type share it. The creation functions are the members of CustomComparerSortedSet, which add the
 // elements to a builder: a builder keeps the first of the elements that compare equal as Set.ofSeq does, while
 // CreateRange sorts unstably and can keep any of them. FSharp.Core sets cannot be null, so the null checks name the
-// parameters of this module (D6).
+// parameters of this module.
 
-/// The struct with the default comparer: the creation functions are its members, so that each has one implementation (D12).
+/// The struct with the default comparer: the creation functions are its members, so that each has one implementation.
 let private withDefaultComparer<'T when 'T : comparison> () = CustomComparerSortedSet<'T>(DefaultComparer<'T>.Instance)
 
 // ---- Creation ----
@@ -193,7 +193,7 @@ let isProperSuperset (set1 : SortedSet<'T>) (set2 : SortedSet<'T>) =
     checkNotNull (nameof set2) set2
 
     // ImmutableSortedSet.IsProperSupersetOf counts every element of the other sequence, so elements that the comparer of
-    // set1 finds equal count twice, against its documentation (ADR 0001, D14). The count is right when set2 orders with
+    // set1 finds equal count twice, against its documentation. The count is right when set2 orders with
     // the same comparer; otherwise a proper superset is a superset that is not a subset, and only IsSubsetOf allocates,
     // one helper set of set2.
     if obj.ReferenceEquals (set1.KeyComparer, set2.KeyComparer) then
@@ -235,7 +235,7 @@ let add (value : 'T) (set : SortedSet<'T>) =
 // Union is not used: when the sequence is large against the set, it refills the tree from an unstable sort and can keep an
 // element of the sequence in place of the equal element of the set (measured: 4 of 25 elements of the set kept for 250
 // added elements). The builder adds the elements one by one, so the element of the set stays and the first of several
-// equal new elements is added in every case (ADR 0001, D14).
+// equal new elements is added in every case.
 [<CompiledName "AddRange">]
 let addRange (elements : seq<'T>) (set : SortedSet<'T>) =
     checkNotNullOrDefaultSeq (nameof elements) elements
@@ -310,7 +310,7 @@ let remove (value : 'T) (set : SortedSet<'T>) =
 let removeRange (elements : seq<'T>) (set : SortedSet<'T>) =
     checkNotNullOrDefaultSeq (nameof elements) elements
     checkNotNull (nameof set) set
-    // ImmutableSortedSet returns the input itself when nothing is removed (ADR 0001, D14), so unlike in addRange no check
+    // ImmutableSortedSet returns the input itself when nothing is removed, so unlike in addRange no check
     // of the result is needed
     set.Except elements
 

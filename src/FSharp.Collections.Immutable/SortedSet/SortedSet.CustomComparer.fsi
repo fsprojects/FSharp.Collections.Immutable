@@ -6,7 +6,7 @@ open System.Collections.Generic
 open FSharp.Collections.Immutable
 
 /// <summary>
-/// Creates sorted sets that order their elements with a comparer (ADR 0001, D12).
+/// Creates sorted sets that order their elements with a comparer.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -40,9 +40,7 @@ type CustomComparerSortedSet<'T> =
 
     // ---- Creation ----
 
-    /// <summary>
-    /// The empty sorted set that orders with the comparer.
-    /// </summary>
+    /// <summary>The empty sorted set that orders with the comparer.</summary>
     /// <remarks>
     /// O(1). The member wraps
     /// <see cref="M:System.Collections.Immutable.ImmutableSortedSet.Create``1(System.Collections.Generic.IComparer{``0})"/>.
@@ -132,7 +130,7 @@ type CustomComparerSortedSet<'T> =
     /// <see cref="M:System.Collections.Immutable.ImmutableSortedSet`1.WithComparer(System.Collections.Generic.IComparer{`0})"/>
     /// gives it: the member returns the sorted set itself in O(1) when it orders with the same comparer instance, an
     /// empty one included, and otherwise a new sorted set of its elements in the comparer. The BCL tests the instance, not
-    /// the behaviour of the comparer, so an equal but distinct instance rebuilds the sorted set (ADR 0001, D14).
+    /// the behaviour of the comparer, so an equal but distinct instance rebuilds the sorted set.
     /// </para>
     /// </remarks>
     [<CompiledName "OfSeq">]
@@ -169,9 +167,7 @@ type CustomComparerSortedSet<'T> =
 
     // ---- Builder ----
 
-    /// <summary>
-    /// Creates a sorted set with a builder that an action fills.
-    /// </summary>
+    /// <summary>Creates a sorted set with a builder that an action fills.</summary>
     /// <param name="action">The action that adds the elements to the builder, which orders with the comparer.</param>
     /// <returns>The sorted set of the elements that the action added.</returns>
     /// <remarks>
@@ -182,9 +178,7 @@ type CustomComparerSortedSet<'T> =
     [<CompiledName "Build">]
     member build : action : (SortedSet<'T>.Builder -> unit) -> SortedSet<'T>
 
-    /// <summary>
-    /// Creates an empty builder that orders with the comparer.
-    /// </summary>
+    /// <summary>Creates an empty builder that orders with the comparer.</summary>
     /// <returns>The builder.</returns>
     /// <remarks>
     /// O(1). The member wraps

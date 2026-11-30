@@ -5,7 +5,7 @@
 /// </summary>
 /// <remarks>
 /// After <c>open FSharp.Collections.Immutable.Option</c>, these functions shadow the default ones, and the other functions
-/// of the default module stay available (ADR 0001, D3). <see cref="T:Microsoft.FSharp.Collections.SetModule"/> has none of
+/// of the default module stay available. <see cref="T:Microsoft.FSharp.Collections.SetModule"/> has none of
 /// these functions; they take and return options as FSharp.Core would.
 /// </remarks>
 [<RequireQualifiedAccess>]
@@ -16,11 +16,15 @@ open FSharp.Collections.Immutable
 // ---- Access ----
 
 /// <summary>
-/// Returns the element of the sorted set that equals a value, or <c>None</c> when there is none.
+/// Returns the element of the sorted set that equals a value, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>
+/// when there is none.
 /// </summary>
 /// <param name="value">The value to search for.</param>
 /// <param name="set">The input sorted set.</param>
-/// <returns>The element that the comparer of the sorted set considers equal to the value, or <c>None</c>.</returns>
+/// <returns>
+/// The element that the comparer of the sorted set considers equal to the value, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.
+/// </returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
 /// <remarks>
 /// O(log n). The function wraps <see cref="M:System.Collections.Immutable.ImmutableSortedSet`1.TryGetValue(`0,`0@)"/>. The
@@ -31,11 +35,12 @@ open FSharp.Collections.Immutable
 val tryGetValue : value : 'T -> set : SortedSet<'T> -> 'T option
 
 /// <summary>
-/// Returns the element at an index, in ascending order, or <c>None</c> when the index is out of range.
+/// Returns the element at an index, in ascending order, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/> when
+/// the index is out of range.
 /// </summary>
 /// <param name="index">The index of the element.</param>
 /// <param name="set">The input sorted set.</param>
-/// <returns>The element at the index, or <c>None</c>.</returns>
+/// <returns>The element at the index, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
 /// <remarks>
 /// O(log n). The function checks the index against the number of elements and wraps the indexer
@@ -49,7 +54,9 @@ val tryItem : index : int -> set : SortedSet<'T> -> 'T option
 /// <summary>
 /// Returns the values that the chooser returns for the elements.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>None</c> to skip the element.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/> to skip the element.
+/// </param>
 /// <param name="set">The input sorted set.</param>
 /// <returns>The sorted set of the distinct chosen values, which compares with F# generic comparison.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
