@@ -20,9 +20,7 @@ module FSharp.Collections.Immutable.ComputationExpressions
 /// </example>
 val flatList : FlatListCE
 
-/// <summary>
-/// Builds a hash set that compares with <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>.
-/// </summary>
+/// <summary>Builds a hash set that compares with <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>.</summary>
 /// <remarks>
 /// The value is a type function, so that one value builds hash sets of every element type. A
 /// <see cref="T:FSharp.Collections.Immutable.HashSetCE`1"/> created with an equality comparer builds hash sets that

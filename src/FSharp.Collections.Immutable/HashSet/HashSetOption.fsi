@@ -5,7 +5,7 @@
 /// </summary>
 /// <remarks>
 /// After <c>open FSharp.Collections.Immutable.Option</c>, these functions shadow the default ones, and the other functions
-/// of the default module stay available (ADR 0001, D3). <see cref="T:Microsoft.FSharp.Collections.SetModule"/> has neither
+/// of the default module stay available. <see cref="T:Microsoft.FSharp.Collections.SetModule"/> has neither
 /// function; they take and return options as FSharp.Core would.
 /// </remarks>
 [<RequireQualifiedAccess>]
@@ -16,11 +16,15 @@ open FSharp.Collections.Immutable
 // ---- Access ----
 
 /// <summary>
-/// Returns the element of the hash set that equals a value, or <c>None</c> when there is none.
+/// Returns the element of the hash set that equals a value, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>
+/// when there is none.
 /// </summary>
 /// <param name="value">The value to search for.</param>
 /// <param name="set">The input hash set.</param>
-/// <returns>The element that the comparer of the hash set considers equal to the value, or <c>None</c>.</returns>
+/// <returns>
+/// The element that the comparer of the hash set considers equal to the value, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.
+/// </returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
 /// <remarks>
 /// O(log n). The function wraps <see cref="M:System.Collections.Immutable.ImmutableHashSet`1.TryGetValue(`0,`0@)"/>. The
@@ -35,7 +39,9 @@ val tryGetValue : value : 'T -> set : HashSet<'T> -> 'T option
 /// <summary>
 /// Returns the values that the chooser returns for the elements.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>None</c> to skip the element.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/> to skip the element.
+/// </param>
 /// <param name="set">The input hash set.</param>
 /// <returns>
 /// The hash set of the distinct chosen values, which compares with

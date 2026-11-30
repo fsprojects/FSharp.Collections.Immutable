@@ -4,7 +4,7 @@
 /// </summary>
 /// <remarks>
 /// After <c>open FSharp.Collections.Immutable.Option</c>, these functions shadow the default ones, and the other functions
-/// of the default module stay available (ADR 0001, D3). <see cref="T:Microsoft.FSharp.Collections.SetModule"/> has neither
+/// of the default module stay available. <see cref="T:Microsoft.FSharp.Collections.SetModule"/> has neither
 /// function; they take and return options as FSharp.Core would.
 /// </remarks>
 [<RequireQualifiedAccess>]
@@ -16,11 +16,15 @@ open FSharp.Collections.Immutable
 // ---- Access ----
 
 /// <summary>
-/// Returns the element of the set that equals a value, or <c>None</c> when there is none.
+/// Returns the element of the set that equals a value, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/> when
+/// there is none.
 /// </summary>
 /// <param name="value">The value to search for.</param>
 /// <param name="set">The input set.</param>
-/// <returns>The element that the comparer of the set considers equal to the value, or <c>None</c>.</returns>
+/// <returns>
+/// The element that the comparer of the set considers equal to the value, or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/>.
+/// </returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
 /// <remarks>
 /// The complexity depends on the implementation: O(log n) for
@@ -37,15 +41,15 @@ val tryGetValue : value : 'T -> set : IImmutableSet<'T> -> 'T option
 /// <summary>
 /// Returns the values that the chooser returns for the elements.
 /// </summary>
-/// <param name="chooser">The function that returns a value, or <c>None</c> to skip the element.</param>
+/// <param name="chooser">
+/// The function that returns a value, or <see cref="T:Microsoft.FSharp.Core.FSharpOption`1.None"/> to skip the element.
+/// </param>
 /// <param name="set">The input set.</param>
 /// <returns>
 /// The hash set of the distinct chosen values, which compares with
 /// <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>.
 /// </returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n log n).
-/// </remarks>
+/// <remarks>O(n log n).</remarks>
 [<CompiledName "Choose">]
 val choose : chooser : ('T -> 'U option) -> set : IImmutableSet<'T> -> HashSet<'U>

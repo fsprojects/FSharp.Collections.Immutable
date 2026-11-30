@@ -9,11 +9,11 @@ open System.Linq
 open FSharp.Collections.Immutable
 
 // The functions call the members of ImmutableHashSet: Contains, TryGetValue, Add, Remove, Clear, the set algebra and the
-// builders (ADR 0001, D5). The transformations that keep the element type collect their result in a builder with the
-// comparer of the input; the ones that change it build a hash set with the default comparer of the new type (D5,
-// Comparers). FSharp.Core sets cannot be null, so the null checks name the parameters of this module (D6).
+// builders. The transformations that keep the element type collect their result in a builder with the comparer of the
+// input; the ones that change it build a hash set with the default comparer of the new type. FSharp.Core sets cannot be
+// null, so the null checks name the parameters of this module.
 
-/// The struct with the default comparer: the creation functions are its members, so that each has one implementation (D12).
+/// The struct with the default comparer: the creation functions are its members, so that each has one implementation.
 let private withDefaultComparer<'T> () = CustomComparerHashSet<'T>(EqualityComparer<'T>.Default)
 
 // ---- Creation ----
@@ -149,7 +149,7 @@ let isProperSuperset (set1 : HashSet<'T>) (set2 : HashSet<'T>) =
     checkNotNull (nameof set2) set2
 
     // ImmutableHashSet.IsProperSupersetOf counts every element of the other sequence, so elements that the comparer of
-    // set1 finds equal count twice, against its documentation (ADR 0001, D14). The count is right when set2 compares with
+    // set1 finds equal count twice, against its documentation. The count is right when set2 compares with
     // the same comparer; otherwise a proper superset is a superset that is not a subset, and only IsSubsetOf allocates,
     // one helper set of set2.
     if obj.ReferenceEquals (set1.KeyComparer, set2.KeyComparer) then
@@ -195,8 +195,8 @@ let addRange (elements : seq<'T>) (set : HashSet<'T>) =
     let result = set.Union elements
 
     // Union returns the input itself when it adds nothing, except for an empty input and a hash set as the argument: it
-    // then returns a hash set built from the argument, another instance even when the argument is empty (ADR 0001,
-    // D14). Union only adds, so an unchanged count means that nothing was added.
+    // then returns a hash set built from the argument, another instance even when the argument is empty. Union only adds,
+    // so an unchanged count means that nothing was added.
     if result.Count = set.Count then set else result
 
 [<CompiledName "Choose">]

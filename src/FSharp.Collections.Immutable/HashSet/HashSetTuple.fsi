@@ -4,7 +4,7 @@
 /// </summary>
 /// <remarks>
 /// After <c>open FSharp.Collections.Immutable.Tuple</c>, these functions shadow the default ones, and the other functions
-/// of the default module stay available (ADR 0001, D3). Each function has the signature of the function with the same
+/// of the default module stay available. Each function has the signature of the function with the same
 /// name in <see cref="T:Microsoft.FSharp.Collections.SetModule"/>.
 /// </remarks>
 [<RequireQualifiedAccess>]
@@ -29,15 +29,16 @@ val partition : predicate : ('T -> bool) -> set : HashSet<'T> -> HashSet<'T> * H
 /// <summary>
 /// Splits the elements by the choice that a function returns for them.
 /// </summary>
-/// <param name="partitioner">The function that returns <c>Choice1Of2</c> or <c>Choice2Of2</c> for an element.</param>
+/// <param name="partitioner">
+/// The function that returns <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice1Of2"/> or
+/// <see cref="T:Microsoft.FSharp.Core.FSharpChoice`2.Choice2Of2"/> for an element.
+/// </param>
 /// <param name="set">The input hash set.</param>
 /// <returns>
 /// The hash set of the values of the first choices and the hash set of the values of the second choices, which compare
 /// with <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/>.
 /// </returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="set"/> is <see langword="null"/>.</exception>
-/// <remarks>
-/// O(n log n).
-/// </remarks>
+/// <remarks>O(n log n).</remarks>
 [<CompiledName "PartitionWith">]
 val partitionWith : partitioner : ('T -> Choice<'T1, 'T2>) -> set : HashSet<'T> -> HashSet<'T1> * HashSet<'T2>
