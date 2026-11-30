@@ -2110,3 +2110,15 @@ val toList : list : IndexedList<'T> -> 'T list
 /// <remarks>O(1).</remarks>
 [<CompiledName "ToSeq">]
 val toSeq : list : IndexedList<'T> -> seq<'T>
+
+// ---- Type-specific ----
+
+/// <summary>Returns the empty indexed list.</summary>
+/// <param name="list">The input indexed list.</param>
+/// <returns>The empty indexed list.</returns>
+/// <remarks>
+/// O(1). The function wraps <see cref="M:System.Collections.Immutable.ImmutableList`1.Clear"/>, which returns the empty
+/// indexed list of <see cref="M:FSharp.Collections.Immutable.IndexedList.Empty``1"/>, whatever the input is.
+/// </remarks>
+[<CompiledName "Clear">]
+val clear : list : IndexedList<'T> -> IndexedList<'T>

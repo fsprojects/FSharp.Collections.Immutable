@@ -1419,3 +1419,10 @@ let toList (list : IndexedList<'T>) =
 let toSeq (list : IndexedList<'T>) =
     checkNotNull (nameof list) list
     list :> seq<'T>
+
+// ---- Type-specific ----
+
+[<CompiledName "Clear">]
+let clear (list : IndexedList<'T>) =
+    checkNotNull (nameof list) list
+    list.Clear ()
