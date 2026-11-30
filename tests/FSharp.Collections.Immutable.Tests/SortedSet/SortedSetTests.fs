@@ -314,7 +314,7 @@ type SortedSetTests () =
     /// </summary>
     /// <remarks>
     /// A default flat list converts to a sequence without a check and fails when the sequence is enumerated, so the other
-    /// inputs are valid and the function would enumerate the sequence (ADR 0001, D6).
+    /// inputs are valid and the function would enumerate the sequence.
     /// </remarks>
     static let sequenceRejections : Map<string, struct (string * (unit -> unit))> =
         let set = SortedSet.ofArray Inputs.Several
@@ -654,7 +654,7 @@ type SortedSetTests () =
 
         Assert.HasCount (3, set, "CustomComparerSortedSet.ofSeq must not change the sorted set")
 
-    // The BCL tests the instance of the comparer, not its behaviour, so two equal comparers are two comparers (D14)
+    // The BCL tests the instance of the comparer, not its behaviour, so two equal comparers are two comparers
     [<TestMethod>]
     member _.``the struct returns a sorted set only for the same comparer instance`` () =
         let first : IComparer<string> = StringComparer.Create (CultureInfo.InvariantCulture, true)
@@ -730,7 +730,7 @@ type SortedSetTests () =
 
     [<TestMethod>]
     member _.``addRange adds the elements that are not equal in the comparer to an element of the sorted set`` () =
-        // "APPLE" equals "apple" without case, so the sorted set keeps "apple" (ADR 0001, D14)
+        // "APPLE" equals "apple" without case, so the sorted set keeps "apple"
         CollectionAssert.AreEqual (
             [| "apple"; "Banana"; "cherry"; "date" |],
             SortedSet.toArray (SortedSet.addRange [| "APPLE"; "date" |] (fruits ())),
@@ -759,7 +759,7 @@ type SortedSetTests () =
         )
 
     // Union adds the smaller sorted set to the larger one when both have the same comparer, so the element of the larger one
-    // stays (ADR 0001, D14); addRange keeps the element of the sorted set that receives the elements
+    // stays; addRange keeps the element of the sorted set that receives the elements
     [<TestMethod>]
     member _.``addRange keeps the elements of the sorted set when the sequence is a larger sorted set with its comparer`` () =
         let set = caseless.ofArray [| "apple" |]
@@ -833,7 +833,7 @@ type SortedSetTests () =
     [<TestMethod>]
     member _.``isProperSuperset counts the elements that the comparer of the first set finds equal once`` () =
         // The second set tells "apple" and "APPLE" apart; for the first set they are one element, and it holds "Banana"
-        // besides, as the documentation of IsProperSupersetOf says (ADR 0001, D14)
+        // besides, as the documentation of IsProperSupersetOf says
         Assert.IsTrue (
             SortedSet.isProperSuperset (caseless.ofArray [| "apple"; "Banana" |]) (SortedSet.ofArray [| "apple"; "APPLE" |]),
             "SortedSet.isProperSuperset must count the elements that the comparer of the first set finds equal once"
@@ -1159,7 +1159,7 @@ type SortedSetTests () =
 
         Assert.AreEqual<string | null>("builder", ex.ParamName, "SortedSet.ofBuilder must name the parameter builder")
 
-    // forComparer calls the constructor of the struct, which checks the comparer, so both name its parameter (D12)
+    // forComparer calls the constructor of the struct, which checks the comparer, so both name its parameter
     [<TestMethod>]
     member _.``forComparer rejects a null comparer`` () =
         let ex =
