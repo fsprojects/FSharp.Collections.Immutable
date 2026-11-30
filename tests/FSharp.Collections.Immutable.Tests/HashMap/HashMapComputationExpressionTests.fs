@@ -426,14 +426,17 @@ type HashMapComputationExpressionTests () =
     [<TestMethod>]
     member _.``try finally runs the compensation`` () =
         let mutable compensated = false
+        let mutable compensatedInBody = false
 
         let table = hashMap {
             try
                 yield struct (1, "one")
+                compensatedInBody <- compensated
             finally
                 compensated <- true
         }
 
+        Assert.IsFalse (compensatedInBody, "hashMap must not run the compensation of try finally before the end of the body")
         Assert.IsTrue (compensated, "hashMap must run the compensation of try finally")
         CollectionAssert.AreEqual (
             [| 1 |],
@@ -444,6 +447,7 @@ type HashMapComputationExpressionTests () =
     [<TestMethod>]
     member _.``use disposes the resource after the body`` () =
         let mutable disposed = false
+        let mutable disposedInBody = false
 
         let table = hashMap {
             use _resource = {
@@ -452,8 +456,10 @@ type HashMapComputationExpressionTests () =
             }
 
             yield struct (1, "one")
+            disposedInBody <- disposed
         }
 
+        Assert.IsFalse (disposedInBody, "hashMap must not dispose the resource of use before the end of the body")
         Assert.IsTrue (disposed, "hashMap must dispose the resource of use")
         CollectionAssert.AreEqual (
             [| 1 |],
