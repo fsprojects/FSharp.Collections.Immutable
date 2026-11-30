@@ -426,14 +426,17 @@ type SortedMapComputationExpressionTests () =
     [<TestMethod>]
     member _.``try finally runs the compensation`` () =
         let mutable compensated = false
+        let mutable compensatedInBody = false
 
         let table = sortedMap {
             try
                 yield struct (1, "one")
+                compensatedInBody <- compensated
             finally
                 compensated <- true
         }
 
+        Assert.IsFalse (compensatedInBody, "sortedMap must not run the compensation of try finally before the end of the body")
         Assert.IsTrue (compensated, "sortedMap must run the compensation of try finally")
 
         CollectionAssert.AreEqual (
@@ -445,6 +448,7 @@ type SortedMapComputationExpressionTests () =
     [<TestMethod>]
     member _.``use disposes the resource after the body`` () =
         let mutable disposed = false
+        let mutable disposedInBody = false
 
         let table = sortedMap {
             use _resource = {
@@ -453,8 +457,10 @@ type SortedMapComputationExpressionTests () =
             }
 
             yield struct (1, "one")
+            disposedInBody <- disposed
         }
 
+        Assert.IsFalse (disposedInBody, "sortedMap must not dispose the resource of use before the end of the body")
         Assert.IsTrue (disposed, "sortedMap must dispose the resource of use")
 
         CollectionAssert.AreEqual (
