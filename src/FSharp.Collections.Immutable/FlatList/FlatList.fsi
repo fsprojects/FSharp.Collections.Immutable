@@ -838,9 +838,12 @@ val collect : mapping : ('T -> FlatList<'U>) -> array : FlatList<'T> -> FlatList
 
 /// <summary>Concatenates a sequence of flat lists.</summary>
 /// <param name="arrays">The flat lists.</param>
-/// <returns>The concatenation.</returns>
+/// <returns>The concatenation, or the flat list itself when it is the only one with elements.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="arrays"/> is <see langword="null"/> or a default flat list, or contains a default flat list.</exception>
-/// <remarks>O(the total length).</remarks>
+/// <remarks>
+/// O(the number of the flat lists + the total length). A sequence that is not an array or a flat list is read once, to the
+/// end, before the flat lists are joined.
+/// </remarks>
 [<CompiledName "Concat">]
 val concat : arrays : seq<FlatList<'T>> -> FlatList<'T>
 
@@ -882,7 +885,10 @@ val insertAt : index : int -> value : 'T -> source : FlatList<'T> -> FlatList<'T
 /// <returns>The flat list with the values.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="values"/> is <see langword="null"/> or a default flat list.</exception>
 /// <exception cref="T:System.ArgumentException">Thrown when the index is negative or greater than the length.</exception>
-/// <remarks>O(n + m).</remarks>
+/// <remarks>
+/// O(n + m). When <paramref name="source"/> is empty and <paramref name="values"/> is a flat list of the same element
+/// type, the function returns the values.
+/// </remarks>
 [<CompiledName "InsertManyAt">]
 val insertManyAt : index : int -> values : seq<'T> -> source : FlatList<'T> -> FlatList<'T>
 
