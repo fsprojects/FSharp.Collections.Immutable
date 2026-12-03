@@ -1821,10 +1821,22 @@ type FlatListTests () =
         )
 
     [<TestMethod>]
+    member _.``insertManyAt returns a flat list of values that goes into an empty flat list`` () =
+        // A flat list cannot change, so nothing needs a copy of the values
+        let values = FlatList.ofArray Inputs.Several
+
+        Assert.AreSame (
+            underlying values,
+            underlying (FlatList.insertManyAt 0 values FlatList.empty),
+            "FlatList.insertManyAt must return a flat list of values that goes into an empty flat list"
+        )
+
+    [<TestMethod>]
     member _.``insertManyAt into an empty flat list of objects gives an array of objects for strings given as objects`` () =
-        // An array of strings, and a flat list of strings, are sequences of objects by covariance. InsertRange would
-        // return their array as the result, which is not an array of objects, so an empty flat list is left to
-        // Array.insertManyAt, which builds a new array of objects
+        // An array of strings, and a flat list of strings, are sequences of objects by covariance, and the result must
+        // not be built on their array of strings. The array passes the type test for an array of objects, and
+        // InsertRange, which gets it as a sequence, copies it into a new array of objects. The flat list of strings is
+        // not a flat list of objects, so it goes to Array.insertManyAt
         let strings = [| "a"; "b" |]
         let flatListOfStrings = FlatListOracles.stringsAsObjects (FlatList.ofArray strings)
         let arrayOfStrings = nonNull (box strings) :?> seq<obj>

@@ -885,7 +885,10 @@ val insertAt : index : int -> value : 'T -> source : FlatList<'T> -> FlatList<'T
 /// <returns>The flat list with the values.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="values"/> is <see langword="null"/> or a default flat list.</exception>
 /// <exception cref="T:System.ArgumentException">Thrown when the index is negative or greater than the length.</exception>
-/// <remarks>O(n + m).</remarks>
+/// <remarks>
+/// O(n + m). When <paramref name="source"/> is empty and <paramref name="values"/> is a flat list of the same element
+/// type, the function returns the values.
+/// </remarks>
 [<CompiledName "InsertManyAt">]
 val insertManyAt : index : int -> values : seq<'T> -> source : FlatList<'T> -> FlatList<'T>
 
