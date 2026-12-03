@@ -485,11 +485,10 @@ let insertManyAt index (values : seq<'T>) (source : FlatList<'T>) =
     // InsertRange copies the values straight into the result, where Array.insertManyAt copies them into a temporary array
     // first. It reads the count of the values before it enumerates them, so only the values with a count that cannot
     // change meanwhile go to it: an array and a flat list. They stay typed as a sequence on purpose: the overload of
-    // InsertRange for an array keeps the array of the caller instead of copying it when the flat list is empty. An empty
-    // flat list is left to Array.insertManyAt: InsertRange would return values that are a flat list as the result, and
-    // values of a derived type, such as strings given as objects, would give a result that is not an array of 'T
+    // InsertRange for an array keeps the array of the caller instead of copying it when the flat list is empty. A flat
+    // list of values that goes into an empty flat list is returned as it is, without a copy
     | :? ('T array)
-    | :? FlatList<'T> when inRange && array.Length > 0 -> source.InsertRange (index, values)
+    | :? FlatList<'T> when inRange -> source.InsertRange (index, values)
     | _ -> Array.insertManyAt index values array |> wrapArray
 
 [<CompiledName "Map">]
