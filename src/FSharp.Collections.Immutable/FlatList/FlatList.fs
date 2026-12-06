@@ -493,11 +493,109 @@ let removeAt index (source : FlatList<'T>) =
     Array.removeAt index (unwrapArray (nameof source) source)
     |> wrapArray
 
+/// The number of values from which the removal counts them in a dictionary instead of searching for each of them. The
+/// search of the BCL is vectorized for the integers, so that it is faster below about 500 integers, and below about 100
+/// strings, and above it takes the time of each value for each element. At 512 counting is never much slower, and from
+/// there on it is faster, by two orders of magnitude for 2 000 strings in 10 000.
+[<Literal>]
+let private removeByCountsFrom = 512
+
+/// Tells whether a comparer hashes as it equals, so that a dictionary finds the elements that it finds equal: the default
+/// comparer of the elements and the string comparers of the .NET libraries. Any other comparer has only Equals to go by,
+/// and one may find null equal to another element, which a dictionary cannot represent.
+let private hashesAsItEquals (comparer : IEqualityComparer<'T>) =
+    obj.ReferenceEquals (comparer, EqualityComparer<'T>.Default)
+    || (
+        match box comparer with
+        | :? StringComparer as stringComparer -> obj.ReferenceEquals (stringComparer.GetType().Assembly, typeof<obj>.Assembly)
+        | _ -> false
+    )
+
+/// The comparer of the keys of the dictionary of values, which wraps them because a dictionary rejects a null key and the
+/// elements of a flat list may be null. Null equals only null, as it does for the comparers that hashesAsItEquals accepts.
+let private keyComparerOf (comparer : IEqualityComparer<'T>) = {
+    new IEqualityComparer<Arrays.NullableKey<'T>> with
+        member _.Equals (left, right) =
+            // A value type has no null to tell apart, and the check is folded away for it
+            if typeof<'T>.IsValueType then
+                comparer.Equals (left.Key, right.Key)
+            else
+                match box left.Key, box right.Key with
+                | null, null -> true
+                | null, _
+                | _, null -> false
+                | _ -> comparer.Equals (left.Key, right.Key)
+
+        member _.GetHashCode key =
+            if typeof<'T>.IsValueType then
+                comparer.GetHashCode key.Key
+            else
+                match box key.Key with
+                | null -> 0
+                | _ -> comparer.GetHashCode key.Key
+}
+
+/// The array without one element for each of the values: the first element that equals the value and that no earlier value
+/// has removed, as RemoveRange removes it. The values are counted in a dictionary, and one pass over the array removes the
+/// first elements of each value, as many as the value has been counted. The array itself comes back when nothing is removed.
+let private removeByCounts (comparer : IEqualityComparer<'T>) (values : 'T array) (array : 'T array) =
+    let counts = Dictionary<Arrays.NullableKey<'T>, int>(values.Length, keyComparerOf comparer)
+
+    for value in values do
+        let key : Arrays.NullableKey<'T> = { Key = value }
+        let mutable count = 0
+        counts[key] <- if counts.TryGetValue (key, &count) then count + 1 else 1
+
+    let removed = ResizeArray<int>()
+
+    for index = 0 to array.Length - 1 do
+        let key : Arrays.NullableKey<'T> = { Key = array[index] }
+        let mutable count = 0
+
+        if counts.TryGetValue (key, &count) && count > 0 then
+            counts[key] <- count - 1
+            removed.Add index
+
+    if removed.Count = 0 then
+        array
+    else
+        let result = Array.zeroCreate (array.Length - removed.Count)
+        let mutable copied = 0
+        let mutable start = 0
+
+        for index in removed do
+            Array.Copy (array, start, result, copied, index - start)
+            copied <- copied + index - start
+            start <- index + 1
+
+        Array.Copy (array, start, result, copied, array.Length - start)
+        result
+
+/// The flat list without one element for each of the values, in a comparer. A search for each value is O(n * m) for m
+/// values, so that from 512 values on the values are counted, which is O(n + m), where the comparer allows it.
+let private removeValues (comparer : IEqualityComparer<'T>) (items : seq<'T>) (source : FlatList<'T>) =
+    // The values are read once, an array and a flat list in place and any other sequence into an array, because the
+    // number of the values decides how they are removed
+    let values =
+        match items with
+        | :? ('T array) as array -> array
+        | :? FlatList<'T> as flatList -> unwrapArray (nameof items) flatList
+        | _ -> Seq.toArray items
+
+    if
+        values.Length >= removeByCountsFrom
+        && hashesAsItEquals comparer
+    then
+        // When nothing is removed, the array under the flat list comes back, and so does the flat list that wraps it
+        wrapArray (removeByCounts comparer values (unwrapArray (nameof source) source))
+    else
+        source.RemoveRange (values, comparer)
+
 [<CompiledName "RemoveMany">]
 let removeMany (items : seq<'T>) (source : FlatList<'T>) =
     checkNotDefault (nameof source) source
     checkNotNullOrDefaultSeq (nameof items) items
-    source.RemoveRange items
+    removeValues EqualityComparer<'T>.Default items source
 
 [<CompiledName "RemoveManyAt">]
 let removeManyAt index count (source : FlatList<'T>) =
@@ -508,7 +606,7 @@ let removeManyAt index count (source : FlatList<'T>) =
 let removeManyWith (comparer : IEqualityComparer<'T>) (items : seq<'T>) (source : FlatList<'T>) =
     checkNotDefault (nameof source) source
     checkNotNullOrDefaultSeq (nameof items) items
-    source.RemoveRange (items, comparer)
+    removeValues comparer items source
 
 [<CompiledName "RemoveWith">]
 let removeWith (comparer : IEqualityComparer<'T>) (item : 'T) (source : FlatList<'T>) =
