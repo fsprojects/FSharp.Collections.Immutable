@@ -25,9 +25,11 @@ type FlatListCE () =
 
     member inline _.YieldFrom (items : FlatList<'T>) : FlatListBuffer<'T> =
         // The builder would dereference the missing array of a default flat list; the expression rejects it as the
-        // functions of FlatList do
-        checkNotDefault (nameof items) items
-        fun builder -> builder.AddRange items
+        // functions of FlatList do. The check is in the returned function, as in For: a statement before that function
+        // costs one more closure for each use, which a loop around yield! pays for each round
+        fun builder ->
+            checkNotDefault (nameof items) items
+            builder.AddRange items
 
     // A function cannot keep a span, so the elements of the span are copied before the function is made
     member inline _.YieldFrom (items : ReadOnlySpan<'T>) : FlatListBuffer<'T> =
