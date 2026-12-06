@@ -409,6 +409,15 @@ let collect (mapping : 'T -> FlatList<'U>) (array : FlatList<'T>) =
 
     builder.DrainToImmutable ()
 
+/// The flat lists of a sequence in an array that the caller reads in place. Array.concat and Array.transpose read an array
+/// of arrays in place and take a snapshot of any other sequence, which is also what the functions need that read the flat
+/// lists more than once. The array under a flat list cannot change.
+let private flatListsOf (arrays : seq<FlatList<'T>>) =
+    match arrays with
+    | :? FlatList<FlatList<'T>> as outer -> unwrapArray (nameof arrays) outer
+    | :? (FlatList<'T> array) as outer -> outer
+    | _ -> Seq.toArray arrays
+
 /// Joins flat lists into one, in their order. The flat lists are read twice, to add up their lengths and to copy them, so
 /// the array must not change meanwhile. A default flat list throws ArgumentNullException for the parameter of the name.
 let private joinFlatLists (name : string) (parts : FlatList<'T> array) =
@@ -446,15 +455,7 @@ let private joinFlatLists (name : string) (parts : FlatList<'T> array) =
 let concat (arrays : seq<FlatList<'T>>) =
     checkNotNullOrDefaultSeq (nameof arrays) arrays
 
-    // Array.concat reads an array of arrays in place and takes a snapshot of any other sequence, which is also what the
-    // two passes of the join need. The array under a flat list cannot change
-    let parts =
-        match arrays with
-        | :? FlatList<FlatList<'T>> as outer -> unwrapArray (nameof arrays) outer
-        | :? (FlatList<'T> array) as outer -> outer
-        | _ -> Seq.toArray arrays
-
-    joinFlatLists (nameof arrays) parts
+    joinFlatLists (nameof arrays) (flatListsOf arrays)
 
 [<CompiledName "Filter">]
 let filter predicate (array : FlatList<'T>) =
@@ -766,11 +767,35 @@ let rev (array : FlatList<'T>) = Array.rev (unwrapArray (nameof array) array) |>
 let transpose (arrays : seq<FlatList<'T>>) =
     checkNotNullOrDefaultSeq (nameof arrays) arrays
 
-    arrays
-    |> Seq.map (fun array -> unwrapArray (nameof arrays) array)
-    |> Array.transpose
-    |> Array.map wrapArray
-    |> wrapArray
+    let rows = flatListsOf arrays
+
+    // The checks come in the order of Array.transpose: a default flat list is rejected where the sequence is read, then
+    // each length is compared with the length of the first flat list, in the order of the flat lists
+    for row in rows do
+        checkNotDefault (nameof arrays) row
+
+    if rows.Length = 0 then
+        empty
+    else
+        let width = rows[0].Length
+
+        for index = 1 to rows.Length - 1 do
+            if rows[index].Length <> width then
+                Raise.invalidArgDifferentArrayLength "array.[0]" width $"array.[%d{index}]" rows[index].Length
+
+        // The columns are written straight into their arrays: Array.transpose builds an array of arrays, which the
+        // function would wrap again
+        let columns = Array.zeroCreate<FlatList<'T>> width
+
+        for column = 0 to width - 1 do
+            let items = Array.zeroCreate rows.Length
+
+            for row = 0 to rows.Length - 1 do
+                items[row] <- rows[row][column]
+
+            columns[column] <- wrapArray items
+
+        wrapArray columns
 
 [<CompiledName "Unzip">]
 let unzip (array : FlatList<struct ('T1 * 'T2)>) =

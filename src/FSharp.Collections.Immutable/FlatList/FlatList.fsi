@@ -1193,7 +1193,8 @@ val rev : array : FlatList<'T> -> FlatList<'T>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="arrays"/> is <see langword="null"/> or a default flat list, or contains a default flat list.</exception>
 /// <exception cref="T:System.ArgumentException">Thrown when the flat lists have different lengths.</exception>
 /// <remarks>
-/// O(the total length).
+/// O(the total length). A sequence that is not an array or a flat list is read once, to the end, before the flat lists
+/// are turned.
 /// </remarks>
 [<CompiledName "Transpose">]
 val transpose : arrays : seq<FlatList<'T>> -> FlatList<FlatList<'T>>

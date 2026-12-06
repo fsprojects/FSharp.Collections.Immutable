@@ -715,6 +715,26 @@ type FlatListTests () =
             "several flat lists with empty ones", [| [| 1; 2 |]; [||]; [| 3 |]; [||]; [| 4; 5; 6 |] |]
         |]
 
+    /// The elements of the flat lists that transpose turns, by name: the flat lists have one length.
+    static let rectangles : Map<string, int array array> =
+        Map.ofArray [|
+            "no flat lists", [||]
+            "empty flat lists", [| [||]; [||] |]
+            "one flat list", [| [| 1; 2; 3 |] |]
+            "flat lists of one element", [| [| 1 |]; [| 2 |]; [| 3 |] |]
+            "two flat lists of three", [| [| 1; 2; 3 |]; [| 4; 5; 6 |] |]
+            "three flat lists of two", [| [| 1; 2 |]; [| 3; 4 |]; [| 5; 6 |] |]
+        |]
+
+    /// The elements of the flat lists that transpose rejects, by name: the lengths differ.
+    static let ragged : Map<string, int array array> =
+        Map.ofArray [|
+            "a shorter second flat list", [| [| 1; 2; 3 |]; [| 4; 5 |] |]
+            "a longer second flat list", [| [| 1; 2 |]; [| 3; 4; 5 |] |]
+            "a third flat list that differs", [| [| 1; 2 |]; [| 3; 4 |]; [| 5 |]; [| 6; 7; 8 |] |]
+            "an empty first flat list", [| [||]; [| 1 |] |]
+        |]
+
     /// Strings whose ordinal order differs from their order in the current culture.
     static let strings () = [| "b"; "A"; "a"; "B" |]
 
@@ -936,6 +956,20 @@ type FlatListTests () =
     static member OuterShapesAndParts = seq {
         for shape in outerShapes.Keys do
             for name in partsCases.Keys do
+                struct (shape, name)
+    }
+
+    /// Every shape of a sequence of flat lists with every set of flat lists of one length to transpose.
+    static member OuterShapesAndRectangles = seq {
+        for shape in outerShapes.Keys do
+            for name in rectangles.Keys do
+                struct (shape, name)
+    }
+
+    /// Every shape of a sequence of flat lists with every set of flat lists of different lengths.
+    static member OuterShapesAndRagged = seq {
+        for shape in outerShapes.Keys do
+            for name in ragged.Keys do
                 struct (shape, name)
     }
 
@@ -1941,6 +1975,83 @@ type FlatListTests () =
             (fun () -> FlatList.concat (Array.create count flatList) |> ignore),
             $"FlatList.concat of %d{count} flat lists of 65536 elements must throw what Array.concat throws"
         )
+
+    [<TestMethod; DynamicData(nameof FlatListTests.OuterShapesAndRectangles)>]
+    member _.``transpose takes the flat lists as any sequence`` (shape : string, name : string) =
+        let rows = rectangles[name]
+        let flatLists = outerShapes[shape](Array.map FlatList.ofArray rows)
+
+        CollectionAssert.AreEqual (
+            Array.transpose rows,
+            FlatList.transpose flatLists
+            |> FlatList.toArray
+            |> Array.map FlatList.toArray,
+            $"FlatList.transpose must turn %s{name} that are given as a %s{shape}"
+        )
+
+    [<TestMethod; DynamicData(nameof FlatListTests.OuterShapesAndRagged)>]
+    member _.``transpose throws for flat lists of different lengths as Array.transpose does`` (shape : string, name : string) =
+        let rows = ragged[name]
+        let flatLists = outerShapes[shape](Array.map FlatList.ofArray rows)
+
+        let expected =
+            Assert.ThrowsExactly<ArgumentException>(
+                Action (fun () -> Array.transpose rows |> ignore),
+                "Array.transpose must reject flat lists of different lengths"
+            )
+
+        let actual =
+            Assert.ThrowsExactly<ArgumentException>(
+                Action (fun () -> FlatList.transpose flatLists |> ignore),
+                $"FlatList.transpose must reject %s{name} that are given as a %s{shape}"
+            )
+
+        // The message names the first flat list and the one that differs, such as array.[2], and so does the parameter
+        Assert.AreEqual<string>(
+            expected.Message,
+            actual.Message,
+            $"FlatList.transpose must report %s{name} in the message of Array.transpose"
+        )
+
+        Assert.AreEqual<string | null>(
+            expected.ParamName,
+            actual.ParamName,
+            $"FlatList.transpose must name the parameter of Array.transpose for %s{name}"
+        )
+
+    [<TestMethod>]
+    member _.``transpose rejects a default flat list before it compares the lengths`` () =
+        // The second flat list is shorter, and the third is a default flat list: Array.transpose reads the sequence, which
+        // rejects the default flat list, before it compares the lengths
+        let rows = [| FlatList.ofArray [| 1; 2 |]; FlatList.ofArray [| 3 |]; defaultArray |]
+
+        let ex =
+            Assert.ThrowsExactly<ArgumentNullException>(
+                Action (fun () -> FlatList.transpose rows |> ignore),
+                "FlatList.transpose must reject a default flat list before it compares the lengths"
+            )
+
+        Assert.AreEqual<string | null>("arrays", ex.ParamName, "FlatList.transpose must name the sequence of the flat lists")
+
+    [<TestMethod>]
+    member _.``transpose reads a lazy sequence once`` () =
+        let reads = ref 0
+
+        let rows = seq {
+            reads.Value <- reads.Value + 1
+            yield FlatList.ofArray [| 1; 2 |]
+            yield FlatList.ofArray [| 3; 4 |]
+        }
+
+        CollectionAssert.AreEqual (
+            [| [| 1; 3 |]; [| 2; 4 |] |],
+            FlatList.transpose rows
+            |> FlatList.toArray
+            |> Array.map FlatList.toArray,
+            "FlatList.transpose must turn the flat lists of a lazy sequence"
+        )
+
+        Assert.AreEqual (1, reads.Value, "FlatList.transpose must enumerate a lazy sequence once")
 
     // ---- replace and replaceWith ----
 
