@@ -500,6 +500,13 @@ let removeAt index (source : FlatList<'T>) =
 [<Literal>]
 let private removeByCountsFrom = 512
 
+/// The most entries that the dictionary of the values reserves before it has seen them. The reservation saves the
+/// resizes when the values differ, as they usually do (100 000 integers: 1.8 ms instead of 2.7 ms), but it takes the
+/// memory of every value, also of one that repeats (a million equal integers reserved 23 MB). Above it, the dictionary
+/// grows with the values that differ.
+[<Literal>]
+let private reservedEntriesUpTo = 65_536
+
 /// Tells whether a comparer hashes as it equals, so that a dictionary finds the elements that it finds equal: the default
 /// comparer of the elements and the string comparers of the .NET libraries. Any other comparer has only Equals to go by,
 /// and one may find null equal to another element, which a dictionary cannot represent.
@@ -539,7 +546,8 @@ let private keyComparerOf (comparer : IEqualityComparer<'T>) = {
 /// has removed, as RemoveRange removes it. The values are counted in a dictionary, and one pass over the array removes the
 /// first elements of each value, as many as the value has been counted. The array itself comes back when nothing is removed.
 let private removeByCounts (comparer : IEqualityComparer<'T>) (values : 'T array) (array : 'T array) =
-    let counts = Dictionary<Arrays.NullableKey<'T>, int>(values.Length, keyComparerOf comparer)
+    let counts =
+        Dictionary<Arrays.NullableKey<'T>, int>(min values.Length reservedEntriesUpTo, keyComparerOf comparer)
 
     for value in values do
         let key : Arrays.NullableKey<'T> = { Key = value }
@@ -547,14 +555,19 @@ let private removeByCounts (comparer : IEqualityComparer<'T>) (values : 'T array
         counts[key] <- if counts.TryGetValue (key, &count) then count + 1 else 1
 
     let removed = ResizeArray<int>()
+    let mutable index = 0
 
-    for index = 0 to array.Length - 1 do
+    // Each removal uses one count, so that no value is left to find after values.Length removals: the scan stops there and
+    // the rest of the array is copied as it is, without a lookup for each element
+    while index < array.Length && removed.Count < values.Length do
         let key : Arrays.NullableKey<'T> = { Key = array[index] }
         let mutable count = 0
 
         if counts.TryGetValue (key, &count) && count > 0 then
             counts[key] <- count - 1
             removed.Add index
+
+        index <- index + 1
 
     if removed.Count = 0 then
         array
@@ -571,25 +584,35 @@ let private removeByCounts (comparer : IEqualityComparer<'T>) (values : 'T array
         Array.Copy (array, start, result, copied, array.Length - start)
         result
 
-/// The flat list without one element for each of the values, in a comparer. A search for each value is O(n * m) for m
-/// values, so that from 512 values on the values are counted, which is O(n + m), where the comparer allows it.
-let private removeValues (comparer : IEqualityComparer<'T>) (items : seq<'T>) (source : FlatList<'T>) =
-    // The values are read once, an array and a flat list in place and any other sequence into an array, because the
-    // number of the values decides how they are removed
-    let values =
-        match items with
-        | :? ('T array) as array -> array
-        | :? FlatList<'T> as flatList -> unwrapArray (nameof items) flatList
-        | _ -> Seq.toArray items
+/// Tells whether this many values are counted: there are enough of them, the comparer hashes as it equals, and the flat
+/// list that they are removed from is not empty, because counting would still hash every value to find nothing to remove.
+let private isCounted (comparer : IEqualityComparer<'T>) (source : FlatList<'T>) (count : int) =
+    count >= removeByCountsFrom
+    && not source.IsEmpty
+    && hashesAsItEquals comparer
 
-    if
-        values.Length >= removeByCountsFrom
-        && hashesAsItEquals comparer
-    then
+/// The flat list without one element for each of the values that are in an array. A search for each value is O(n * m) for
+/// m values, so that from 512 values on the values are counted, which is O(n + m), where the comparer allows it.
+let private removeArrayValues (comparer : IEqualityComparer<'T>) (values : 'T array) (source : FlatList<'T>) =
+    if isCounted comparer source values.Length then
         // When nothing is removed, the array under the flat list comes back, and so does the flat list that wraps it
         wrapArray (removeByCounts comparer values (unwrapArray (nameof source) source))
     else
         source.RemoveRange (values, comparer)
+
+/// The flat list without one element for each of the values, in a comparer. Counting needs the number of the values before
+/// they are read, so that only an array, a flat list or another collection is counted. Any other sequence is read by
+/// RemoveRange as it comes, because it may yield one object again and again and change it between the values, and the
+/// comparer has to see each value as it was yielded.
+let private removeValues (comparer : IEqualityComparer<'T>) (items : seq<'T>) (source : FlatList<'T>) =
+    match items with
+    | :? ('T array) as values -> removeArrayValues comparer values source
+    | :? FlatList<'T> as values -> removeArrayValues comparer (unwrapArray (nameof items) values) source
+    | :? ICollection<'T> as values when isCounted comparer source values.Count ->
+        removeArrayValues comparer (Seq.toArray values) source
+    | :? IReadOnlyCollection<'T> as values when isCounted comparer source values.Count ->
+        removeArrayValues comparer (Seq.toArray values) source
+    | _ -> source.RemoveRange (items, comparer)
 
 [<CompiledName "RemoveMany">]
 let removeMany (items : seq<'T>) (source : FlatList<'T>) =

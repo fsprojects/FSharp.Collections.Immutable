@@ -1019,11 +1019,15 @@ val removeAt : index : int -> source : FlatList<'T> -> FlatList<'T>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="items"/> is <see langword="null"/> or a default flat list.</exception>
 /// <remarks>
 /// Each value removes the first element that equals it and that no earlier value has removed; a value that equals no
-/// remaining element removes nothing. Below 512 values the function wraps
+/// remaining element removes nothing. The function wraps
 /// <see cref="M:System.Collections.Immutable.ImmutableArray`1.RemoveRange(`0[],System.Collections.Generic.IEqualityComparer{`0})"/>,
-/// which searches the flat list for each value: O(n * m) for m values. From 512 values on, the function counts the values
-/// in a dictionary and removes the elements in one pass: O(n + m), with memory for the dictionary of the values. The
-/// elements need hash codes that agree with their equality, as the keys of every dictionary do.
+/// which searches the flat list for each value: O(n * m) for m values. When the values are an array, a flat list or
+/// another collection of 512 values or more, the function counts them in a dictionary and removes the elements in one
+/// pass instead: O(n + m), with memory for the dictionary of the values. The elements need hash codes that agree with
+/// their equality, as the keys of every dictionary do. A sequence that is not a collection is read once, as it comes,
+/// and searched for each value, whatever their number, because it may yield one object again and again and change it
+/// between the values; to have such values counted, collect them first, for example with
+/// <see cref="M:Microsoft.FSharp.Collections.SeqModule.ToArray``1(System.Collections.Generic.IEnumerable{``0})"/>.
 /// </remarks>
 [<CompiledName "RemoveMany">]
 val removeMany : items : seq<'T> -> source : FlatList<'T> -> FlatList<'T>
@@ -1055,14 +1059,18 @@ val removeManyAt : index : int -> count : int -> source : FlatList<'T> -> FlatLi
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="items"/> is <see langword="null"/> or a default flat list.</exception>
 /// <remarks>
 /// Each value removes the first element that equals it and that no earlier value has removed; a value that equals no
-/// remaining element removes nothing. Below 512 values the function wraps
+/// remaining element removes nothing. The function wraps
 /// <see cref="M:System.Collections.Immutable.ImmutableArray`1.RemoveRange(`0[],System.Collections.Generic.IEqualityComparer{`0})"/>,
-/// which searches the flat list for each value: O(n * m) for m values. From 512 values on, when the comparer is
+/// which searches the flat list for each value: O(n * m) for m values. When the values are an array, a flat list or
+/// another collection of 512 values or more, and the comparer is
 /// <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/> or a <see cref="T:System.StringComparer"/> of
-/// the .NET libraries, the function counts the values in a dictionary and removes the elements in one pass: O(n + m),
-/// with memory for the dictionary of the values. Any other comparer is only asked whether two elements are equal, because
-/// it may find null equal to another element, which a dictionary cannot represent, so that the function searches for each
-/// value in it, whatever the number of the values.
+/// the .NET libraries, the function counts the values in a dictionary and removes the elements in one pass instead:
+/// O(n + m), with memory for the dictionary of the values. Any other comparer is only asked whether two elements are
+/// equal, because it may find null equal to another element, which a dictionary cannot represent, so that the function
+/// searches for each value in it, whatever the number of the values. A sequence that is not a collection is read once,
+/// as it comes, and searched for each value, whatever their number, because it may yield one object again and again
+/// and change it between the values; to have such values counted, collect them first, for example with
+/// <see cref="M:Microsoft.FSharp.Collections.SeqModule.ToArray``1(System.Collections.Generic.IEnumerable{``0})"/>.
 /// </remarks>
 [<CompiledName "RemoveManyWith">]
 val removeManyWith : comparer : IEqualityComparer<'T> -> items : seq<'T> -> source : FlatList<'T> -> FlatList<'T>

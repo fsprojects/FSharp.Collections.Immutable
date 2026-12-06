@@ -21,6 +21,73 @@ type internal NullAsXComparer () =
 
         member _.GetHashCode value = StringComparer.OrdinalIgnoreCase.GetHashCode (NullAsXComparer.Normalize value)
 
+/// An element that counts the calls of its GetHashCode, which only the removal that counts the values makes: the search of
+/// the BCL asks Equals. The counter belongs to one test, so that the tests do not count each other's calls.
+[<Sealed>]
+type internal HashProbe (value : int, hashes : int ref) =
+    member _.Value = value
+
+    override _.Equals (other : obj | null) =
+        match other with
+        | :? HashProbe as probe -> probe.Value = value
+        | _ -> false
+
+    override _.GetHashCode () =
+        hashes.Value <- hashes.Value + 1
+        value
+
+/// An element whose Id changes, and which finds itself equal to every element with the same Id.
+[<Sealed>]
+type internal MutableItem (id : int) =
+    member val Id = id with get, set
+
+    override this.Equals (other : obj | null) =
+        match other with
+        | :? MutableItem as item -> item.Id = this.Id
+        | _ -> false
+
+    override this.GetHashCode () = this.Id
+
+/// The comparer of the elements of type MutableItem by their Id, which is not one of the .NET libraries.
+type internal MutableItemComparer () =
+    interface IEqualityComparer<MutableItem> with
+        member _.Equals (left, right) =
+            match left, right with
+            | null, null -> true
+            | null, _
+            | _, null -> false
+            | left, right -> left.Id = right.Id
+
+        member _.GetHashCode item = item.Id
+
+/// A collection that has a count and is neither a list nor an array nor an ICollection.
+type internal ReadOnlyOnly<'T> (items : 'T array) =
+    interface IReadOnlyCollection<'T> with
+        member _.Count = items.Length
+
+    interface IEnumerable<'T> with
+        member _.GetEnumerator () : IEnumerator<'T> = (items :> seq<'T>).GetEnumerator()
+
+    interface System.Collections.IEnumerable with
+        member _.GetEnumerator () : System.Collections.IEnumerator = items.GetEnumerator ()
+
+/// A collection that is an ICollection and not an IReadOnlyCollection.
+type internal CollectionOnly<'T> (items : 'T array) =
+    interface ICollection<'T> with
+        member _.Count = items.Length
+        member _.IsReadOnly = true
+        member _.Add _ = raise (NotSupportedException ())
+        member _.Clear () = raise (NotSupportedException ())
+        member _.Contains _ = raise (NotSupportedException ())
+        member _.CopyTo (array, arrayIndex) = Array.Copy (items, 0, array, arrayIndex, items.Length)
+        member _.Remove _ = raise (NotSupportedException ())
+
+    interface IEnumerable<'T> with
+        member _.GetEnumerator () : IEnumerator<'T> = (items :> seq<'T>).GetEnumerator()
+
+    interface System.Collections.IEnumerable with
+        member _.GetEnumerator () : System.Collections.IEnumerator = items.GetEnumerator ()
+
 /// The behaviour of `FlatList` that the shared contracts do not cover: default values, shared storage and the extras.
 [<TestClass; FlatListTestCategory>]
 type FlatListTests () =
@@ -1294,6 +1361,144 @@ type FlatListTests () =
         )
 
         Assert.AreEqual (1, reads.Value, "FlatList.removeMany must enumerate a lazy sequence of values once")
+
+    [<TestMethod;
+      DataRow("array", 100, false);
+      DataRow("array", 600, true);
+      DataRow("list", 100, false);
+      DataRow("list", 600, true);
+      DataRow("flat list", 100, false);
+      DataRow("flat list", 600, true);
+      DataRow("ResizeArray", 100, false);
+      DataRow("ResizeArray", 600, true);
+      DataRow("read-only collection", 100, false);
+      DataRow("read-only collection", 600, true);
+      DataRow("collection", 100, false);
+      DataRow("collection", 600, true);
+      DataRow("lazy sequence", 100, false);
+      DataRow("lazy sequence", 600, false)>]
+    member _.``removeMany counts the values of a collection of 512 values or more and searches for the others``
+        (shape : string, count : int, counted : bool)
+        =
+        // Only the counting asks the elements for their hash code, which the probes count
+        let hashes = ref 0
+        let probe number = HashProbe (number, hashes)
+        let input = Array.init 700 (fun index -> probe (index % 300))
+        let items = Array.init count (fun index -> probe (index * 7 % 400))
+
+        let values : seq<HashProbe> =
+            match shape with
+            | "array" -> items
+            | "list" -> List.ofArray items
+            | "flat list" -> FlatList.ofArray items
+            | "ResizeArray" -> ResizeArray items
+            | "read-only collection" -> ReadOnlyOnly items
+            | "collection" -> CollectionOnly items
+            | "lazy sequence" -> Seq.map id items
+            | other -> failwith $"Unknown shape of the values: %s{other}"
+
+        let result = FlatList.removeMany values (FlatList.ofArray input)
+        let way = if counted then "count" else "search for"
+
+        CollectionAssert.AreEqual (
+            removeEach (fun (a : HashProbe) (b : HashProbe) -> a.Value = b.Value) items input
+            |> Array.map _.Value,
+            FlatList.toArray result |> Array.map _.Value,
+            $"FlatList.removeMany must remove one element for each of %d{count} values in a %s{shape}"
+        )
+
+        Assert.AreEqual (counted, hashes.Value > 0, $"FlatList.removeMany must %s{way} %d{count} values in a %s{shape}")
+
+    [<TestMethod>]
+    member _.``removeMany stops reading the flat list when every value has removed an element`` () =
+        let hashes = ref 0
+        let probe number = HashProbe (number, hashes)
+        // The values are the first 600 elements, so that nothing is left to find after them
+        let input = Array.init 10_000 (fun index -> probe (if index < 600 then index else 1_000 + index))
+        let items = Array.init 600 probe
+        let result = FlatList.removeMany items (FlatList.ofArray input)
+
+        CollectionAssert.AreEqual (
+            removeEach (fun (a : HashProbe) (b : HashProbe) -> a.Value = b.Value) items input
+            |> Array.map _.Value,
+            FlatList.toArray result |> Array.map _.Value,
+            "FlatList.removeMany must remove the first 600 elements for 600 values"
+        )
+
+        Assert.IsLessThan (
+            input.Length,
+            hashes.Value,
+            "FlatList.removeMany must not hash the elements that follow the last one that it removes"
+        )
+
+    [<TestMethod>]
+    member _.``removeMany does not count the values of an empty flat list`` () =
+        let hashes = ref 0
+        let items = Array.init 600 (fun number -> HashProbe (number, hashes))
+        let empty : FlatList<HashProbe> = FlatList.empty
+        let result = FlatList.removeMany items empty
+
+        Assert.IsEmpty (FlatList.toArray result, "FlatList.removeMany must find nothing to remove from an empty flat list")
+        Assert.AreEqual (0, hashes.Value, "FlatList.removeMany must not hash the values that it cannot remove from anything")
+
+    [<TestMethod>]
+    member _.``removeManyWith gives its comparer each value as the sequence yielded it`` () =
+        let source = FlatList.ofArray (Array.init 10 MutableItem)
+        let reused = MutableItem 0
+
+        // One object is yielded twice with a new Id each time: a buffer of the values would hold it twice with the last Id
+        let items = seq {
+            for id in [ 3; 5 ] do
+                reused.Id <- id
+                yield reused
+        }
+
+        let result = FlatList.removeManyWith (MutableItemComparer ()) items source
+
+        CollectionAssert.AreEqual (
+            [| 0; 1; 2; 4; 6; 7; 8; 9 |],
+            FlatList.toArray result |> Array.map _.Id,
+            "FlatList.removeManyWith must remove the elements with the Ids that the sequence yielded one after another"
+        )
+
+    [<TestMethod>]
+    member _.``removeMany gives the default comparer each value of a lazy sequence as it was yielded`` () =
+        // 600 values in a collection would be counted, where the dictionary would hold the object under its last Id
+        let source = FlatList.ofArray (Array.init 1_000 MutableItem)
+        let reused = MutableItem 0
+
+        let items = seq {
+            for id in 0..599 do
+                reused.Id <- id
+                yield reused
+        }
+
+        let result = FlatList.removeMany items source
+
+        CollectionAssert.AreEqual (
+            Array.init 400 (fun index -> 600 + index),
+            FlatList.toArray result |> Array.map _.Id,
+            "FlatList.removeMany must remove the elements with the Ids that the sequence yielded one after another"
+        )
+
+    [<TestMethod>]
+    member _.``removeMany does not reserve memory for each of many equal values`` () =
+        let source = FlatList.ofArray (Array.init 1_000 id)
+        let items = Array.create 1_000_000 7
+        // The first call compiles what the second one runs, so that the second one is measured alone
+        FlatList.removeMany items source |> ignore
+        let before = GC.GetAllocatedBytesForCurrentThread ()
+        let result = FlatList.removeMany items source
+        let allocated = GC.GetAllocatedBytesForCurrentThread () - before
+
+        Assert.AreEqual (999, result.Length, "FlatList.removeMany must remove the one element that equals the million values")
+
+        // A dictionary that reserves an entry for each value takes 23 MB for them
+        Assert.IsLessThan (
+            8_000_000L,
+            allocated,
+            "FlatList.removeMany must not reserve an entry of its dictionary for each of a million equal values"
+        )
 
     // ---- replace and replaceWith ----
 
