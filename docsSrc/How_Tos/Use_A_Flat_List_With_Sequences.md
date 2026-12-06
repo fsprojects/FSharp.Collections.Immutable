@@ -62,9 +62,10 @@ let hasNegative = numbers.Any (fun number -> number < 0)
 Only the first call of a chain reads the flat list. The rest work on the iterator that it returns, which is a class.
 
 `Where`, `Select`, `Any`, `All`, `Aggregate` and `ToArray` have a version for `ImmutableArray<'T>`. The other methods,
-such as `Sum`, `Count`, `Take` and `OrderBy`, are the methods of `System.Linq.Enumerable`: called on a flat list, they
-box it and read it through an enumerator object. `Seq.sum` does the same, so `FlatList.sum` reads a flat list faster
-than both.
+such as `Sum`, `Count`, `Take` and `OrderBy`, are the methods of `System.Linq.Enumerable`: they take the flat list as
+a sequence, so each call boxes it. `Count` then reads the count from the interface that the box implements and
+enumerates nothing. `Sum` reads every element through an enumerator object, as `Seq.sum` does, so `FlatList.sum` reads
+a flat list faster than both.
 
 ## Where a sequence is taken
 
