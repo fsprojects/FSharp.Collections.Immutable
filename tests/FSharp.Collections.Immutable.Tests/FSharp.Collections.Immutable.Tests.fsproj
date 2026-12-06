@@ -37,6 +37,7 @@
     <Compile Include="Contracts\ExceptionAssert.fs" />
     <Compile Include="Contracts\Inputs.fs" />
     <Compile Include="Contracts\OverrideAssert.fs" />
+    <Compile Include="Contracts\AllocationAssert.fs" />
     <Compile Include="Contracts\ContractBase.fs" />
     <Compile Include="Contracts\SeqOps.fs" />
     <Compile Include="Contracts\SeqLike\SeqLikeAccessContract.fs" />
@@ -57,6 +58,7 @@
     <Compile Include="FlatList\FlatListTests.fs" />
     <Compile Include="FlatList\FlatListSearchTests.fs" />
     <Compile Include="FlatList\FlatListSeqTests.fs" />
+    <Compile Include="FlatList\FlatListBclPathsTests.fs" />
     <Compile Include="FlatList\FlatListBuilderTests.fs" />
     <Compile Include="FlatList\FlatListComputationExpressionTests.fs" />
     <Compile Include="FlatList\FlatListOptionTests.fs" />
