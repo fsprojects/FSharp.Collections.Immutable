@@ -501,9 +501,9 @@ let removeAt index (source : FlatList<'T>) =
 let private removeByCountsFrom = 512
 
 /// The most entries that the dictionary of the values reserves before it has seen them. The reservation saves the
-/// resizes when the values differ, as they usually do (100 000 integers: 1.8 ms instead of 2.7 ms), but it takes the
-/// memory of every value, also of one that repeats (a million equal integers reserved 23 MB). Above it, the dictionary
-/// grows with the values that differ.
+/// garbage of the resizes when the values differ, as they usually do (4 000 distinct integers: 81 KB allocated instead of
+/// 154 KB), but it takes the memory of every value, also of one that repeats (a million equal integers reserved 23 MB).
+/// Above the limit, the dictionary grows with the values that differ.
 [<Literal>]
 let private reservedEntriesUpTo = 65_536
 
