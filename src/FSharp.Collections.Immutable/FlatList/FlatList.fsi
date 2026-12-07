@@ -1043,9 +1043,10 @@ val removeAt : index : int -> source : FlatList<'T> -> FlatList<'T>
 /// <para>
 /// The elements need hash codes that agree with their equality, as the keys of every dictionary do. Any other sequence,
 /// a collection of another type included, is read once, as it comes, and searched for each value, because it may yield
-/// one object again and again and change it between the values; to have such values counted, collect them first, for
-/// example with
-/// <see cref="M:Microsoft.FSharp.Collections.SeqModule.ToArray``1(System.Collections.Generic.IEnumerable{``0})"/>.
+/// one object again and again and change it between the values. A sequence that does not change a value after it has
+/// yielded it can be collected first, for example with
+/// <see cref="M:Microsoft.FSharp.Collections.SeqModule.ToArray``1(System.Collections.Generic.IEnumerable{``0})"/>,
+/// so that its values can be counted.
 /// </para>
 /// </remarks>
 [<CompiledName "RemoveMany">]
@@ -1106,9 +1107,10 @@ val removeManyAt : index : int -> count : int -> source : FlatList<'T> -> FlatLi
 /// </list>
 /// <para>
 /// Any other sequence, a collection of another type included, is read once, as it comes, and searched for each value,
-/// because it may yield one object again and again and change it between the values; to have such values counted, collect
-/// them first, for example with
-/// <see cref="M:Microsoft.FSharp.Collections.SeqModule.ToArray``1(System.Collections.Generic.IEnumerable{``0})"/>.
+/// because it may yield one object again and again and change it between the values. A sequence that does not change a
+/// value after it has yielded it can be collected first, for example with
+/// <see cref="M:Microsoft.FSharp.Collections.SeqModule.ToArray``1(System.Collections.Generic.IEnumerable{``0})"/>,
+/// so that its values can be counted.
 /// </para>
 /// </remarks>
 [<CompiledName "RemoveManyWith">]
