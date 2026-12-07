@@ -10,21 +10,38 @@ open Microsoft.VisualStudio.TestTools.UnitTesting
 /// equal to "x". A dictionary cannot find the elements that such a comparer finds equal, so that the removal of values has
 /// to search for each of them, whatever the number of the values.
 type internal NullAsXComparer () =
+
     static member Normalize (value : string | null) =
         match value with
         | null -> "x"
         | text -> text
 
     interface IEqualityComparer<string | null> with
+
         member _.Equals (left, right) =
             String.Equals (NullAsXComparer.Normalize left, NullAsXComparer.Normalize right, StringComparison.OrdinalIgnoreCase)
 
         member _.GetHashCode value = StringComparer.OrdinalIgnoreCase.GetHashCode (NullAsXComparer.Normalize value)
 
-/// An element that counts the calls of its GetHashCode, which only the removal that counts the values makes: the search of
-/// the BCL asks Equals. The counter belongs to one test, so that the tests do not count each other's calls.
+/// <summary>
+/// A comparer that derives from <see cref="T:System.StringComparer"/>, as the code of any assembly may, and finds equal
+/// what the given comparer finds equal.
+/// </summary>
+type internal DerivedStringComparer (comparer : IEqualityComparer<string | null>) =
+    inherit StringComparer ()
+
+    override _.Compare (_ : string | null, _ : string | null) : int = raise (NotSupportedException ())
+    override _.Equals (left, right) = comparer.Equals (left, right)
+    override _.GetHashCode value = comparer.GetHashCode value
+
+/// <summary>
+/// An element that counts the calls of its <see cref="M:System.Object.GetHashCode"/>, which only the removal that counts
+/// the values makes: the search of the BCL asks <see cref="M:System.Object.Equals(System.Object)"/>. The counter belongs
+/// to one test, so that the tests do not count each other's calls.
+/// </summary>
 [<Sealed>]
 type internal HashProbe (value : int, hashes : int ref) =
+
     member _.Value = value
 
     override _.Equals (other : obj | null) =
@@ -36,9 +53,12 @@ type internal HashProbe (value : int, hashes : int ref) =
         hashes.Value <- hashes.Value + 1
         value
 
-/// An element whose Id changes, and which finds itself equal to every element with the same Id.
+    override _.ToString () = string value
+
+/// An element whose identifier changes, and which finds itself equal to every element with the same identifier.
 [<Sealed>]
 type internal MutableItem (id : int) =
+
     member val Id = id with get, set
 
     override this.Equals (other : obj | null) =
@@ -48,9 +68,13 @@ type internal MutableItem (id : int) =
 
     override this.GetHashCode () = this.Id
 
-/// The comparer of the elements of type MutableItem by their Id, which is not one of the .NET libraries.
+    override this.ToString () = string this.Id
+
+/// A comparer by identifier of the elements that change it, which is not one of the .NET libraries.
 type internal MutableItemComparer () =
+
     interface IEqualityComparer<MutableItem> with
+
         member _.Equals (left, right) =
             match left, right with
             | null, null -> true
@@ -60,8 +84,12 @@ type internal MutableItemComparer () =
 
         member _.GetHashCode item = item.Id
 
-/// A collection that has a count and is neither a list nor an array nor an ICollection.
+/// <summary>
+/// A collection that has a count and is neither a list nor an array nor an
+/// <see cref="T:System.Collections.Generic.ICollection`1"/>.
+/// </summary>
 type internal ReadOnlyOnly<'T> (items : 'T array) =
+
     interface IReadOnlyCollection<'T> with
         member _.Count = items.Length
 
@@ -71,8 +99,12 @@ type internal ReadOnlyOnly<'T> (items : 'T array) =
     interface System.Collections.IEnumerable with
         member _.GetEnumerator () : System.Collections.IEnumerator = items.GetEnumerator ()
 
-/// A collection that is an ICollection and not an IReadOnlyCollection.
+/// <summary>
+/// A collection that is an <see cref="T:System.Collections.Generic.ICollection`1"/> and not an
+/// <see cref="T:System.Collections.Generic.IReadOnlyCollection`1"/>.
+/// </summary>
 type internal CollectionOnly<'T> (items : 'T array) =
+
     interface ICollection<'T> with
         member _.Count = items.Length
         member _.IsReadOnly = true
@@ -88,9 +120,13 @@ type internal CollectionOnly<'T> (items : 'T array) =
     interface System.Collections.IEnumerable with
         member _.GetEnumerator () : System.Collections.IEnumerator = items.GetEnumerator ()
 
-/// A collection that knows how many values it has, as both an ICollection and an IReadOnlyCollection do, and yields one
-/// object for all of them, with a new Id for each.
+/// <summary>
+/// A collection that knows how many values it has, as both an <see cref="T:System.Collections.Generic.ICollection`1"/> and
+/// an <see cref="T:System.Collections.Generic.IReadOnlyCollection`1"/> do, and yields one object for all of them, with a
+/// new identifier for each.
+/// </summary>
 type internal ReusingCollection (count : int) =
+
     let reused = MutableItem 0
 
     let items = seq {
@@ -119,11 +155,16 @@ type internal ReusingCollection (count : int) =
     interface System.Collections.IEnumerable with
         member _.GetEnumerator () : System.Collections.IEnumerator = items.GetEnumerator ()
 
-/// A ResizeArray of a derived class, which could implement the enumeration again.
+/// <summary>
+/// A <see cref="T:System.Collections.Generic.List`1"/> of a derived class, which could implement the enumeration again.
+/// </summary>
 type internal DerivedResizeArray<'T> (items : 'T seq) =
     inherit System.Collections.Generic.List<'T> (items)
 
-/// A HashSet of a derived class, which could implement the enumeration again.
+/// <summary>
+/// A <see cref="T:System.Collections.Generic.HashSet`1"/> of a derived class, which could implement the enumeration
+/// again.
+/// </summary>
 type internal DerivedHashSet<'T> (items : 'T seq) =
     inherit System.Collections.Generic.HashSet<'T> (items)
 
@@ -143,14 +184,27 @@ type FlatListTests () =
     static let removeEach (equal : 'T -> 'T -> bool) (items : 'T array) (input : 'T array) =
         Array.fold (fun elements item -> FlatListOracles.removeFirst equal item elements) input items
 
-    /// The bytes that FlatList.removeMany allocates for the values, measured on a second call, so that the first one has
-    /// compiled what it runs.
-    static let allocatedByRemoval (items : 'T array) (input : 'T array) =
+    /// The bytes that a removal of the values allocates: the least of five calls after a first one, which compiles what
+    /// they run. One call is not enough to measure, because a call may allocate some kilobytes once.
+    static let allocatedByRemoval (remove : seq<'T> -> FlatList<'T> -> FlatList<'T>) (items : 'T array) (input : 'T array) =
         let source = FlatList.ofArray input
-        FlatList.removeMany items source |> ignore
-        let before = GC.GetAllocatedBytesForCurrentThread ()
-        FlatList.removeMany items source |> ignore
-        GC.GetAllocatedBytesForCurrentThread () - before
+        remove items source |> ignore
+
+        Seq.init
+            5
+            (fun _ ->
+                let before = GC.GetAllocatedBytesForCurrentThread ()
+                remove items source |> ignore
+                GC.GetAllocatedBytesForCurrentThread () - before
+            )
+        |> Seq.min
+
+    /// Asserts that the removal counted the values or searched for them, by the number of the hash codes that it asked for.
+    static let assertCounted (counted : bool) (hashes : int) (message : string) =
+        if counted then
+            Assert.IsPositive (hashes, message)
+        else
+            Assert.AreEqual (0, hashes, message)
 
     /// The string comparers of the .NET libraries, by name, each with the equality that it stands for, which the oracle of
     /// the test uses.
@@ -773,6 +827,51 @@ type FlatListTests () =
     /// Every index of the strings that binarySearch searches.
     static member StringIndices = seq { 0 .. (strings ()).Length - 1 }
 
+    /// A number of values to remove that is searched for, and one that is counted where the comparer allows it.
+    static member SearchedAndCounted = seq {
+        100
+        600
+    }
+
+    /// The names of the string comparers of the .NET libraries.
+    static member StringComparerNames = stringComparers.Keys
+
+    /// Every string comparer of the .NET libraries with a number of values that is searched for and one that is counted.
+    static member StringComparerCounts = seq {
+        for name in FlatListTests.StringComparerNames do
+            for count in FlatListTests.SearchedAndCounted do
+                struct (name, count)
+    }
+
+    /// The kinds of comparers that are not of the .NET libraries, each with both numbers of values.
+    static member OwnComparerCounts = seq {
+        for kind in [ "IEqualityComparer"; "StringComparer" ] do
+            for count in FlatListTests.SearchedAndCounted do
+                struct (kind, count)
+    }
+
+    /// The shapes of the values, each with a number of them and whether the removal counts that many in that shape.
+    static member ValueShapes = seq {
+        for shape in [ "array"; "list"; "flat list"; "ResizeArray"; "HashSet" ] do
+            struct (shape, 100, false)
+            struct (shape, 600, true)
+
+        for shape in [ "ImmutableList"; "ImmutableHashSet"; "ImmutableSortedSet" ] do
+            struct (shape, 600, true)
+
+        for shape in [ "derived ResizeArray"; "derived HashSet"; "read-only collection"; "collection"; "lazy sequence" ] do
+            struct (shape, 600, false)
+    }
+
+    /// The kinds of primitive elements, each with a length of the flat list and whether the values are counted for it.
+    static member PrimitiveLengths = seq {
+        struct ("integers", 1, false)
+
+        for kind in [ "integers"; "enumeration" ] do
+            struct (kind, 1_023, false)
+            struct (kind, 1_024, true)
+    }
+
     [<TestMethod>]
     member _.``create repeats the value`` () =
         CollectionAssert.AreEqual ([| 7; 7; 7 |], FlatList.toArray (FlatList.create 3 7), "FlatList.create must repeat the value")
@@ -1263,9 +1362,9 @@ type FlatListTests () =
         let input = Array.init 1_400 (fun index -> index % 600)
         let items = Array.init count (fun index -> index * 7 % 700)
 
-        CollectionAssert.AreEqual (
+        Assert.AreSequenceEqual (
             removeEach (=) items input,
-            FlatList.toArray (FlatList.removeMany items (FlatList.ofArray input)),
+            FlatList.removeMany items (FlatList.ofArray input),
             $"FlatList.removeMany must remove one element for each of %d{count} values"
         )
 
@@ -1274,19 +1373,13 @@ type FlatListTests () =
         let input = Array.init 1_400 (fun index -> index % 600)
         let items = Array.init count (fun index -> index * 7 % 700)
 
-        CollectionAssert.AreEqual (
+        Assert.AreSequenceEqual (
             removeEach (=) items input,
-            FlatList.toArray (FlatList.removeManyWith EqualityComparer<int>.Default items (FlatList.ofArray input)),
+            FlatList.removeManyWith EqualityComparer<int>.Default items (FlatList.ofArray input),
             $"FlatList.removeManyWith must remove one element for each of %d{count} values in the default comparer"
         )
 
-    [<TestMethod;
-      DataRow("ordinal", 100);
-      DataRow("ordinal", 600);
-      DataRow("ignore case", 100);
-      DataRow("ignore case", 600);
-      DataRow("invariant ignore case", 100);
-      DataRow("invariant ignore case", 600)>]
+    [<TestMethod; DynamicData(nameof FlatListTests.StringComparerCounts)>]
     member _.``removeManyWith removes one element for each value that a string comparer finds equal``
         (name : string, count : int)
         =
@@ -1301,25 +1394,43 @@ type FlatListTests () =
         let input = Array.init 700 (fun index -> make index 13 (index % 300))
         let items = Array.init count (fun index -> make (index + 1) 17 (index * 7 % 400))
 
-        CollectionAssert.AreEqual (
+        Assert.AreSequenceEqual (
             removeEach equal items input,
-            FlatList.toArray (FlatList.removeManyWith<string | null> comparer items (FlatList.ofArray input)),
+            FlatList.removeManyWith<string | null> comparer items (FlatList.ofArray input),
             $"FlatList.removeManyWith must remove one element for each of %d{count} values in the comparer %s{name}"
         )
 
-    [<TestMethod; DataRow 100; DataRow 600>]
+    [<TestMethod; DynamicData(nameof FlatListTests.StringComparerNames)>]
+    member _.``removeManyWith counts the values with a string comparer of the .NET libraries`` (name : string) =
+        let comparer, _ = stringComparers[name]
+
+        // None of the values is in the flat list, so that a search allocates next to nothing, where counting takes a
+        // dictionary of thousands of bytes
+        let allocated =
+            allocatedByRemoval
+                (FlatList.removeManyWith comparer)
+                (Array.init 600 (fun index -> $"value {index}"))
+                (Array.init 600 (fun index -> $"element {index}"))
+
+        Assert.IsGreaterThan (
+            5_000L,
+            allocated,
+            $"FlatList.removeManyWith must count the values with the comparer %s{name}, which takes a dictionary"
+        )
+
+    [<TestMethod; DynamicData(nameof FlatListTests.SearchedAndCounted)>]
     member _.``removeMany removes the null elements for the null values`` (count : int) =
         // A dictionary has no null key, so that the nulls are counted aside: null is in the input and in the values
         let input = Array.init 700 (fun index -> if index % 11 = 0 then null else $"item {index % 300}")
         let items = Array.init count (fun index -> if index % 9 = 0 then null else $"item {index * 7 % 400}")
 
-        CollectionAssert.AreEqual (
+        Assert.AreSequenceEqual (
             removeEach (fun (a : string | null) b -> String.Equals (a, b, StringComparison.Ordinal)) items input,
-            FlatList.toArray (FlatList.removeMany items (FlatList.ofArray input)),
+            FlatList.removeMany items (FlatList.ofArray input),
             $"FlatList.removeMany must remove one null element for each of the null values among %d{count} values"
         )
 
-    [<TestMethod; DataRow 100; DataRow 600>]
+    [<TestMethod; DynamicData(nameof FlatListTests.SearchedAndCounted)>]
     member _.``removeMany removes the nullable elements that have no value for the values that have none`` (count : int) =
         let nullable index (limit : int) =
             if index % 6 = 0 then
@@ -1330,27 +1441,29 @@ type FlatListTests () =
         let input = Array.init 700 (fun index -> nullable index 300)
         let items = Array.init count (fun index -> nullable (index * 7) 400)
 
-        CollectionAssert.AreEqual (
+        Assert.AreSequenceEqual (
             removeEach (fun (a : Nullable<int>) b -> a.Equals b) items input,
-            FlatList.toArray (FlatList.removeMany items (FlatList.ofArray input)),
+            FlatList.removeMany items (FlatList.ofArray input),
             $"FlatList.removeMany must remove the nullable elements without a value for the values without one among %d{count}"
         )
 
-    [<TestMethod; DataRow 100; DataRow 600>]
+    [<TestMethod; DynamicData(nameof FlatListTests.SearchedAndCounted)>]
     member _.``removeMany finds NaN and the zeros equal as the default comparer does`` (count : int) =
         // The default comparer finds NaN equal to NaN and 0.0 equal to -0.0, which F# equality does not
         let numbers = [| nan; 0.0; -0.0; 1.0; 2.5 |]
         let input = Array.init 1_400 (fun index -> numbers[index % numbers.Length] + float (index % 7 / 6))
         let items = Array.init count (fun index -> numbers[index * 3 % numbers.Length] + float (index % 5 / 4))
 
-        CollectionAssert.AreEqual (
+        Assert.AreSequenceEqual (
             removeEach (fun (a : float) b -> a.Equals b) items input,
-            FlatList.toArray (FlatList.removeMany items (FlatList.ofArray input)),
+            FlatList.removeMany items (FlatList.ofArray input),
             $"FlatList.removeMany must find NaN and the zeros equal as the default comparer does, with %d{count} values"
         )
 
-    [<TestMethod; DataRow 100; DataRow 600>]
-    member _.``removeManyWith searches for each value when its comparer is not one of the .NET libraries`` (count : int) =
+    [<TestMethod; DynamicData(nameof FlatListTests.OwnComparerCounts)>]
+    member _.``removeManyWith searches for each value when its comparer is not one of the .NET libraries``
+        (kind : string, count : int)
+        =
         // The comparer finds null equal to "x" and "X", which a dictionary cannot find, so that counting the values would
         // keep the elements that the comparer finds equal to them
         let input =
@@ -1369,14 +1482,19 @@ type FlatListTests () =
                     elif index % 6 = 0 then "x"
                     else $"ITEM {index * 7 % 400}"
                 )
-        let comparer = NullAsXComparer ()
+
+        let comparer : IEqualityComparer<string | null> =
+            match kind with
+            | "IEqualityComparer" -> NullAsXComparer ()
+            | "StringComparer" -> DerivedStringComparer (NullAsXComparer ())
+            | other -> failwith $"Unknown kind of the comparer: %s{other}"
 
         let equal (a : string | null) (b : string | null) =
             String.Equals (NullAsXComparer.Normalize a, NullAsXComparer.Normalize b, StringComparison.OrdinalIgnoreCase)
 
-        CollectionAssert.AreEqual (
+        Assert.AreSequenceEqual (
             removeEach equal items input,
-            FlatList.toArray (FlatList.removeManyWith<string | null> comparer items (FlatList.ofArray input)),
+            FlatList.removeManyWith<string | null> comparer items (FlatList.ofArray input),
             $"FlatList.removeManyWith must find the elements equal that its own comparer finds equal among %d{count} values"
         )
 
@@ -1391,7 +1509,7 @@ type FlatListTests () =
             $"FlatList.removeMany must not copy a flat list that has none of %d{count} values"
         )
 
-    [<TestMethod; DataRow 100; DataRow 600>]
+    [<TestMethod; DynamicData(nameof FlatListTests.SearchedAndCounted)>]
     member _.``removeMany reads a lazy sequence of values once`` (count : int) =
         let reads = ref 0
         let values = Array.init count (fun index -> index * 7 % 400)
@@ -1403,33 +1521,15 @@ type FlatListTests () =
 
         let input = Array.init 700 (fun index -> index % 300)
 
-        CollectionAssert.AreEqual (
+        Assert.AreSequenceEqual (
             removeEach (=) values input,
-            FlatList.toArray (FlatList.removeMany items (FlatList.ofArray input)),
+            FlatList.removeMany items (FlatList.ofArray input),
             "FlatList.removeMany must remove one element for each value of a lazy sequence"
         )
 
         Assert.AreEqual (1, reads.Value, "FlatList.removeMany must enumerate a lazy sequence of values once")
 
-    [<TestMethod;
-      DataRow("array", 100, false);
-      DataRow("array", 600, true);
-      DataRow("list", 100, false);
-      DataRow("list", 600, true);
-      DataRow("flat list", 100, false);
-      DataRow("flat list", 600, true);
-      DataRow("ResizeArray", 100, false);
-      DataRow("ResizeArray", 600, true);
-      DataRow("HashSet", 100, false);
-      DataRow("HashSet", 600, true);
-      DataRow("ImmutableList", 600, true);
-      DataRow("ImmutableHashSet", 600, true);
-      DataRow("ImmutableSortedSet", 600, true);
-      DataRow("derived ResizeArray", 600, false);
-      DataRow("derived HashSet", 600, false);
-      DataRow("read-only collection", 600, false);
-      DataRow("collection", 600, false);
-      DataRow("lazy sequence", 600, false)>]
+    [<TestMethod; DynamicData(nameof FlatListTests.ValueShapes)>]
     member _.``removeMany counts 512 values or more that a collection is known to hold and searches for the others``
         (shape : string, count : int, counted : bool)
         =
@@ -1464,14 +1564,13 @@ type FlatListTests () =
         let result = FlatList.removeMany values (FlatList.ofArray input)
         let way = if counted then "count" else "search for"
 
-        CollectionAssert.AreEqual (
-            removeEach (fun (a : HashProbe) (b : HashProbe) -> a.Value = b.Value) items input
-            |> Array.map _.Value,
-            FlatList.toArray result |> Array.map _.Value,
+        Assert.AreSequenceEqual (
+            removeEach (fun (a : HashProbe) (b : HashProbe) -> a.Value = b.Value) items input,
+            result,
             $"FlatList.removeMany must remove one element for each of %d{count} values in a %s{shape}"
         )
 
-        Assert.AreEqual (counted, hashes.Value > 0, $"FlatList.removeMany must %s{way} %d{count} values in a %s{shape}")
+        assertCounted counted hashes.Value $"FlatList.removeMany must %s{way} %d{count} values in a %s{shape}"
 
     [<TestMethod>]
     member _.``removeMany stops reading the flat list when every value has removed an element`` () =
@@ -1482,10 +1581,9 @@ type FlatListTests () =
         let items = Array.init 600 probe
         let result = FlatList.removeMany items (FlatList.ofArray input)
 
-        CollectionAssert.AreEqual (
-            removeEach (fun (a : HashProbe) (b : HashProbe) -> a.Value = b.Value) items input
-            |> Array.map _.Value,
-            FlatList.toArray result |> Array.map _.Value,
+        Assert.AreSequenceEqual (
+            removeEach (fun (a : HashProbe) (b : HashProbe) -> a.Value = b.Value) items input,
+            result,
             "FlatList.removeMany must remove the first 600 elements for 600 values"
         )
 
@@ -1502,7 +1600,7 @@ type FlatListTests () =
         let empty : FlatList<HashProbe> = FlatList.empty
         let result = FlatList.removeMany items empty
 
-        Assert.IsEmpty (FlatList.toArray result, "FlatList.removeMany must find nothing to remove from an empty flat list")
+        Assert.IsEmpty (result, "FlatList.removeMany must find nothing to remove from an empty flat list")
         Assert.AreEqual (0, hashes.Value, "FlatList.removeMany must not hash the values that it cannot remove from anything")
 
     [<TestMethod; DataRow(1, false); DataRow(255, false); DataRow(256, true)>]
@@ -1515,15 +1613,10 @@ type FlatListTests () =
         let result = FlatList.removeMany items (FlatList.ofArray input)
         let way = if counted then "count" else "search for"
 
-        Assert.HasCount (length, FlatList.toArray result, "FlatList.removeMany must remove none of the elements")
-        Assert.AreEqual (counted, hashes.Value > 0, $"FlatList.removeMany must %s{way} the values of %d{length} elements")
+        Assert.HasCount (length, result, "FlatList.removeMany must remove none of the elements")
+        assertCounted counted hashes.Value $"FlatList.removeMany must %s{way} the values of %d{length} elements"
 
-    [<TestMethod;
-      DataRow("integers", 1, false);
-      DataRow("integers", 1023, false);
-      DataRow("integers", 1024, true);
-      DataRow("enumeration", 1023, false);
-      DataRow("enumeration", 1024, true)>]
+    [<TestMethod; DynamicData(nameof FlatListTests.PrimitiveLengths)>]
     member _.``removeMany counts the values for a flat list of 1 024 primitive elements or more``
         (kind : string, length : int, counted : bool)
         =
@@ -1531,32 +1624,39 @@ type FlatListTests () =
         // the flat list next to nothing
         let allocated =
             match kind with
-            | "integers" -> allocatedByRemoval (Array.init 600 (fun index -> 10_000 + index)) (Array.init length id)
+            | "integers" ->
+                allocatedByRemoval FlatList.removeMany (Array.init 600 (fun index -> 10_000 + index)) (Array.init length id)
             | "enumeration" ->
                 allocatedByRemoval
+                    FlatList.removeMany
                     (Array.create 600 (enum<DayOfWeek> 100))
                     (Array.init length (fun index -> enum<DayOfWeek>(index % 7)))
             | other -> failwith $"Unknown kind of the elements: %s{other}"
 
-        let way = if counted then "count" else "search for"
-
-        Assert.AreEqual (
-            counted,
-            allocated > 5_000L,
-            $"FlatList.removeMany must %s{way} the values of %d{length} elements, it allocated %d{allocated} bytes"
-        )
+        if counted then
+            Assert.IsGreaterThan (
+                5_000L,
+                allocated,
+                $"FlatList.removeMany must count the values of %d{length} elements, which takes a dictionary"
+            )
+        else
+            Assert.IsLessThan (
+                5_000L,
+                allocated,
+                $"FlatList.removeMany must search for the values of %d{length} elements, without a dictionary"
+            )
 
     [<TestMethod>]
     member _.``removeMany gives the default comparer each value of a collection that it does not know as it was yielded`` () =
         // The collection says that it has 600 values and yields one object for all of them, so that a copy of the values in
-        // an array would hold the object under its last Id only
+        // an array would hold the object under its last identifier only
         let source = FlatList.ofArray (Array.init 1_000 MutableItem)
         let result = FlatList.removeMany (ReusingCollection 600) source
 
-        CollectionAssert.AreEqual (
-            Array.init 400 (fun index -> 600 + index),
-            FlatList.toArray result |> Array.map _.Id,
-            "FlatList.removeMany must remove the elements with the Ids that the collection yielded one after another"
+        Assert.AreSequenceEqual (
+            Array.init 400 (fun index -> MutableItem (600 + index)),
+            result,
+            "FlatList.removeMany must remove the elements with the identifiers that the collection yielded one after another"
         )
 
     [<TestMethod>]
@@ -1564,7 +1664,8 @@ type FlatListTests () =
         let source = FlatList.ofArray (Array.init 10 MutableItem)
         let reused = MutableItem 0
 
-        // One object is yielded twice with a new Id each time: a buffer of the values would hold it twice with the last Id
+        // One object is yielded twice with a new identifier each time: a buffer of the values would hold it twice with the
+        // last one
         let items = seq {
             for id in [ 3; 5 ] do
                 reused.Id <- id
@@ -1573,15 +1674,15 @@ type FlatListTests () =
 
         let result = FlatList.removeManyWith (MutableItemComparer ()) items source
 
-        CollectionAssert.AreEqual (
-            [| 0; 1; 2; 4; 6; 7; 8; 9 |],
-            FlatList.toArray result |> Array.map _.Id,
-            "FlatList.removeManyWith must remove the elements with the Ids that the sequence yielded one after another"
+        Assert.AreSequenceEqual (
+            [| 0; 1; 2; 4; 6; 7; 8; 9 |] |> Array.map MutableItem,
+            result,
+            "FlatList.removeManyWith must remove the elements with the identifiers that the sequence yielded one after another"
         )
 
     [<TestMethod>]
     member _.``removeMany gives the default comparer each value of a lazy sequence as it was yielded`` () =
-        // 600 values in a collection would be counted, where the dictionary would hold the object under its last Id
+        // 600 values in a collection would be counted, where the dictionary would hold the object under its last identifier
         let source = FlatList.ofArray (Array.init 1_000 MutableItem)
         let reused = MutableItem 0
 
@@ -1593,10 +1694,10 @@ type FlatListTests () =
 
         let result = FlatList.removeMany items source
 
-        CollectionAssert.AreEqual (
-            Array.init 400 (fun index -> 600 + index),
-            FlatList.toArray result |> Array.map _.Id,
-            "FlatList.removeMany must remove the elements with the Ids that the sequence yielded one after another"
+        Assert.AreSequenceEqual (
+            Array.init 400 (fun index -> MutableItem (600 + index)),
+            result,
+            "FlatList.removeMany must remove the elements with the identifiers that the sequence yielded one after another"
         )
 
     [<TestMethod>]
@@ -1609,7 +1710,7 @@ type FlatListTests () =
         let result = FlatList.removeMany items source
         let allocated = GC.GetAllocatedBytesForCurrentThread () - before
 
-        Assert.AreEqual (1_999, result.Length, "FlatList.removeMany must remove the one element that equals the million values")
+        Assert.HasCount (1_999, result, "FlatList.removeMany must remove the one element that equals the million values")
 
         // A dictionary that reserves an entry for each value takes 23 MB for them
         Assert.IsLessThan (

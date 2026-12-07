@@ -520,19 +520,34 @@ let private countedPrimitivesFrom = 1_024
 [<Literal>]
 let private reservedEntriesUpTo = 65_536
 
-/// Tells whether a comparer hashes as it equals, so that a dictionary finds the elements that it finds equal: the default
-/// comparer of the elements and the string comparers of the .NET libraries. Any other comparer has only Equals to go by,
-/// and one may find null equal to another element, which a dictionary cannot represent.
+/// The assembly of the core library of .NET.
+let private coreLibrary = typeof<obj>.Assembly
+
+/// <summary>
+/// Tells whether a comparer hashes as it equals, so that a dictionary finds the elements that it finds equal:
+/// <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/> and the string comparers of the .NET libraries.
+/// Any other comparer has only <see cref="M:System.Collections.Generic.IEqualityComparer`1.Equals(`0,`0)"/> to go by, and
+/// one may find <see langword="null"/> equal to another element, which a dictionary cannot represent.
+/// </summary>
+/// <remarks>
+/// <see cref="T:System.StringComparer"/> is abstract and any assembly may derive from it, so that the assembly of the
+/// class of the comparer is checked too.
+/// </remarks>
 let private hashesAsItEquals (comparer : IEqualityComparer<'T>) =
     obj.ReferenceEquals (comparer, EqualityComparer<'T>.Default)
     || (
         match box comparer with
-        | :? StringComparer as stringComparer -> obj.ReferenceEquals (stringComparer.GetType().Assembly, typeof<obj>.Assembly)
+        | :? StringComparer as stringComparer -> obj.ReferenceEquals (stringComparer.GetType().Assembly, coreLibrary)
         | _ -> false
     )
 
-/// The comparer of the keys of the dictionary of values, which wraps them because a dictionary rejects a null key and the
-/// elements of a flat list may be null. Null equals only null, as it does for the comparers that hashesAsItEquals accepts.
+/// <summary>
+/// The comparer of the keys of the dictionary of values, which wraps them because a dictionary rejects a
+/// <see langword="null"/> key and the elements of a flat list may be <see langword="null"/>. It finds such an element
+/// equal only to another one, as the comparers that
+/// <see cref="M:FSharp.Collections.Immutable.FlatList.hashesAsItEquals``1(System.Collections.Generic.IEqualityComparer{``0})"/>
+/// accepts do.
+/// </summary>
 let private keyComparerOf (comparer : IEqualityComparer<'T>) = {
     new IEqualityComparer<Arrays.NullableKey<'T>> with
         member _.Equals (left, right) =
@@ -555,9 +570,13 @@ let private keyComparerOf (comparer : IEqualityComparer<'T>) = {
                 | _ -> comparer.GetHashCode key.Key
 }
 
+/// <summary>
 /// The array without one element for each of the values: the first element that equals the value and that no earlier value
-/// has removed, as RemoveRange removes it. The values are counted in a dictionary, and one pass over the array removes the
-/// first elements of each value, as many as the value has been counted. The array itself comes back when nothing is removed.
+/// has removed, as
+/// <see cref="M:System.Collections.Immutable.ImmutableArray`1.RemoveRange(System.Collections.Generic.IEnumerable{`0},System.Collections.Generic.IEqualityComparer{`0})"/>
+/// removes it. The values are counted in a dictionary, and one pass over the array removes the first elements of each
+/// value, as many as the value has been counted. The array itself comes back when nothing is removed.
+/// </summary>
 let private removeByCounts (comparer : IEqualityComparer<'T>) (values : 'T array) (array : 'T array) =
     let counts =
         Dictionary<Arrays.NullableKey<'T>, int>(min values.Length reservedEntriesUpTo, keyComparerOf comparer)
@@ -610,9 +629,16 @@ let private isCounted (comparer : IEqualityComparer<'T>) (source : FlatList<'T>)
     && source.Length >= countedFrom
     && hashesAsItEquals comparer
 
+/// <summary>
 /// The number of the values of a collection that holds them, so that an array of them holds what it yields one by one.
 /// Only these types are known to: a collection of another type may yield one object again and again and change it between
 /// the values, although it knows how many there are.
+/// </summary>
+/// <remarks>
+/// <see cref="T:System.Collections.Generic.ICollection`1"/> and
+/// <see cref="T:System.Collections.Generic.IReadOnlyCollection`1"/> are not matched for that reason: any class may
+/// implement them, and they promise a count and an enumeration, nothing about the values.
+/// </remarks>
 [<return : Struct>]
 let private (|HeldValues|_|) (items : seq<'T>) =
     match items with
@@ -630,11 +656,14 @@ let private (|HeldValues|_|) (items : seq<'T>) =
         ValueSome values.Count
     | _ -> ValueNone
 
-/// The flat list without one element for each of the values, in a comparer. RemoveRange searches the flat list for each
-/// value, which is O(n * m) for m values, so that many values are counted, which is O(n + m), where the flat list and the
-/// comparer allow it. Counting needs all the values before the first element is removed, so that only the values that are
-/// held already are counted. RemoveRange searches for every other value as it reads it, so that the comparer sees each
-/// value as it was yielded.
+/// <summary>
+/// The flat list without one element for each of the values, in a comparer.
+/// <see cref="M:System.Collections.Immutable.ImmutableArray`1.RemoveRange(System.Collections.Generic.IEnumerable{`0},System.Collections.Generic.IEqualityComparer{`0})"/>
+/// searches the flat list for each value, which is O(n * m) for m values, so that many values are counted, which is
+/// O(n + m), where the flat list and the comparer allow it. Counting needs all the values before the first element is
+/// removed, so that only the values that are held already are counted. The search takes every other value as it reads it,
+/// so that the comparer sees each value as it was yielded.
+/// </summary>
 let private removeValues (comparer : IEqualityComparer<'T>) (items : seq<'T>) (source : FlatList<'T>) =
     match items with
     | HeldValues count when isCounted comparer source count ->
