@@ -495,10 +495,23 @@ let removeAt index (source : FlatList<'T>) =
 
 /// The number of values from which the removal counts them in a dictionary instead of searching for each of them. The
 /// search of the BCL is vectorized for the integers, so that it is faster below about 500 integers, and below about 100
-/// strings, and above it takes the time of each value for each element. At 512 counting is never much slower, and from
-/// there on it is faster, by two orders of magnitude for 2 000 strings in 10 000.
+/// strings, and above it takes the time of each value for each element. At 512 counting is never much slower, and in a
+/// long flat list it is faster from there on, dozens of times for thousands of strings.
 [<Literal>]
-let private removeByCountsFrom = 512
+let private countedValuesFrom = 512
+
+/// The number of elements from which the removal counts the values. Counting builds a dictionary of all the values before
+/// it reads the flat list, so that a short one is searched faster and without that memory: a million values against one
+/// integer take seven times as long when they are counted, and 52 MB instead of 80 B. Values that match nothing are the
+/// worst case of counting, which is faster than the search for strings and tuples from about 128 elements on.
+[<Literal>]
+let private countedElementsFrom = 256
+
+/// The same number for the primitive types and the enumerations, which the BCL compares without a call, most of them with
+/// SIMD instructions, so that counting pays off later for them: it is no slower from about 500 elements on, and clearly
+/// faster from about a thousand.
+[<Literal>]
+let private countedPrimitivesFrom = 1_024
 
 /// The most entries that the dictionary of the values reserves before it has seen them. The reservation saves the
 /// garbage of the resizes when the values differ, as they usually do (4 000 distinct integers: 81 KB allocated instead of
@@ -584,34 +597,56 @@ let private removeByCounts (comparer : IEqualityComparer<'T>) (values : 'T array
         Array.Copy (array, start, result, copied, array.Length - start)
         result
 
-/// Tells whether this many values are counted: there are enough of them, the comparer hashes as it equals, and the flat
-/// list that they are removed from is not empty, because counting would still hash every value to find nothing to remove.
+/// Tells whether this many values are counted for the flat list that they are removed from: there are enough values and
+/// enough elements for counting to pay off, and the comparer hashes as it equals.
 let private isCounted (comparer : IEqualityComparer<'T>) (source : FlatList<'T>) (count : int) =
-    count >= removeByCountsFrom
-    && not source.IsEmpty
+    let countedFrom =
+        if typeof<'T>.IsPrimitive || typeof<'T>.IsEnum then
+            countedPrimitivesFrom
+        else
+            countedElementsFrom
+
+    count >= countedValuesFrom
+    && source.Length >= countedFrom
     && hashesAsItEquals comparer
 
-/// The flat list without one element for each of the values that are in an array. A search for each value is O(n * m) for
-/// m values, so that from 512 values on the values are counted, which is O(n + m), where the comparer allows it.
-let private removeArrayValues (comparer : IEqualityComparer<'T>) (values : 'T array) (source : FlatList<'T>) =
-    if isCounted comparer source values.Length then
-        // When nothing is removed, the array under the flat list comes back, and so does the flat list that wraps it
-        wrapArray (removeByCounts comparer values (unwrapArray (nameof source) source))
-    else
-        source.RemoveRange (values, comparer)
+/// The number of the values of a collection that holds them, so that an array of them holds what it yields one by one.
+/// Only these types are known to: a collection of another type may yield one object again and again and change it between
+/// the values, although it knows how many there are.
+[<return : Struct>]
+let private (|HeldValues|_|) (items : seq<'T>) =
+    match items with
+    | :? ('T array) as values -> ValueSome values.Length
+    | :? FlatList<'T> as values -> ValueSome values.Length
+    | :? ('T list) as values -> ValueSome values.Length
+    | :? System.Collections.Immutable.ImmutableList<'T> as values -> ValueSome values.Count
+    | :? System.Collections.Immutable.ImmutableHashSet<'T> as values -> ValueSome values.Count
+    | :? System.Collections.Immutable.ImmutableSortedSet<'T> as values -> ValueSome values.Count
+    // These two are not sealed, and a class that derives from one of them may implement the enumeration again
+    | :? ResizeArray<'T> as values when Type.(=) (items.GetType (), typeof<ResizeArray<'T>>) -> ValueSome values.Count
+    | :? System.Collections.Generic.HashSet<'T> as values when
+        Type.(=) (items.GetType (), typeof<System.Collections.Generic.HashSet<'T>>)
+        ->
+        ValueSome values.Count
+    | _ -> ValueNone
 
-/// The flat list without one element for each of the values, in a comparer. Counting needs the number of the values before
-/// they are read, so that only an array, a flat list or another collection is counted. Any other sequence is read by
-/// RemoveRange as it comes, because it may yield one object again and again and change it between the values, and the
-/// comparer has to see each value as it was yielded.
+/// The flat list without one element for each of the values, in a comparer. RemoveRange searches the flat list for each
+/// value, which is O(n * m) for m values, so that many values are counted, which is O(n + m), where the flat list and the
+/// comparer allow it. Counting needs all the values before the first element is removed, so that only the values that are
+/// held already are counted. RemoveRange searches for every other value as it reads it, so that the comparer sees each
+/// value as it was yielded.
 let private removeValues (comparer : IEqualityComparer<'T>) (items : seq<'T>) (source : FlatList<'T>) =
     match items with
-    | :? ('T array) as values -> removeArrayValues comparer values source
-    | :? FlatList<'T> as values -> removeArrayValues comparer (unwrapArray (nameof items) values) source
-    | :? ICollection<'T> as values when isCounted comparer source values.Count ->
-        removeArrayValues comparer (Seq.toArray values) source
-    | :? IReadOnlyCollection<'T> as values when isCounted comparer source values.Count ->
-        removeArrayValues comparer (Seq.toArray values) source
+    | HeldValues count when isCounted comparer source count ->
+        let values =
+            match items with
+            | :? ('T array) as values -> values
+            | :? FlatList<'T> as values -> unwrapArray (nameof items) values
+            | _ -> Seq.toArray items
+
+        // When nothing is removed, the array under the flat list comes back, and so does the flat list that wraps it
+        wrapArray (removeByCounts comparer values (unwrapArray (nameof source) source))
+    // The same overload takes an array and a flat list: the one for an array was slower for short flat lists of strings
     | _ -> source.RemoveRange (items, comparer)
 
 [<CompiledName "RemoveMany">]
