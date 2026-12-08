@@ -221,3 +221,24 @@ let stableSort : StableSortOps<Stack<struct (int * char)>> = {
             |> Stack.sortByDescending id
             |> Stack.toArray
 }
+
+/// The functions of the module that compare the elements for an extreme, whose cost the tests bound.
+let extremes : ExtremesOps<Stack<int>> = {
+    Name = nameof Stack
+    OfSeq = Stack.ofSeq
+    Max = Stack.max
+    MaxBy = Stack.maxBy
+    Min = Stack.min
+    MinBy = Stack.minBy
+}
+
+/// The functions of the module whose code depends on the element type.
+let elements = {
+    new IElementOps with
+
+        member _.Name = nameof Stack
+
+        member _.Contains (value, items) = Stack.contains value (Stack.ofArray items)
+
+        member _.SortDescending items = Stack.ofArray items |> Stack.sortDescending |> Stack.toArray
+}

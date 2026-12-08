@@ -167,3 +167,27 @@ let stableSort : StableSortOps<IImmutableStack<struct (int * char)>> = {
     SortIntegersDescending = fun items -> ofSeq items |> IStack.sortDescending |> IStack.toArray
     SortIntegersByDescending = fun items -> ofSeq items |> IStack.sortByDescending id |> IStack.toArray
 }
+
+/// The functions of the module that compare the elements for an extreme, whose cost the tests bound.
+let extremes : ExtremesOps<IStack<int>> = {
+    Name = nameof IStack
+    OfSeq = fun items -> Stack.ofSeq items :> IStack<int>
+    Max = IStack.max
+    MaxBy = IStack.maxBy
+    Min = IStack.min
+    MinBy = IStack.minBy
+}
+
+/// The functions of the module whose code depends on the element type.
+let elements = {
+    new IElementOps with
+
+        member _.Name = nameof IStack
+
+        member _.Contains (value, items) = IStack.contains value (Stack.ofArray items :> IStack<_>)
+
+        member _.SortDescending items =
+            (Stack.ofArray items :> IStack<_>)
+            |> IStack.sortDescending
+            |> IStack.toArray
+}

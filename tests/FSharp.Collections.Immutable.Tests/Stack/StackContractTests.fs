@@ -28,3 +28,23 @@ type IStackSeqLikeTests () =
 [<TestClass; IStackTestCategory>]
 type IStackStableSortTests () =
     inherit StableSortContract<IImmutableStack<struct (int * char)>> (IStackOps.stableSort)
+
+/// The search and the descending sort of `Stack` for every element type.
+[<TestClass; StackTestCategory>]
+type StackElementPathsTests () =
+    inherit ElementPathsContract (StackOps.elements)
+
+/// The bounds on what the searches for an extreme of `Stack` allocate.
+[<TestClass; StackTestCategory>]
+type StackExtremesCostTests () =
+    inherit ExtremesCostContract<Stack<int>> (StackOps.extremes)
+
+/// The search and the descending sort of `IStack` for every element type.
+[<TestClass; IStackTestCategory>]
+type IStackElementPathsTests () =
+    inherit ElementPathsContract (IStackOps.elements)
+
+/// The bounds on what the searches for an extreme of `IStack` allocate.
+[<TestClass; IStackTestCategory>]
+type IStackExtremesCostTests () =
+    inherit ExtremesCostContract<IStack<int>> (IStackOps.extremes)
