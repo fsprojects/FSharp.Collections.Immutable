@@ -96,6 +96,7 @@
     <Compile Include="FrozenSet\FrozenSetOps.fs" />
     <Compile Include="FrozenSet\FrozenSetContractTests.fs" />
     <Compile Include="FrozenSet\FrozenSetTests.fs" />
+    <Compile Include="FrozenSet\FrozenSetSeqTests.fs" />
     <Compile Include="FrozenSet\FrozenSetComputationExpressionTests.fs" />
     <Compile Include="FrozenSet\FrozenSetOptionTests.fs" />
     <Compile Include="FrozenSet\FrozenSetTupleTests.fs" />
