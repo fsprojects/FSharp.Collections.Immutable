@@ -1018,9 +1018,36 @@ val removeAt : index : int -> source : FlatList<'T> -> FlatList<'T>
 /// <returns>The flat list without the elements; the input itself when no element equals any of the values.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="items"/> is <see langword="null"/> or a default flat list.</exception>
 /// <remarks>
-/// O(n * m) for m values. Each value removes the first element that equals it and that no earlier value has removed; a
-/// value that equals no remaining element removes nothing. The function wraps
-/// <see cref="M:System.Collections.Immutable.ImmutableArray`1.RemoveRange(System.Collections.Generic.IEnumerable{`0})"/>.
+/// <para>
+/// Each value removes the first element that equals it and that no earlier value has removed; a value that equals no
+/// remaining element removes nothing. The function wraps
+/// <see cref="M:System.Collections.Immutable.ImmutableArray`1.RemoveRange(System.Collections.Generic.IEnumerable{`0})"/>,
+/// which searches the flat list for each value: O(n * m) for m values.
+/// </para>
+/// <para>
+/// The function counts the values in a dictionary and removes the elements in one pass instead, O(n + m) with memory for
+/// the dictionary, when all of these hold:
+/// </para>
+/// <list type="bullet">
+/// <item><description>There are 512 values or more.</description></item>
+/// <item><description>
+/// The flat list has 256 elements or more, or 1 024 for primitive types and enumerations, which are searched faster.
+/// </description></item>
+/// <item><description>
+/// The values are in an array, a flat list, an F# list, a <see cref="T:System.Collections.Generic.List`1"/>, a
+/// <see cref="T:System.Collections.Generic.HashSet`1"/>, an <see cref="T:System.Collections.Immutable.ImmutableList`1"/>,
+/// an <see cref="T:System.Collections.Immutable.ImmutableHashSet`1"/> or an
+/// <see cref="T:System.Collections.Immutable.ImmutableSortedSet`1"/>.
+/// </description></item>
+/// </list>
+/// <para>
+/// The elements need hash codes that agree with their equality, as the keys of every dictionary do. Any other sequence,
+/// a collection of another type included, is read once, as it comes, and searched for each value, because it may yield
+/// one object again and again and change it between the values. A sequence that does not change a value after it has
+/// yielded it can be collected first, for example with
+/// <see cref="M:Microsoft.FSharp.Collections.SeqModule.ToArray``1(System.Collections.Generic.IEnumerable{``0})"/>,
+/// so that its values can be counted.
+/// </para>
 /// </remarks>
 [<CompiledName "RemoveMany">]
 val removeMany : items : seq<'T> -> source : FlatList<'T> -> FlatList<'T>
@@ -1051,9 +1078,40 @@ val removeManyAt : index : int -> count : int -> source : FlatList<'T> -> FlatLi
 /// <returns>The flat list without the elements; the input itself when no element equals any of the values.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="items"/> is <see langword="null"/> or a default flat list.</exception>
 /// <remarks>
-/// O(n * m) for m values. Each value removes the first element that equals it and that no earlier value has removed; a
-/// value that equals no remaining element removes nothing. The function wraps
-/// <see cref="M:System.Collections.Immutable.ImmutableArray`1.RemoveRange(System.Collections.Generic.IEnumerable{`0},System.Collections.Generic.IEqualityComparer{`0})"/>.
+/// <para>
+/// Each value removes the first element that equals it and that no earlier value has removed; a value that equals no
+/// remaining element removes nothing. The function wraps
+/// <see cref="M:System.Collections.Immutable.ImmutableArray`1.RemoveRange(System.Collections.Generic.IEnumerable{`0},System.Collections.Generic.IEqualityComparer{`0})"/>,
+/// which searches the flat list for each value: O(n * m) for m values.
+/// </para>
+/// <para>
+/// The function counts the values in a dictionary and removes the elements in one pass instead, O(n + m) with memory for
+/// the dictionary, when all of these hold:
+/// </para>
+/// <list type="bullet">
+/// <item><description>There are 512 values or more.</description></item>
+/// <item><description>
+/// The flat list has 256 elements or more, or 1 024 for primitive types and enumerations, which are searched faster.
+/// </description></item>
+/// <item><description>
+/// The values are in an array, a flat list, an F# list, a <see cref="T:System.Collections.Generic.List`1"/>, a
+/// <see cref="T:System.Collections.Generic.HashSet`1"/>, an <see cref="T:System.Collections.Immutable.ImmutableList`1"/>,
+/// an <see cref="T:System.Collections.Immutable.ImmutableHashSet`1"/> or an
+/// <see cref="T:System.Collections.Immutable.ImmutableSortedSet`1"/>.
+/// </description></item>
+/// <item><description>
+/// The comparer is <see cref="P:System.Collections.Generic.EqualityComparer`1.Default"/> or a
+/// <see cref="T:System.StringComparer"/> of the .NET libraries. Any other comparer is only asked whether two elements are
+/// equal, because it may find null equal to another element, which a dictionary cannot represent.
+/// </description></item>
+/// </list>
+/// <para>
+/// Any other sequence, a collection of another type included, is read once, as it comes, and searched for each value,
+/// because it may yield one object again and again and change it between the values. A sequence that does not change a
+/// value after it has yielded it can be collected first, for example with
+/// <see cref="M:Microsoft.FSharp.Collections.SeqModule.ToArray``1(System.Collections.Generic.IEnumerable{``0})"/>,
+/// so that its values can be counted.
+/// </para>
 /// </remarks>
 [<CompiledName "RemoveManyWith">]
 val removeManyWith : comparer : IEqualityComparer<'T> -> items : seq<'T> -> source : FlatList<'T> -> FlatList<'T>
