@@ -49,6 +49,7 @@
     <Compile Include="Contracts\SeqLike\SeqLikeRandomContract.fs" />
     <Compile Include="Contracts\SeqLike\SeqLikeContract.fs" />
     <Compile Include="Contracts\SeqCreationContract.fs" />
+    <Compile Include="Contracts\SeqModuleContract.fs" />
     <Compile Include="Contracts\IndexedContract.fs" />
     <Compile Include="Contracts\StableSortContract.fs" />
     <Compile Include="Contracts\CostContract.fs" />
@@ -80,6 +81,7 @@
     <Compile Include="IndexedList\IIndexedListOps.fs" />
     <Compile Include="IndexedList\IndexedListContractTests.fs" />
     <Compile Include="IndexedList\IndexedListTests.fs" />
+    <Compile Include="IndexedList\IndexedListSeqTests.fs" />
     <Compile Include="IndexedList\IndexedListRangeTests.fs" />
     <Compile Include="IndexedList\IIndexedListTests.fs" />
     <Compile Include="IndexedList\IndexedListBuilderTests.fs" />
