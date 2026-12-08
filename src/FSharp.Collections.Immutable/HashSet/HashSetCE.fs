@@ -125,5 +125,3 @@ type HashSetCE<'T> (comparer : System.Collections.Generic.IEqualityComparer<'T>)
         let builder = ImmutableHashSet.CreateBuilder<'T> comparer
         buffer builder
         builder.ToImmutable ()
-
-#warnon 1204

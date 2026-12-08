@@ -123,5 +123,3 @@ type HashSetCE<'T> =
 
     /// <summary>Collects the elements of the expression.</summary>
     member Run : buffer : HashSetBuffer<'T> -> HashSet<'T>
-
-#warnon 1204
