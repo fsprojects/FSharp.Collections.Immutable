@@ -63,6 +63,7 @@
     <Compile Include="FlatList\FlatListSeqTests.fs" />
     <Compile Include="FlatList\FlatListElements.fs" />
     <Compile Include="FlatList\FlatListElementAssert.fs" />
+    <Compile Include="Contracts\ElementPathsContract.fs" />
     <Compile Include="FlatList\FlatListContainsTests.fs" />
     <Compile Include="FlatList\FlatListMaxMinTests.fs" />
     <Compile Include="FlatList\FlatListDescendingSortTests.fs" />

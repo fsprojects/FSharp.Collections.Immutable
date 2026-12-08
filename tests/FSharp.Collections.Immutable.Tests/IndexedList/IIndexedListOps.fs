@@ -240,3 +240,17 @@ let cost : CostOps<IIndexedList<int>> = {
     ConcatLength = fun lists -> IIndexedList.concat lists |> IndexedList.length
     CollectLength = fun mapping list -> IIndexedList.collect mapping list |> IndexedList.length
 }
+
+/// The functions of the module whose code depends on the element type.
+let elements = {
+    new IElementOps with
+
+        member _.Name = nameof IIndexedList
+
+        member _.Contains (value, items) = IIndexedList.contains value (ofSeq items)
+
+        member _.SortDescending items =
+            ofSeq items
+            |> IIndexedList.sortDescending
+            |> IIndexedList.toArray
+}

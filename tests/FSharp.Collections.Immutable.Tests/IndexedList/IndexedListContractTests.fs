@@ -57,3 +57,13 @@ type IndexedListCostTests () =
 [<TestClass; IIndexedListTestCategory>]
 type IIndexedListCostTests () =
     inherit CostContract<IIndexedList<int>> (IIndexedListOps.cost)
+
+/// The search and the descending sort of `IndexedList` for every element type.
+[<TestClass; IndexedListTestCategory>]
+type IndexedListElementPathsTests () =
+    inherit ElementPathsContract (IndexedListOps.elements)
+
+/// The search and the descending sort of `IIndexedList` for every element type.
+[<TestClass; IIndexedListTestCategory>]
+type IIndexedListElementPathsTests () =
+    inherit ElementPathsContract (IIndexedListOps.elements)
