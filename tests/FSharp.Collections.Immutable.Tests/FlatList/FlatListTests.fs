@@ -136,14 +136,17 @@ type internal ReusingCollection (count : int) =
     }
 
     interface ICollection<MutableItem> with
+
         member _.Count = count
         member _.IsReadOnly = true
         member _.Add _ = raise (NotSupportedException ())
         member _.Clear () = raise (NotSupportedException ())
         member _.Contains _ = raise (NotSupportedException ())
+
         member _.CopyTo (array, arrayIndex) =
             items
             |> Seq.iteri (fun index item -> array[arrayIndex + index] <- item)
+
         member _.Remove _ = raise (NotSupportedException ())
 
     interface IReadOnlyCollection<MutableItem> with

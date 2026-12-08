@@ -549,7 +549,9 @@ let private hashesAsItEquals (comparer : IEqualityComparer<'T>) =
 /// accepts do.
 /// </summary>
 let private keyComparerOf (comparer : IEqualityComparer<'T>) = {
+
     new IEqualityComparer<Arrays.NullableKey<'T>> with
+
         member _.Equals (left, right) =
             // A value type has no null to tell apart, and the check is folded away for it
             if typeof<'T>.IsValueType then
