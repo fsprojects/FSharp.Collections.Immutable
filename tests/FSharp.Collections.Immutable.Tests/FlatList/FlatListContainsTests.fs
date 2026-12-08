@@ -164,6 +164,15 @@ type FlatListContainsTests () =
     /// Every pattern of a nan of a Half, with every other one.
     static member HalfNanRows = ContainsChecks.pairs ContainsChecks.halfNans
 
+    /// The names of the pairs of strings that a comparison of a culture finds equal, each pair in both orders.
+    static member OrdinalPairRows = seq {
+        let names = [| "decomposed accent"; "soft hyphen"; "zero-width space"; "nul"; "nul after a letter" |]
+
+        for name in names do
+            for swapped in [| false; true |] do
+                struct (name, swapped)
+    }
+
     [<TestMethod; DynamicData(nameof BclPathsData.Rows, typeof<BclPathsData>)>]
     member _.``contains finds what Array.contains finds`` (name : string, length : int) =
         ElementGenerators.withElements name length ContainsChecks.finds
@@ -198,13 +207,8 @@ type FlatListContainsTests () =
             $"FlatList.contains of %s{name} must search with the BCL, which is many times faster than the generic equality"
         )
 
-    [<TestMethod;
-      DataRow "decomposed accent";
-      DataRow "soft hyphen";
-      DataRow "zero-width space";
-      DataRow "nul";
-      DataRow "nul after a letter">]
-    member _.``contains compares strings ordinally, as Array.contains does`` (name : string) =
+    [<TestMethod; DynamicData(nameof FlatListContainsTests.OrdinalPairRows)>]
+    member _.``contains compares strings ordinally, as Array.contains does`` (name : string, swapped : bool) =
         // A comparison of a culture finds each pair equal and the ordinal comparison does not, whatever the culture is
         let struct (first, second) =
             match name with
@@ -215,14 +219,19 @@ type FlatListContainsTests () =
             | "nul after a letter" -> struct ("a", "a" + ElementGenerators.nul)
             | _ -> invalidArg (nameof name) $"Unknown pair %s{name}"
 
-        for struct (element, probe) in [| struct (first, second); struct (second, first) |] do
-            let source = [| element |]
+        let struct (element, probe) =
+            if swapped then
+                struct (second, first)
+            else
+                struct (first, second)
 
-            Assert.AreEqual<bool>(
-                Array.contains probe source,
-                FlatList.contains probe (FlatList.ofArray source),
-                $"FlatList.contains must compare the strings of the pair %s{name} as Array.contains does"
-            )
+        let source = [| element |]
+
+        Assert.AreEqual<bool>(
+            Array.contains probe source,
+            FlatList.contains probe (FlatList.ofArray source),
+            $"FlatList.contains must compare the strings of the pair %s{name} as Array.contains does"
+        )
 
     [<TestMethod; DynamicData(nameof FlatListContainsTests.DoubleNanRows)>]
     member _.``contains does not find a nan of any bit pattern among the nans of any other``
@@ -286,7 +295,8 @@ type FlatListContainsTests () =
     member _.``contains does not find a nan, as Array.contains does not`` (length : int) =
         let nans = Array.create (max length 1) nan
         let nans32 = Array.create (max length 1) Single.NaN
-        let mixed = Array.init (max length 1) (fun index -> if index % 2 = 0 then nan else 1.0)
+        // Two elements at least, so that a number is always among them
+        let mixed = Array.init (max length 2) (fun index -> if index % 2 = 0 then nan else 1.0)
 
         Assert.IsFalse (FlatList.contains nan (FlatList.ofArray nans), "FlatList.contains must not find a nan among nans")
         Assert.IsFalse (
@@ -297,8 +307,4 @@ type FlatListContainsTests () =
             FlatList.contains nan (FlatList.ofArray mixed),
             "FlatList.contains must not find a nan among numbers and nans"
         )
-        Assert.AreEqual<bool>(
-            length > 1,
-            FlatList.contains 1.0 (FlatList.ofArray mixed),
-            "FlatList.contains must find a number among nans"
-        )
+        Assert.IsTrue (FlatList.contains 1.0 (FlatList.ofArray mixed), "FlatList.contains must find a number among nans")

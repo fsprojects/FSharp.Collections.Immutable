@@ -45,7 +45,7 @@ module private MaxMinChecks =
 
     /// <summary>
     /// Asserts that <see cref="M:FSharp.Collections.Immutable.FlatList.Max``1(System.Collections.Immutable.ImmutableArray{``0})"/>
-    /// (<c>isMax</c>) or <see cref="M:FSharp.Collections.Immutable.FlatList.Min``1(System.Collections.Immutable.ImmutableArray{``0})"/>
+    /// (<paramref name="isMax"/>) or <see cref="M:FSharp.Collections.Immutable.FlatList.Min``1(System.Collections.Immutable.ImmutableArray{``0})"/>
     /// returns what the FSharp.Core function returns, and throws what it throws for an empty flat list.
     /// </summary>
     let extreme (isMax : bool) = {
@@ -160,9 +160,11 @@ module private MaxMinChecks =
     }
 
     /// <summary>
-    /// Asserts that the <c>max</c>, <c>min</c>, <c>maxBy</c> and <c>minBy</c> of
-    /// <see cref="T:FSharp.Collections.Immutable.FlatList.Parallel"/> return what the functions of
-    /// <see cref="T:Microsoft.FSharp.Collections.ArrayModule.Parallel"/> return.
+    /// Asserts that <see cref="M:FSharp.Collections.Immutable.FlatList.Parallel.Max``1(System.Collections.Immutable.ImmutableArray{``0})"/>,
+    /// <see cref="M:FSharp.Collections.Immutable.FlatList.Parallel.Min``1(System.Collections.Immutable.ImmutableArray{``0})"/>,
+    /// <see cref="M:FSharp.Collections.Immutable.FlatList.Parallel.MaxBy``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},System.Collections.Immutable.ImmutableArray{``0})"/>
+    /// and <see cref="M:FSharp.Collections.Immutable.FlatList.Parallel.MinBy``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},System.Collections.Immutable.ImmutableArray{``0})"/>
+    /// return what the functions of <see cref="T:Microsoft.FSharp.Collections.ArrayModule.Parallel"/> return.
     /// </summary>
     let parallelExtremes = {
 
@@ -366,9 +368,11 @@ type FlatListMaxMinTests () =
             )
 
 /// <summary>
-/// The <c>max</c>, <c>min</c>, <c>maxBy</c> and <c>minBy</c> of
-/// <see cref="T:FSharp.Collections.Immutable.FlatList.Parallel"/> against the functions of
-/// <see cref="T:Microsoft.FSharp.Collections.ArrayModule.Parallel"/>.
+/// <see cref="M:FSharp.Collections.Immutable.FlatList.Parallel.Max``1(System.Collections.Immutable.ImmutableArray{``0})"/>,
+/// <see cref="M:FSharp.Collections.Immutable.FlatList.Parallel.Min``1(System.Collections.Immutable.ImmutableArray{``0})"/>,
+/// <see cref="M:FSharp.Collections.Immutable.FlatList.Parallel.MaxBy``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},System.Collections.Immutable.ImmutableArray{``0})"/>
+/// and <see cref="M:FSharp.Collections.Immutable.FlatList.Parallel.MinBy``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},System.Collections.Immutable.ImmutableArray{``0})"/>
+/// against the functions of <see cref="T:Microsoft.FSharp.Collections.ArrayModule.Parallel"/>.
 /// </summary>
 /// <remarks>
 /// The functions are inline, so that the comparison of the elements is compiled for their type: a number is compared

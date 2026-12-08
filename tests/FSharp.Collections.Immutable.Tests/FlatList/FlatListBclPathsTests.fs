@@ -44,8 +44,7 @@ module private CallChecks =
         let list = FlatList.ofArray source
         let name = typeof<'T>.Name
 
-        Assert.AreEqual<bool>(
-            Array.contains absent source,
+        Assert.IsFalse (
             FlatList.contains absent list,
             $"FlatList.contains must not find a value that is absent in %s{name}, length %d{source.Length}"
         )

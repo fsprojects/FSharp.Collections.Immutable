@@ -65,23 +65,20 @@ type FlatListAllocationTests () =
                 FlatList.min integers
         let ofFloats () = if isMax then FlatList.max floats else FlatList.min floats
 
-        Assert.AreEqual<int>(
-            (if isMax then
-                 Array.max Compared.integers
-             else
-                 Array.min Compared.integers),
-            ofIntegers (),
-            $"FlatList.%s{name} must return the same integer as Array.%s{name}"
-        )
+        let expectedInteger =
+            if isMax then
+                Array.max Compared.integers
+            else
+                Array.min Compared.integers
 
-        Assert.AreEqual<float>(
-            (if isMax then
-                 Array.max Compared.floats
-             else
-                 Array.min Compared.floats),
-            ofFloats (),
-            $"FlatList.%s{name} must return the same float as Array.%s{name}"
-        )
+        let expectedFloat =
+            if isMax then
+                Array.max Compared.floats
+            else
+                Array.min Compared.floats
+
+        Assert.AreEqual<int>(expectedInteger, ofIntegers (), $"FlatList.%s{name} must return the same integer as Array.%s{name}")
+        Assert.AreEqual<float>(expectedFloat, ofFloats (), $"FlatList.%s{name} must return the same float as Array.%s{name}")
 
         // An integer takes the path of the BCL, which boxes nothing in any build
         AllocationAssert.LessThan (
@@ -190,8 +187,11 @@ type FlatListAllocationTests () =
         )
 
 /// <summary>
-/// The <c>max</c>, <c>min</c>, <c>maxBy</c> and <c>minBy</c> of
-/// <see cref="T:FSharp.Collections.Immutable.FlatList.Parallel"/> box none of the elements in their comparisons.
+/// <see cref="M:FSharp.Collections.Immutable.FlatList.Parallel.Max``1(System.Collections.Immutable.ImmutableArray{``0})"/>,
+/// <see cref="M:FSharp.Collections.Immutable.FlatList.Parallel.Min``1(System.Collections.Immutable.ImmutableArray{``0})"/>,
+/// <see cref="M:FSharp.Collections.Immutable.FlatList.Parallel.MaxBy``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},System.Collections.Immutable.ImmutableArray{``0})"/>
+/// and <see cref="M:FSharp.Collections.Immutable.FlatList.Parallel.MinBy``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},System.Collections.Immutable.ImmutableArray{``0})"/>
+/// box none of the elements in their comparisons.
 /// </summary>
 [<TestClass; FlatListTestCategory; ParallelTestCategory>]
 type FlatListParallelAllocationTests () =
