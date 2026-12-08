@@ -212,8 +212,8 @@ let private containsByEquality (value : 'T) (items : 'T array) = Array.contains 
 // a few times slower than the search of the BCL, and tens to hundreds of times slower for the types that the BCL
 // searches with vector instructions: the shorter the element and the longer the array, the wider the gap.
 // Array.IndexOf gives the answer of the equality of F# for the types of ElementTypes.isBitwise and for the enumerations
-// (the BCL searches these with vector instructions), for the types of ElementTypes.isEquatableByValue, and for a
-// floating-point number once a nan is left out. Every other type keeps the equality of F#.
+// (the BCL searches these with vector instructions), for the types of ElementTypes.isEquatableByValue, and for a float
+// or a float32 once a nan is left out. Every other type keeps the equality of F#.
 [<CompiledName "Contains">]
 let contains (value : 'T) (array : FlatList<'T>) =
     let items = unwrapArray (nameof array) array
@@ -224,7 +224,7 @@ let contains (value : 'T) (array : FlatList<'T>) =
         || ElementTypes.isEquatableByValue<'T>()
     then
         Array.IndexOf<'T>(items, value) >= 0
-    elif ElementTypes.isFloatingPoint<'T>() then
+    elif ElementTypes.hasIeeeEquality<'T>() then
         // F# finds nan unequal to every value, and the default comparer of the BCL finds it equal to itself: nothing
         // equals a nan
         not (ElementTypes.isNaN value)

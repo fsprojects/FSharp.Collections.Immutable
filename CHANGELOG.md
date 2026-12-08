@@ -27,10 +27,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   value, as `ImmutableArray<'T>.Builder.Replace` does, where `FlatList.replace` throws `ArgumentException`.
 * `FlatList` runs as fast as the BCL where the BCL gives the result of the FSharp.Core function for every input.
   `contains` searches with `Array.IndexOf` in a flat list of Booleans, characters, integers, enumerations,
-  floating-point numbers, strings, decimals, dates and times, time spans and GUIDs. `max` and `min` find the greatest and
-  the smallest element of a flat list of integers that holds at least 1 KiB with the vector search of
-  `System.Linq.Enumerable`; integers of 8 bytes take that path only on hardware with AVX-512VL, which has the vector
-  instruction for them. `sortDescending` sorts a flat list of Booleans, characters and integers with the sort of the BCL.
+  floating-point numbers (`float`, `float32`, `Half` and `NFloat`), strings, decimals, dates and times, time spans and
+  GUIDs. `max` and `min` find the greatest and the smallest element of a flat list of integers that holds at least 1 KiB
+  with the vector search of `System.Linq.Enumerable`; integers of 8 bytes take that path only on hardware with AVX-512VL,
+  which has the vector instruction for them. `sortDescending` sorts a flat list of Booleans, characters and integers with
+  the sort of the BCL.
   `max`, `min`, `maxBy`, `minBy`, `sortDescending` and `sortByDescending` of `FlatList`, and `max`, `min`, `maxBy` and
   `minBy` of `FlatList.Parallel`, are inline, as the FSharp.Core functions are, so that the F# compiler compares the
   elements of a numeric type, a character, a Boolean, a string, a decimal, a date and a time or an enumeration without

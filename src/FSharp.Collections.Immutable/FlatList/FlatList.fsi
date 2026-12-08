@@ -435,10 +435,12 @@ val binarySearchWithComparer : comparer : IComparer<'T> -> value : 'T -> array :
 /// equality of the BCL and the equality of F# are the same relation for every value. These are a Boolean, a character,
 /// an integer and an enumeration, which the BCL searches with vector instructions, and a string, a decimal,
 /// <see cref="T:System.DateTime"/>, <see cref="T:System.DateTimeOffset"/>, <see cref="T:System.DateOnly"/>,
-/// <see cref="T:System.TimeOnly"/>, <see cref="T:System.TimeSpan"/> and <see cref="T:System.Guid"/>, which it searches
-/// one element after another. A floating-point number is searched in the same way, after the check that the value is
-/// not <c>nan</c>: F# finds <c>nan</c> equal to nothing, not even to another <c>nan</c>, and the BCL finds it equal to
-/// itself.
+/// <see cref="T:System.TimeOnly"/>, <see cref="T:System.TimeSpan"/>, <see cref="T:System.Guid"/>,
+/// <see cref="T:System.Half"/> and <see cref="T:System.Runtime.InteropServices.NFloat"/>, which it searches one element
+/// after another. A <see cref="T:System.Double"/> or a <see cref="T:System.Single"/> is searched in the same way, after
+/// the check that the value is not <c>nan</c>: F# finds <c>nan</c> equal to nothing, not even to another <c>nan</c>, and
+/// the BCL finds it equal to itself. The <c>nan</c> of <see cref="T:System.Half"/> and of
+/// <see cref="T:System.Runtime.InteropServices.NFloat"/> is equal to itself for F# too, so they need no check.
 /// </para>
 /// <para>
 /// Every other element type goes through

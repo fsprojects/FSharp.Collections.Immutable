@@ -16,7 +16,7 @@
 module internal FSharp.Collections.Immutable.ElementTypes
 
 open System
-open System.Runtime.CompilerServices
+open System.Runtime.InteropServices
 
 /// <summary>
 /// Tells whether the element type is an integer type: a signed or an unsigned integer of 1, 2, 4 or 8 bytes, or
@@ -52,8 +52,8 @@ let inline isInteger<'T> () : bool =
 /// <remarks>
 /// F# compares two values of these types as the bits that they hold, and the BCL compares them as the same bits, so that
 /// the equality and the order are the same whatever the values are. The BCL searches arrays of them with vector
-/// instructions. A floating-point type is not here: F# finds <c>nan</c> unequal to every value, and the default comparer
-/// of the BCL finds it equal to itself.
+/// instructions. No floating-point type is here: equal values of one can differ in their bits, as the zeros of both signs
+/// do.
 /// </remarks>
 let inline isBitwise<'T> () : bool =
     isInteger<'T>()
@@ -61,23 +61,25 @@ let inline isBitwise<'T> () : bool =
     || Type.(=) (typeof<'T>, typeof<bool>)
 
 /// <summary>
-/// Tells whether the element type is a type of the BCL without a floating-point part, whose default equality comparer
-/// finds two values equal exactly where F# equality does.
+/// Tells whether the element type is a type of the BCL whose default equality comparer finds two values equal exactly
+/// where F# equality does.
 /// </summary>
 /// <remarks>
 /// <para>
 /// The types are <see cref="T:System.String"/> (an ordinal comparison), <see cref="T:System.Decimal"/>,
 /// <see cref="T:System.DateTime"/>, <see cref="T:System.DateTimeOffset"/>, <see cref="T:System.TimeSpan"/>,
-/// <see cref="T:System.Guid"/>, <see cref="T:System.DateOnly"/> and <see cref="T:System.TimeOnly"/>. All of them are
-/// sealed and have neither a floating-point part nor a structure, and F# equality of them is the relation of the default
-/// equality comparer of the BCL, which calls <see cref="M:System.IEquatable`1.Equals(`0)"/>: an ordinal comparison for a
-/// string. The tests of the search check that the two agree for each of the types.
+/// <see cref="T:System.Guid"/>, <see cref="T:System.DateOnly"/>, <see cref="T:System.TimeOnly"/>,
+/// <see cref="T:System.Half"/> and <see cref="T:System.Runtime.InteropServices.NFloat"/>. All of them are sealed and F#
+/// compares none of them part by part: its equality of them is the relation of the default equality comparer of the BCL,
+/// which calls <see cref="M:System.IEquatable`1.Equals(`0)"/>. That is an ordinal comparison for a string, and for
+/// <see cref="T:System.Half"/> and <see cref="T:System.Runtime.InteropServices.NFloat"/> one that finds a <c>nan</c>
+/// equal to a <c>nan</c>. The tests of the search check that the two agree for each of the types.
 /// </para>
 /// <para>
 /// The list is closed on purpose. A type that the library does not know can have an
 /// <see cref="M:System.Object.Equals(System.Object)"/> that differs from its <see cref="T:System.IEquatable`1"/>
-/// implementation, and a type with a floating-point part, such as a record or a tuple of numbers, has the equality of F#
-/// that finds <c>nan</c> unequal to itself.
+/// implementation, and a type that F# compares part by part, such as a record or a tuple with a floating-point field,
+/// finds a <c>nan</c> in it unequal to itself.
 /// </para>
 /// </remarks>
 let inline isEquatableByValue<'T> () : bool =
@@ -89,28 +91,35 @@ let inline isEquatableByValue<'T> () : bool =
     || Type.(=) (typeof<'T>, typeof<Guid>)
     || Type.(=) (typeof<'T>, typeof<DateOnly>)
     || Type.(=) (typeof<'T>, typeof<TimeOnly>)
+    || Type.(=) (typeof<'T>, typeof<Half>)
+    || Type.(=) (typeof<'T>, typeof<NFloat>)
 
 /// <summary>
-/// Tells whether a value of the element type is <c>nan</c>, for <see cref="T:System.Double"/> and
-/// <see cref="T:System.Single"/>, and <see langword="false"/> for every other element type.
+/// Tells whether a value is <c>nan</c> for <see cref="T:System.Double"/> and <see cref="T:System.Single"/>, the element
+/// types of <see cref="M:FSharp.Collections.Immutable.ElementTypes.hasIeeeEquality``1"/>, and is
+/// <see langword="false"/> for every other element type.
 /// </summary>
 /// <remarks>
-/// <see cref="M:System.Runtime.CompilerServices.Unsafe.As``2(``0@)"/> reads the value as the floating-point type that the
-/// test of the element type has proved it to be.
+/// The runtime removes the box and the unbox of a value type, so that the test is one comparison of the value with itself.
 /// </remarks>
 let inline isNaN<'T> (value : 'T) : bool =
-    let mutable probe = value
-
     if Type.(=) (typeof<'T>, typeof<float>) then
-        Double.IsNaN (Unsafe.As<'T, float> &probe)
+        Double.IsNaN (unbox<float>(box value))
     elif Type.(=) (typeof<'T>, typeof<float32>) then
-        Single.IsNaN (Unsafe.As<'T, float32> &probe)
+        Single.IsNaN (unbox<float32>(box value))
     else
         false
 
 /// <summary>
-/// Tells whether the element type is <see cref="T:System.Double"/> or <see cref="T:System.Single"/>.
+/// Tells whether F# compares the values of the element type as IEEE 754 does, where a <c>nan</c> equals nothing: this is
+/// so for <see cref="T:System.Double"/> and <see cref="T:System.Single"/> alone.
 /// </summary>
-let inline isFloatingPoint<'T> () : bool =
+/// <remarks>
+/// <see cref="T:System.Half"/> and <see cref="T:System.Runtime.InteropServices.NFloat"/> are floating-point types too, and
+/// implement <see cref="T:System.Numerics.IFloatingPointIeee754`1"/>, but F# compares them with their
+/// <see cref="M:System.Object.Equals(System.Object)"/>, which finds a <c>nan</c> equal to a <c>nan</c>, as the BCL does.
+/// A test through that interface would take them for the two types here.
+/// </remarks>
+let inline hasIeeeEquality<'T> () : bool =
     Type.(=) (typeof<'T>, typeof<float>)
     || Type.(=) (typeof<'T>, typeof<float32>)
