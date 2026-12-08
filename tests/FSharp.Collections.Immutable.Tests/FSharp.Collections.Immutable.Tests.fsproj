@@ -95,6 +95,7 @@
     <Compile Include="Queue\IQueueOps.fs" />
     <Compile Include="Queue\QueueContractTests.fs" />
     <Compile Include="Queue\QueueTests.fs" />
+    <Compile Include="Queue\QueueSeqTests.fs" />
     <Compile Include="Queue\IQueueTests.fs" />
     <Compile Include="Queue\QueueComputationExpressionTests.fs" />
     <Compile Include="Queue\QueueOptionTests.fs" />
