@@ -129,5 +129,3 @@ type SortedSetCE<'T when 'T : comparison> =
 
     /// <summary>Collects the elements of the expression.</summary>
     member Run : buffer : SortedSetBuffer<'T> -> SortedSet<'T>
-
-#warnon 1204

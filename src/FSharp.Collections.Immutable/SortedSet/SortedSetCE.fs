@@ -131,5 +131,3 @@ type SortedSetCE<'T when 'T : comparison> (comparer : System.Collections.Generic
         let builder = ImmutableSortedSet.CreateBuilder<'T> comparer
         buffer builder
         builder.ToImmutable ()
-
-#warnon 1204
