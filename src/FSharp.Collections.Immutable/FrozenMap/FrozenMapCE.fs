@@ -206,5 +206,3 @@ type FrozenMapCE<'Key when 'Key : not null> (keyComparer : IEqualityComparer<'Ke
         buffer bindings
         // ToFrozenDictionary reads a dictionary whose comparer equals the given one without building another one
         FrozenDictionary.ToFrozenDictionary (bindings, keyComparer)
-
-#warnon 1204

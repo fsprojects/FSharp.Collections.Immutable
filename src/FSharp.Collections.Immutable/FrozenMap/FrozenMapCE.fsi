@@ -207,5 +207,3 @@ type FrozenMapCE<'Key when 'Key : not null> =
 
     /// <summary>Collects the bindings of the expression and freezes them.</summary>
     member Run : buffer : FrozenMapBuffer<'Key, 'Value> -> FrozenMap<'Key, 'Value>
-
-#warnon 1204
