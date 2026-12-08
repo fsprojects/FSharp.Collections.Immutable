@@ -28,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * The `IMap` module works on any `IImmutableDictionary<'Key, 'Value>` with the same functions, except the creation, builder and comparer functions and `containsValue`, which the interface does not declare, and has the nested modules `Tuple` and `ValueTuple` too. Its `add` is the `Add` of the interface and its `containsBinding` the `Contains` of a `KeyValuePair`. Its transformations keep the implementation and the comparers of the map; `map` and `choose` return a `HashMap`.
 * The `FSharp.Collections.Immutable.Option` and `FSharp.Collections.Immutable.Tuple` namespaces have `HashMap` and `IMap` modules that repeat the functions that use value options or return struct tuples with options and reference tuples.
 * `hashMap { }` builds a hash map from `yield struct (key, value)` and `yield KeyValuePair (key, value)`; `HashMapCE` takes a key comparer, and a `null` one throws `ArgumentNullException`. Its `yield!` and `for` take spans and memories too.
+* `Seq.toHashMap` takes the bindings in the three shapes too: it is a static member of a type `Seq`, because a function of a module takes one shape.
 
 ### Changed
 
@@ -38,13 +39,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * `FlatList.sub` has the meaning of `Array.sub`: `sub array startIndex count` returns `count` elements from `startIndex`. It was `sub start stop list`.
 * The nested `FlatList.Builder` module is now the `FlatListBuilder` module.
 * `HashMap.tryFind` returns a `voption`, where it returned an `option`; `FSharp.Collections.Immutable.Option.HashMap.tryFind` returns the `option`.
-* `HashMap.ofSeq` keeps the last binding of a repeated key, where it threw `ArgumentException` for a key that is bound to two different values.
+* `HashMap.ofSeq` and `Seq.toHashMap` keep the last binding of a repeated key, where they threw `ArgumentException` for a key that is bound to two different values.
 * `HashMap.ofSeq` throws `ArgumentNullException` for a default flat list given as a sequence, where it threw `InvalidOperationException`.
 * `HashMap.filter` returns the bindings that satisfy the predicate, where it returned all the bindings of the hash map.
 
 ### Removed
 
-* The functions of the `Seq` module that gave second names to the conversions of the collection modules, all but `Seq.toFlatList`: use `FlatList.toSeq` for `Seq.ofFlatList`, and likewise the `toSeq` and `ofSeq` of the module of each other collection.
+* The functions of the `Seq` module that gave second names to the conversions of the collection modules, all but the `to*` ones, which end a pipeline of `Seq` functions with a collection: use `FlatList.toSeq` for `Seq.ofFlatList`, and likewise the `toSeq` of the module of each other collection.
 * `FlatList.index`, `indexWith`, `lastIndex` and `lastIndexWith`: use `indexOf`, `indexOfWith`, `lastIndexOf` and `lastIndexOfWith`. They compare in `EqualityComparer<'T>.Default`, where the removed functions compared in F# structural equality: elements that are arrays, or types whose `Equals` differs from F# equality, compare differently.
 * `FlatList.indexRange`, `indexRangeWith`, `lastIndexRange` and `lastIndexRangeWith`: use `indexOfRange`, `indexOfRangeWith`, `lastIndexOfRange` and `lastIndexOfRangeWith`, which take the same arguments and compare as `indexOf` does.
 * `FlatList.indexFrom`, `indexFromWith`, `lastIndexFrom` and `lastIndexFromWith`: use `indexOfRange` and `indexOfRangeWith` with the count `length - startIndex`, and `lastIndexOfRange` and `lastIndexOfRangeWith` with the count `startIndex + 1`.
