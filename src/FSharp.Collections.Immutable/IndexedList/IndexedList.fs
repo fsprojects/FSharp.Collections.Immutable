@@ -275,11 +275,18 @@ let binarySearchWithComparer (comparer : IComparer<'T>) (value : 'T) (list : Ind
     checkNotNull (nameof list) list
     list.BinarySearch (value, comparer)
 
+// The delegate of Exists calls the generic equality of F#, which is a few times slower than the search of the BCL, so the
+// element types of ElementTypes.isSearchableByBcl go to ImmutableList.Contains, a nan left out
 [<CompiledName "Contains">]
 let contains (value : 'T) (source : IndexedList<'T>) =
     checkNotNull (nameof source) source
-    // F# equality with the value on the left, as List.contains compares
-    source.Exists (fun item -> value = item)
+
+    if ElementTypes.isSearchableByBcl<'T>() then
+        not (ElementTypes.isUnequalToItself value)
+        && source.Contains value
+    else
+        // F# equality with the value on the left, as List.contains compares
+        source.Exists (fun item -> value = item)
 
 [<CompiledName "Exists">]
 let exists (predicate : 'T -> bool) (list : IndexedList<'T>) =
@@ -1229,10 +1236,11 @@ let truncate count (list : IndexedList<'T>) =
 // of a comparison in an InvalidOperationException, and after it, to find the equal elements, where nothing wraps an
 // exception. Seq.sortDescending and Seq.sortByDescending are inline and box the elements in every comparison once they are
 // compiled into a generic function, so the two descending sorts call Seq.sortWith through DescendingSorts, with the cached
-// comparer. sortBy and sortWithComparer sort with LINQ, which computes the keys first, as List.sortBy does, and wraps the
-// exception of a comparison as Array.Sort does. LINQ compares nothing after the sort, so a comparison that throws only when
-// it runs again throws in List.sortBy and not in sortBy. A list of one element is returned without a call of the
-// projection or the comparer, as List returns it.
+// comparer. For Booleans, characters and integers, whose equal values cannot be told apart, DescendingSorts.sortDescending
+// takes the sort of the BCL instead. sortBy and sortWithComparer sort with LINQ, which computes the keys first, as
+// List.sortBy does, and wraps the exception of a comparison as Array.Sort does. LINQ compares nothing after the sort, so a
+// comparison that throws only when it runs again throws in List.sortBy and not in sortBy. A list of one element is returned
+// without a call of the projection or the comparer, as List returns it.
 
 [<CompiledName "Sort">]
 let sort (list : IndexedList<'T>) =

@@ -189,8 +189,12 @@ let (|Nil|_|) (list : IIndexedList<'T>) =
 [<CompiledName "Contains">]
 let contains (value : 'T) (source : IIndexedList<'T>) =
     checkNotNull (nameof source) source
+
+    match source with
+    // IndexedList.contains has the search of the BCL for the element types that it serves
+    | :? IndexedList<'T> as indexed -> IndexedList.contains value indexed
     // F# equality with the value on the left, as List.contains compares
-    Seq.contains value source
+    | _ -> Seq.contains value source
 
 [<CompiledName "Exists">]
 let exists (predicate : 'T -> bool) (list : IIndexedList<'T>) =
@@ -1026,11 +1030,12 @@ let truncate count (list : IIndexedList<'T>) =
 // InvalidOperationException, and after it, to find the equal elements, where nothing wraps an exception.
 // Seq.sortDescending and Seq.sortByDescending are inline and box the elements in every comparison once they are compiled
 // into a generic function, so the two descending sorts call Seq.sortWith through DescendingSorts, with the cached comparer.
-// sortBy and sortWithComparer sort with LINQ, which computes the keys first, as List.sortBy does, and wraps the exception
-// of a comparison as Array.Sort does. LINQ compares nothing after the sort, so a comparison that throws only when it runs
-// again throws in List.sortBy and not in sortBy. The sorted elements go to an array, because the sequences of the Seq
-// functions sort anew at each read. A list of one element is returned without a call of the projection or the comparer, as
-// List returns it.
+// For Booleans, characters and integers, whose equal values cannot be told apart, DescendingSorts.sortDescending takes the
+// sort of the BCL instead. sortBy and sortWithComparer sort with LINQ, which computes the keys first, as List.sortBy does,
+// and wraps the exception of a comparison as Array.Sort does. LINQ compares nothing after the sort, so a comparison that
+// throws only when it runs again throws in List.sortBy and not in sortBy. The sorted elements go to an array, because the
+// sequences of the Seq functions sort anew at each read. A list of one element is returned without a call of the projection
+// or the comparer, as List returns it.
 
 [<CompiledName "Sort">]
 let sort (list : IIndexedList<'T>) =

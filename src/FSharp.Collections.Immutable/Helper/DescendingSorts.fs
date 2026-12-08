@@ -26,21 +26,30 @@
 /// elements once more, to find the equal ones and restore their order, and nothing wraps what a comparison or a projection
 /// throws there.
 /// </para>
+/// <para>
+/// Booleans, characters and integers are the exception: two equal values of these types cannot be told apart, so
+/// <see cref="M:FSharp.Collections.Immutable.DescendingSorts.sortDescending``1(System.Collections.Generic.IEnumerable{``0})"/>
+/// sorts a copy of them with the sort of the BCL, which is faster, as <see cref="T:FSharp.Collections.Immutable.Sorting"/>
+/// does for the flat list.
+/// </para>
 /// </remarks>
 module internal FSharp.Collections.Immutable.DescendingSorts
 
+open System.Linq
+
 /// <summary>
-/// The elements of a sequence in descending order of F# generic comparison. The sequence sorts the elements stably
-/// when it is read.
+/// The elements of a sequence in descending order of F# generic comparison.
 /// </summary>
 /// <param name="source">The elements, which the caller has checked for <see langword="null"/>.</param>
 /// <returns>The elements, equal elements in their order.</returns>
 /// <remarks>
 /// <para>
-/// The comparer compares the second element with the first, as
+/// For the element types of <see cref="M:FSharp.Collections.Immutable.ElementTypes.isBitwise``1"/> the function returns
+/// a sorted array. For every other type the sequence sorts the elements stably when it is read, with a comparer that
+/// compares the second element with the first, as
 /// <see cref="M:Microsoft.FSharp.Collections.ListModule.SortDescending``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>
-/// does. The sort allocates the arrays
-/// of FSharp.Core and nothing per comparison, for a type that has a primitive comparer.
+/// does. That sort allocates the arrays of FSharp.Core and nothing per comparison, for a type that has a primitive
+/// comparer.
 /// </para>
 /// <para>
 /// It exists instead of
@@ -49,11 +58,16 @@ module internal FSharp.Collections.Immutable.DescendingSorts
 /// remarks of the module).
 /// </para>
 /// </remarks>
-let sortDescending (source : seq<'T>) =
-    let comparer = DefaultComparer<'T>.Instance
-    // The annotations keep the arguments non-nullable: IComparer<'T>.Compare takes nullable ones, and the lambda
-    // would get them, and the sequence of the result an element type that is nullable too
-    Seq.sortWith (fun (left : 'T) (right : 'T) -> comparer.Compare (right, left)) source
+let sortDescending (source : seq<'T>) : seq<'T> =
+    if ElementTypes.isBitwise<'T>() then
+        let items = Enumerable.ToArray source
+        Sorting.sortBitwiseDescending items
+        items
+    else
+        let comparer = DefaultComparer<'T>.Instance
+        // The annotations keep the arguments non-nullable: IComparer<'T>.Compare takes nullable ones, and the lambda
+        // would get them, and the sequence of the result an element type that is nullable too
+        Seq.sortWith (fun (left : 'T) (right : 'T) -> comparer.Compare (right, left)) source
 
 /// <summary>
 /// The elements of a sequence in descending order of a projection, in F# generic comparison. The sequence sorts the

@@ -26,6 +26,17 @@ module internal FSharp.Collections.Immutable.Sorting
 open System
 
 /// <summary>
+/// Sorts an array of Booleans, characters or integers in descending order, in place, with the sort of the BCL.
+/// </summary>
+/// <remarks>
+/// The element type must be one of <see cref="M:FSharp.Collections.Immutable.ElementTypes.isBitwise``1"/>: the sort of the
+/// BCL is not stable, and only for these types two equal values cannot be told apart.
+/// </remarks>
+let inline sortBitwiseDescending (items : 'T array) =
+    Array.Sort items
+    Array.Reverse items
+
+/// <summary>
 /// Returns a new array with the elements of an array in descending order.
 /// </summary>
 /// <remarks>
@@ -34,8 +45,7 @@ open System
 let inline sortDescending (source : 'T array) : 'T array when 'T : comparison =
     if ElementTypes.isBitwise<'T>() then
         let result = Array.copy source
-        Array.Sort result
-        Array.Reverse result
+        sortBitwiseDescending result
         result
     else
         Array.sortDescending source
