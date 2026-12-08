@@ -5,6 +5,8 @@
 [<RequireQualifiedAccess>]
 module FSharp.Collections.Immutable.Seq
 
+open System.Collections.Frozen
+
 // ---- Conversion ----
 
 /// <summary>
@@ -19,6 +21,19 @@ module FSharp.Collections.Immutable.Seq
 /// </remarks>
 [<CompiledName "ToFlatList">]
 val toFlatList : source : seq<'T> -> FlatList<'T>
+
+/// <summary>
+/// Creates a frozen set from the elements of a sequence.
+/// </summary>
+/// <param name="elements">The input sequence.</param>
+/// <returns>The frozen set of the distinct elements of the sequence.</returns>
+/// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/> or a default flat list.</exception>
+/// <remarks>
+/// O(n). The same as <see cref="M:FSharp.Collections.Immutable.FrozenSet.OfSeq``1(System.Collections.Generic.IEnumerable{``0})"/>:
+/// a frozen set with the default comparer is returned as it is, without a copy.
+/// </remarks>
+[<CompiledName "ToFrozenSet">]
+val toFrozenSet : elements : seq<'T> -> FrozenSet<'T>
 
 /// <summary>
 /// Creates a hash set from the elements of a sequence.
