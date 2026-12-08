@@ -95,14 +95,16 @@ let inline isEquatableByValue<'T> () : bool =
     || Type.(=) (typeof<'T>, typeof<NFloat>)
 
 /// <summary>
-/// Tells whether a value is <c>nan</c> for <see cref="T:System.Double"/> and <see cref="T:System.Single"/>, the element
-/// types of <see cref="M:FSharp.Collections.Immutable.ElementTypes.hasIeeeEquality``1"/>, and is
-/// <see langword="false"/> for every other element type.
+/// Tells whether F# finds a value of <see cref="T:System.Double"/> or <see cref="T:System.Single"/>, the element types
+/// of <see cref="M:FSharp.Collections.Immutable.ElementTypes.hasIeeeEquality``1"/>, unequal to itself, which is so for
+/// a <c>nan</c> alone. It is <see langword="false"/> for every other element type.
 /// </summary>
 /// <remarks>
-/// The runtime removes the box and the unbox of a value type, so that the test is one comparison of the value with itself.
+/// The <c>nan</c> of <see cref="T:System.Half"/> and of <see cref="T:System.Runtime.InteropServices.NFloat"/> is equal
+/// to itself for F#, so the answer for them is <see langword="false"/> too. The runtime removes the box and the unbox
+/// of a value type, so that the test is one comparison of the value with itself.
 /// </remarks>
-let inline isNaN<'T> (value : 'T) : bool =
+let inline isUnequalToItself<'T> (value : 'T) : bool =
     if Type.(=) (typeof<'T>, typeof<float>) then
         Double.IsNaN (unbox<float>(box value))
     elif Type.(=) (typeof<'T>, typeof<float32>) then

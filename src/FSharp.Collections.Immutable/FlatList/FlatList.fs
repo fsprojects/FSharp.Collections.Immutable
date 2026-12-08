@@ -227,7 +227,7 @@ let contains (value : 'T) (array : FlatList<'T>) =
     elif ElementTypes.hasIeeeEquality<'T>() then
         // F# finds nan unequal to every value, and the default comparer of the BCL finds it equal to itself: nothing
         // equals a nan
-        not (ElementTypes.isNaN value)
+        not (ElementTypes.isUnequalToItself value)
         && Array.IndexOf<'T>(items, value) >= 0
     else
         containsByEquality value items
