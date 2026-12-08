@@ -56,6 +56,7 @@
     <Compile Include="Contracts\MapTransformContract.fs" />
     <Compile Include="Contracts\MapMutationContract.fs" />
     <Compile Include="Contracts\MapCreationContract.fs" />
+    <Compile Include="Contracts\SeqModuleMapContract.fs" />
     <Compile Include="TestCategoriesTests.fs" />
     <Compile Include="FlatList\FlatListOps.fs" />
     <Compile Include="FlatList\FlatListAssert.fs" />
@@ -81,6 +82,7 @@
     <Compile Include="HashMap\HashMapOps.fs" />
     <Compile Include="HashMap\HashMapContractTests.fs" />
     <Compile Include="HashMap\HashMapTests.fs" />
+    <Compile Include="HashMap\HashMapSeqTests.fs" />
     <Compile Include="HashMap\HashMapExtensionsTests.fs" />
     <Compile Include="HashMap\CustomComparersHashMapTests.fs" />
     <Compile Include="HashMap\HashMapBuilderTests.fs" />
