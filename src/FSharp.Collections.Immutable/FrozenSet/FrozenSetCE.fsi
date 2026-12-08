@@ -126,5 +126,3 @@ type FrozenSetCE<'T> =
 
     /// <summary>Collects the elements of the expression and freezes them.</summary>
     member Run : buffer : FrozenSetBuffer<'T> -> FrozenSet<'T>
-
-#warnon 1204

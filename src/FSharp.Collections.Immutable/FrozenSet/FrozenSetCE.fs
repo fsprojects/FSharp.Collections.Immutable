@@ -129,5 +129,3 @@ type FrozenSetCE<'T> (comparer : IEqualityComparer<'T>) =
         let elements = ResizeArray<'T>()
         buffer elements
         elements.ToFrozenSet comparer
-
-#warnon 1204
