@@ -1,7 +1,27 @@
+namespace FSharp.Collections.Immutable
+
+open System.Collections.Generic
+
+[<AbstractClass; Sealed>]
+type Seq =
+
+    // ---- Conversion ----
+
+    [<CompiledName "ToHashMap">]
+    static member toHashMap (elements : seq<KeyValuePair<'Key, 'Value>>) : HashMap<'Key, 'Value> when 'Key : not null =
+        HashMap.ofSeq elements
+
+    [<CompiledName "ToHashMap">]
+    static member toHashMap (elements : seq<'Key * 'Value>) : HashMap<'Key, 'Value> when 'Key : not null = HashMap.ofSeq elements
+
+    [<CompiledName "ToHashMap">]
+    static member toHashMap (elements : seq<struct ('Key * 'Value)>) : HashMap<'Key, 'Value> when 'Key : not null =
+        HashMap.ofSeq elements
+
 [<RequireQualifiedAccess>]
-module FSharp.Collections.Immutable.Seq
+module Seq =
 
-// ---- Conversion ----
+    // ---- Conversion ----
 
-[<CompiledName "ToFlatList">]
-let toFlatList (source : seq<'T>) = FlatList.ofSeq source
+    [<CompiledName "ToFlatList">]
+    let toFlatList (source : seq<'T>) = FlatList.ofSeq source
