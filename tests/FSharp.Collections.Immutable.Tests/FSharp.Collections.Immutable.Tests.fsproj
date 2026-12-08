@@ -49,6 +49,7 @@
     <Compile Include="Contracts\SeqLike\SeqLikeRandomContract.fs" />
     <Compile Include="Contracts\SeqLike\SeqLikeContract.fs" />
     <Compile Include="Contracts\SeqCreationContract.fs" />
+    <Compile Include="Contracts\SeqModuleContract.fs" />
     <Compile Include="Contracts\IndexedContract.fs" />
     <Compile Include="Contracts\SetInputs.fs" />
     <Compile Include="Contracts\SetParamNames.fs" />
@@ -82,6 +83,7 @@
     <Compile Include="HashSet\HashSetOps.fs" />
     <Compile Include="HashSet\HashSetContractTests.fs" />
     <Compile Include="HashSet\HashSetTests.fs" />
+    <Compile Include="HashSet\HashSetSeqTests.fs" />
     <Compile Include="HashSet\HashSetBuilderTests.fs" />
     <Compile Include="HashSet\HashSetComputationExpressionTests.fs" />
     <Compile Include="HashSet\HashSetOptionTests.fs" />
