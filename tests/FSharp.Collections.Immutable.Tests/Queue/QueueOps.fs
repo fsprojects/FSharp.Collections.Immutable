@@ -246,3 +246,24 @@ let stableSort : StableSortOps<Queue<struct (int * char)>> = {
             |> Queue.sortByDescending id
             |> Queue.toArray
 }
+
+/// The functions of the module that compare the elements for an extreme, whose cost the tests bound.
+let extremes : ExtremesOps<Queue<int>> = {
+    Name = nameof Queue
+    OfSeq = Queue.ofSeq
+    Max = Queue.max
+    MaxBy = Queue.maxBy
+    Min = Queue.min
+    MinBy = Queue.minBy
+}
+
+/// The functions of the module whose code depends on the element type.
+let elements = {
+    new IElementOps with
+
+        member _.Name = nameof Queue
+
+        member _.Contains (value, items) = Queue.contains value (Queue.ofArray items)
+
+        member _.SortDescending items = Queue.ofArray items |> Queue.sortDescending |> Queue.toArray
+}

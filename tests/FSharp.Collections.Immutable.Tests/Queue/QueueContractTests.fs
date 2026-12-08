@@ -27,3 +27,23 @@ type IQueueSeqLikeTests () =
 [<TestClass; IQueueTestCategory>]
 type IQueueStableSortTests () =
     inherit StableSortContract<IQueue<struct (int * char)>> (IQueueOps.stableSort)
+
+/// The search and the descending sort of `Queue` for every element type.
+[<TestClass; QueueTestCategory>]
+type QueueElementPathsTests () =
+    inherit ElementPathsContract (QueueOps.elements)
+
+/// The bounds on what the searches for an extreme of `Queue` allocate.
+[<TestClass; QueueTestCategory>]
+type QueueExtremesCostTests () =
+    inherit ExtremesCostContract<Queue<int>> (QueueOps.extremes)
+
+/// The search and the descending sort of `IQueue` for every element type.
+[<TestClass; IQueueTestCategory>]
+type IQueueElementPathsTests () =
+    inherit ElementPathsContract (IQueueOps.elements)
+
+/// The bounds on what the searches for an extreme of `IQueue` allocate.
+[<TestClass; IQueueTestCategory>]
+type IQueueExtremesCostTests () =
+    inherit ExtremesCostContract<IQueue<int>> (IQueueOps.extremes)
