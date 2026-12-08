@@ -37,7 +37,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Removed
 
-* The functions of the `Seq` module that gave second names to the conversions of the collection modules, all but `Seq.toFlatList`: use `FlatList.toSeq` for `Seq.ofFlatList`, and likewise the `toSeq` and `ofSeq` of the module of each other collection.
+* The functions of the `Seq` module that gave second names to the conversions of the collection modules, all but the `to*` ones, which end a pipeline of `Seq` functions with a collection: use `FlatList.toSeq` for `Seq.ofFlatList`, and likewise the `toSeq` of the module of each other collection.
 * `FlatList.index`, `indexWith`, `lastIndex` and `lastIndexWith`: use `indexOf`, `indexOfWith`, `lastIndexOf` and `lastIndexOfWith`. They compare in `EqualityComparer<'T>.Default`, where the removed functions compared in F# structural equality: elements that are arrays, or types whose `Equals` differs from F# equality, compare differently.
 * `FlatList.indexRange`, `indexRangeWith`, `lastIndexRange` and `lastIndexRangeWith`: use `indexOfRange`, `indexOfRangeWith`, `lastIndexOfRange` and `lastIndexOfRangeWith`, which take the same arguments and compare as `indexOf` does.
 * `FlatList.indexFrom`, `indexFromWith`, `lastIndexFrom` and `lastIndexFromWith`: use `indexOfRange` and `indexOfRangeWith` with the count `length - startIndex`, and `lastIndexOfRange` and `lastIndexOfRangeWith` with the count `startIndex + 1`.
