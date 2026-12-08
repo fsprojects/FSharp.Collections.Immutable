@@ -85,14 +85,18 @@ called directly (D2).
 Removed from the started branch: `iter3`/`iteri3`/`exists3`/`forall3`/`mapi3`/`foldBack3`, `foldi`/`foldi2`/`foldBacki`/
 `foldBacki2`, `findDup`/`findDupBy`, `pickBack`/`tryPickBack`/`chooseBack`, `fill`, `zeroCreate`, `copy`,
 `ofOption`/`toOption`/`ofValueOption`/`toValueOption`, `tryHeadAndTail`/`tryLastAndInit`,
-`enqueueArray`/`enqueueList`/`consArray`/`consList`, `unconsMany`, the cross conversions of the module `Seq` except
-`Seq.toFlatList`, and the module `IndexedSeq` (`IReadOnlyList`). Three groups have new names and keep their functions:
+`enqueueArray`/`enqueueList`/`consArray`/`consList`, `unconsMany`, the cross conversions of the module `Seq` except the
+`to*` ones, and the module `IndexedSeq` (`IReadOnlyList`). Three groups have new names and keep their functions:
 the `From`/`Range` variants of `index*`/`lastIndex*` are `indexOfRange*`/`lastIndexOfRange*`, `removeAll*` (which
 removed given values, not the elements that satisfy a predicate) is `removeMany*`, and `removeRange` is `removeManyAt`.
 `sortRange*` and `sub` stay: they wrap `Sort (index, count, comparer)` and `Slice`.
 
-`Seq.toFlatList` stays (decided by the maintainer, 2026-12-08), so that a pipeline of `Seq` functions ends with a
-function of the same module. It is `FlatList.ofSeq` under that name.
+`Seq` keeps one `to*` conversion for each collection (decided by the maintainer, 2026-12-08), so that a pipeline of `Seq`
+functions ends with a function of the same module: `toFlatList`, `toIndexedList`, `toQueue`, `toStack`, `toHashSet`,
+`toSortedSet`, `toFrozenSet`, `toHashMap`, `toSortedMap`, `toFrozenMap`, and `toEquatableArray` for the type of ADR 0002.
+Each is the `ofSeq` of its collection under that name. The map conversions take the bindings in the three shapes of D13,
+and a function of a module takes one shape, so they are static members of an abstract sealed type `Seq` next to the module
+`Seq`.
 
 ### D2. Layout
 
@@ -127,7 +131,8 @@ struct with the default comparers. The struct and extension files carry `Depende
 (`X.CustomComparers.fsi` on `X.fsi`, `X.CustomComparers.fs` on `X.fs`), so that Visual Studio shows them under the
 module; their names start with the name of the module for the same reason. The `Helper/` files come first and
 `ComputationExpressions.fsi`/`.fs` last. Interface modules compile after the concrete type they return. The `Seq` module
-of D1 belongs to no folder: `Seq.fsi`/`.fs` compile after the `FlatList` files.
+and type of D1 belong to no folder: `Seq.fsi`/`.fs` compile after the collection folders, just before
+`ComputationExpressions`.
 
 Names: `IMap` module and `IMap<'Key, 'Value>` abbreviation for `IImmutableDictionary`; `ISet` module **without** an
 `ISet<'T>` abbreviation, because it would shadow `System.Collections.Generic.ISet<'T>`, which `FrozenSet<'T>` implements.
@@ -473,7 +478,7 @@ modules answer as the documentation says.
 ## Consequences
 
 Breaking changes (major version): `try*` return `voption`; tuples become struct tuples; `choose`/`pick`/`tryPick`/`unfold`/
-`change` callbacks use `voption`; `ImmutableList` module becomes `IndexedList`; `Seq` (all but `toFlatList`),
+`change` callbacks use `voption`; `ImmutableList` module becomes `IndexedList`; `Seq` (all but the `to*` conversions of D1),
 `IndexedSeq`/`ReadOnlyList`, the `ISet<'T>` abbreviation and the extras listed in D1 are removed; the comparer variants
 of the creation functions and `ofKeyValuePairs` give way to the structs of D12 and to the overloads of map creation,
 which C# does not see (D13); map and set `length` becomes `count`; map `filter`/`map` follow FSharp.Core semantics; sorted maps and sets order
