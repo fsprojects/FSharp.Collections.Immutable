@@ -97,6 +97,7 @@
     <Compile Include="SortedMap\SortedMapOps.fs" />
     <Compile Include="SortedMap\SortedMapContractTests.fs" />
     <Compile Include="SortedMap\SortedMapTests.fs" />
+    <Compile Include="SortedMap\SortedMapSeqTests.fs" />
     <Compile Include="SortedMap\SortedMapExtensionsTests.fs" />
     <Compile Include="SortedMap\CustomComparersSortedMapTests.fs" />
     <Compile Include="SortedMap\SortedMapBuilderTests.fs" />
