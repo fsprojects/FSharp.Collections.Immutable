@@ -131,5 +131,3 @@ type FlatListCE () =
         let builder = ImmutableArray.CreateBuilder<'T>()
         buffer builder
         builder.DrainToImmutable ()
-
-#warnon 1204

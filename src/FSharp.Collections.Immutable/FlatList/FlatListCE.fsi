@@ -121,5 +121,3 @@ type FlatListCE =
 
     /// <summary>Collects the elements of the expression.</summary>
     member Run : buffer : FlatListBuffer<'T> -> FlatList<'T>
-
-#warnon 1204
