@@ -125,3 +125,26 @@ let inline isUnequalToItself<'T> (value : 'T) : bool =
 let inline hasIeeeEquality<'T> () : bool =
     Type.(=) (typeof<'T>, typeof<float>)
     || Type.(=) (typeof<'T>, typeof<float32>)
+
+/// <summary>
+/// Tells whether a search of the BCL, which compares with the default equality comparer, finds in a collection of the
+/// element type what F# equality finds, for every value that F# finds equal to itself.
+/// </summary>
+/// <remarks>
+/// <para>
+/// The types are those of <see cref="M:FSharp.Collections.Immutable.ElementTypes.isBitwise``1"/>, the enumerations,
+/// which both compare as the integers that they hold, those of
+/// <see cref="M:FSharp.Collections.Immutable.ElementTypes.isEquatableByValue``1"/> and those of
+/// <see cref="M:FSharp.Collections.Immutable.ElementTypes.hasIeeeEquality``1"/>.
+/// </para>
+/// <para>
+/// For the last ones the comparer finds a <c>nan</c> equal to a <c>nan</c> and F# does not: a search asks the BCL only
+/// for a value of which <see cref="M:FSharp.Collections.Immutable.ElementTypes.isUnequalToItself``1(``0)"/> is
+/// <see langword="false"/>, and finds nothing otherwise.
+/// </para>
+/// </remarks>
+let inline isSearchableByBcl<'T> () : bool =
+    isBitwise<'T>()
+    || typeof<'T>.IsEnum
+    || isEquatableByValue<'T>()
+    || hasIeeeEquality<'T>()
