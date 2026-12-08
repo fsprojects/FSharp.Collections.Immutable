@@ -49,8 +49,6 @@
     <Compile Include="FlatList\FlatListBuilder.fs" />
     <Compile Include="FlatList\FlatListCE.fsi" />
     <Compile Include="FlatList\FlatListCE.fs" />
-    <Compile Include="Seq.fsi" />
-    <Compile Include="Seq.fs" />
     <Compile Include="HashSet\HashSetTypes.fs" />
     <Compile Include="HashSet\HashSet.CustomComparer.fsi">
       <DependentUpon>HashSet.fsi</DependentUpon>
@@ -78,6 +76,8 @@
     <Compile Include="IndexedSeq.fs" />
     <Compile Include="Maps.fs" />
     <Compile Include="Sets.fs" />
+    <Compile Include="Seq.fsi" />
+    <Compile Include="Seq.fs" />
     <Compile Include="ComputationExpressions.fsi" />
     <Compile Include="ComputationExpressions.fs" />
   </ItemGroup>

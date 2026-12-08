@@ -19,3 +19,16 @@ module FSharp.Collections.Immutable.Seq
 /// </remarks>
 [<CompiledName "ToFlatList">]
 val toFlatList : source : seq<'T> -> FlatList<'T>
+
+/// <summary>
+/// Creates a hash set from the elements of a sequence.
+/// </summary>
+/// <param name="elements">The input sequence.</param>
+/// <returns>The hash set of the distinct elements of the sequence.</returns>
+/// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/> or a default flat list.</exception>
+/// <remarks>
+/// O(n log n). The same as <see cref="M:FSharp.Collections.Immutable.HashSet.OfSeq``1(System.Collections.Generic.IEnumerable{``0})"/>:
+/// a hash set with the default comparer is returned as it is, without a copy.
+/// </remarks>
+[<CompiledName "ToHashSet">]
+val toHashSet : elements : seq<'T> -> HashSet<'T>
