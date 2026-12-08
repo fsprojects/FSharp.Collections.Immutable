@@ -14,6 +14,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * `FlatList` runs as fast as the BCL where the BCL gives the result of the FSharp.Core function for every input. `contains` searches with `Array.IndexOf` in a flat list of Booleans, characters, integers, enumerations, floating-point numbers (`float`, `float32`, `Half` and `NFloat`), strings, decimals, dates and times, time spans and GUIDs. `max` and `min` find the greatest and the smallest element of a flat list of integers that holds at least 1 KiB with the vector search of `System.Linq.Enumerable`; integers of 8 bytes take that path only on hardware with AVX-512VL, which has the vector instruction for them. `sortDescending` sorts a flat list of Booleans, characters and integers with the sort of the BCL. `max`, `min`, `maxBy`, `minBy`, `sortDescending` and `sortByDescending` of `FlatList`, and `max`, `min`, `maxBy` and `minBy` of `FlatList.Parallel`, are inline, as the FSharp.Core functions are, so that the F# compiler compares the elements of a numeric type, a character, a Boolean, a string, a decimal, a date and a time or an enumeration without boxing them. Results and exceptions stay those of the FSharp.Core functions.
 * `flatList { }` builds a flat list. A `for` loop in it reads a flat list or an array without boxing it. The compiler chooses the overload of `for` by the type of the source, so the type of the source must be known where the loop is written, as for `yield!`: a function parameter without a type annotation needs one. Its `yield!` and `for` take spans and memories too.
 * `FlatList.Parallel` has every function of the FSharp.Core `Array.Parallel` module except the in-place sorts, with its semantics and exceptions. Its `tryFind`, `tryFindIndex` and `tryPick` return `voption`, `choose` and `tryPick` take functions that return `voption`, and `groupBy`, `partition`, `partitionWith` and `zip` return struct tuples; the `Parallel` modules of the `Option` and `Tuple` namespaces repeat them with options and reference tuples.
+* `EquatableArray<'T>`: a struct over one `ImmutableArray<'T>` with value semantics, for fields of records and unions, dictionary and set keys and persisted documents (ADR 0002)
+  * Equality and the hash code use all elements; every caller gets them, C# `==` and `!=` included
+  * Comparison puts shorter arrays first, then orders by the first different element, in the order of F# comparison
+  * The default value is the empty array
+  * Conversion to and from `ImmutableArray<'T>` does not copy; C# collection expressions and ranges work
+  * A System.Text.Json converter that needs no registration
+  * The `EquatableArray` module: `empty`, `ofArray`, `ofImmutableArray`, `ofList`, `ofSeq`, `singleton`, `unsafeOfArray`, `isEmpty`, `length`, `map`, `toImmutableArray`
+  * The struct partial active patterns `Arr0`, `Arr1`, `Arr2`, `Arr3` and `ArrN`
+  * `EquatableArrayLinqExtensions`: the LINQ operators that `ImmutableArray<'T>` has in `System.Linq`, as extension methods for C# that do not box the array (`Aggregate`, `All`, `Any`, `ElementAt`, `ElementAtOrDefault`, `First`, `FirstOrDefault`, `Last`, `LastOrDefault`, `Select`, `SelectMany`, `Single`, `SingleOrDefault`, `ToArray`, `ToDictionary` and `Where`); they give the results and the exceptions of `Enumerable`
+* `Seq.toEquatableArray` ends a pipeline of `Seq` functions with an `EquatableArray`.
 
 ### Changed
 
@@ -26,7 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Removed
 
-* The functions of the `Seq` module that gave second names to the conversions of the collection modules, all but `Seq.toFlatList`: use `FlatList.toSeq` for `Seq.ofFlatList`, and likewise the `toSeq` and `ofSeq` of the module of each other collection.
+* The functions of the `Seq` module that gave second names to the conversions of the collection modules, all but the `to*` ones, which end a pipeline of `Seq` functions with a collection: use `FlatList.toSeq` for `Seq.ofFlatList`, and likewise the `toSeq` of the module of each other collection.
 * `FlatList.index`, `indexWith`, `lastIndex` and `lastIndexWith`: use `indexOf`, `indexOfWith`, `lastIndexOf` and `lastIndexOfWith`. They compare in `EqualityComparer<'T>.Default`, where the removed functions compared in F# structural equality: elements that are arrays, or types whose `Equals` differs from F# equality, compare differently.
 * `FlatList.indexRange`, `indexRangeWith`, `lastIndexRange` and `lastIndexRangeWith`: use `indexOfRange`, `indexOfRangeWith`, `lastIndexOfRange` and `lastIndexOfRangeWith`, which take the same arguments and compare as `indexOf` does.
 * `FlatList.indexFrom`, `indexFromWith`, `lastIndexFrom` and `lastIndexFromWith`: use `indexOfRange` and `indexOfRangeWith` with the count `length - startIndex`, and `lastIndexOfRange` and `lastIndexOfRangeWith` with the count `startIndex + 1`.
