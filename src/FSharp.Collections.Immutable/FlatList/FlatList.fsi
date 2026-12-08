@@ -1095,7 +1095,9 @@ val rev : array : FlatList<'T> -> FlatList<'T>
 /// <returns>A flat list whose element i holds the element i of every input flat list.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="arrays"/> is <see langword="null"/> or a default flat list, or contains a default flat list.</exception>
 /// <exception cref="T:System.ArgumentException">Thrown when the flat lists have different lengths.</exception>
-/// <remarks>O(the total length).</remarks>
+/// <remarks>
+/// O(the total length).
+/// </remarks>
 [<CompiledName "Transpose">]
 val transpose : arrays : seq<FlatList<'T>> -> FlatList<FlatList<'T>>
 
