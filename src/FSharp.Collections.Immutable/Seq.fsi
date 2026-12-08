@@ -51,6 +51,48 @@ type Seq =
     [<CompiledName "ToHashMap">]
     static member toHashMap : elements : seq<struct ('Key * 'Value)> -> HashMap<'Key, 'Value> when 'Key : not null
 
+    /// <summary>
+    /// Creates a sorted map from a sequence of key/value pairs, such as a dictionary or another map.
+    /// </summary>
+    /// <param name="elements">The input sequence.</param>
+    /// <returns>The sorted map of the bindings, with the default comparers.</returns>
+    /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/> or a default flat list.</exception>
+    /// <remarks>
+    /// O(n log n). The same as <see cref="M:FSharp.Collections.Immutable.SortedMapExtensions.OfSeq``2(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}})"/>,
+    /// which says what happens to a repeated key and when the input comes back as it is.
+    /// </remarks>
+    [<CompiledName "ToSortedMap">]
+    static member toSortedMap :
+        elements : seq<KeyValuePair<'Key, 'Value>> -> SortedMap<'Key, 'Value> when 'Key : not null and 'Key : comparison
+
+    /// <summary>
+    /// Creates a sorted map from a sequence of reference tuples.
+    /// </summary>
+    /// <param name="elements">The input sequence.</param>
+    /// <returns>The sorted map of the bindings, with the default comparers.</returns>
+    /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/> or a default flat list.</exception>
+    /// <remarks>
+    /// O(n log n). The same as <see cref="M:FSharp.Collections.Immutable.SortedMapExtensions.OfSeq``2(System.Collections.Generic.IEnumerable{System.Tuple{``0,``1}})"/>,
+    /// which says what happens to a repeated key and when the input comes back as it is.
+    /// </remarks>
+    [<CompiledName "ToSortedMap">]
+    static member toSortedMap :
+        elements : seq<'Key * 'Value> -> SortedMap<'Key, 'Value> when 'Key : not null and 'Key : comparison
+
+    /// <summary>
+    /// Creates a sorted map from a sequence of struct tuples.
+    /// </summary>
+    /// <param name="elements">The input sequence.</param>
+    /// <returns>The sorted map of the bindings, with the default comparers.</returns>
+    /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/> or a default flat list.</exception>
+    /// <remarks>
+    /// O(n log n). The same as <see cref="M:FSharp.Collections.Immutable.SortedMapExtensions.OfSeq``2(System.Collections.Generic.IEnumerable{System.ValueTuple{``0,``1}})"/>,
+    /// which says what happens to a repeated key and when the input comes back as it is.
+    /// </remarks>
+    [<CompiledName "ToSortedMap">]
+    static member toSortedMap :
+        elements : seq<struct ('Key * 'Value)> -> SortedMap<'Key, 'Value> when 'Key : not null and 'Key : comparison
+
 /// <summary>
 /// The conversions that end a pipeline of <see cref="T:Microsoft.FSharp.Collections.SeqModule"/> functions with a
 /// collection of the library.
