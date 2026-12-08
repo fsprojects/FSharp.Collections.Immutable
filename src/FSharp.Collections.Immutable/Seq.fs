@@ -5,3 +5,6 @@ module FSharp.Collections.Immutable.Seq
 
 [<CompiledName "ToFlatList">]
 let toFlatList (source : seq<'T>) = FlatList.ofSeq source
+
+[<CompiledName "ToHashSet">]
+let toHashSet (elements : seq<'T>) = HashSet.ofSeq elements
