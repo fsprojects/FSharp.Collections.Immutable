@@ -245,7 +245,7 @@ Agents discover servers from [.mcp.json](../.mcp.json); these are only hints on 
   /// <param name="id">Item Id</param>
   ```
 
-* Write each of `<summary>` and `<remarks>` on one line when its own text is short – up to 60 characters – and over several lines, with each opening and closing tag on a line of its own, when it is longer. The two are independent: a short `<remarks>` takes one line under a long `<summary>`:
+* Write `<summary>` and `<remarks>` over several lines, with each opening and closing tag on a line of its own, when its text is longer than 60 characters. A short `<remarks>` takes one line, under a long `<summary>` too. A short `<summary>` may take one line, but there is no need to collapse one that is written over several lines, above all in a comment of several lines:
 
   ```fsharp
   /// <summary>Returns the number of elements.</summary>
