@@ -41,6 +41,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * The `FSharp.Collections.Immutable.Option` and `FSharp.Collections.Immutable.Tuple` namespaces have `FrozenMap` modules that repeat the functions that use value options or return struct tuples with options and reference tuples.
 * `frozenMap { }` builds a frozen map from `yield struct (key, value)` and `yield KeyValuePair (key, value)`; `FrozenMapCE` takes a key comparer, and a `null` one throws `ArgumentNullException`. Its `yield!` and `for` take spans and memories too.
 * `FrozenMap` keeps the convention of `FrozenDictionary` where it differs from `Map`: a later binding of a key replaces the value of an earlier one and leaves its key, `ofSeqBy` rejects every repeated key, and `ofSeq` of a frozen map whose comparer equals the requested one returns that map.
+* `Seq.toFrozenMap` ends a pipeline of `Seq` functions with a frozen map, and takes the bindings in the three shapes.
 
 ### Changed
 
