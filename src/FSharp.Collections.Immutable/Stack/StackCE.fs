@@ -113,5 +113,3 @@ type StackCE () =
         let buffer = ResizeArray<'T>()
         body buffer
         StackConstruction.ofArrayUnchecked (buffer.ToArray ())
-
-#warnon 1204

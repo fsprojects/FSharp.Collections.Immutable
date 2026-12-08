@@ -112,5 +112,3 @@ type StackCE =
     /// Collects the elements of the expression into a stack whose top is the first element.
     /// </summary>
     member Run : body : StackBuffer<'T> -> Stack<'T>
-
-#warnon 1204
