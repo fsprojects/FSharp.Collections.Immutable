@@ -140,7 +140,9 @@ let choose (chooser : 'T -> 'U voption) (array : 'T array) : 'U array =
 
     result
 
-/// <summary>The comparer of the keys of a parallel grouping.</summary>
+/// <summary>
+/// The comparer of the keys of a parallel grouping.
+/// </summary>
 /// <returns>
 /// The comparer of F# structural equality, except that the keys of the types <see cref="T:System.Double"/> and
 /// <see cref="T:System.Single"/> compare with <see cref="M:Microsoft.FSharp.Core.LanguagePrimitives.GenericEqualityER``1(``0,``0)"/>.

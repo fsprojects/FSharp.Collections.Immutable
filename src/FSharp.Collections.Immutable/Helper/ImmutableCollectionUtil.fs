@@ -82,7 +82,9 @@ let inline checkNotNullOrDefaultSeq name (source : seq<'T>) =
         if isDefaultImmutableArray source then
             nullArg name
 
-/// <summary>The array under an immutable array, without a copy.</summary>
+/// <summary>
+/// The array under an immutable array, without a copy.
+/// </summary>
 /// <remarks>
 /// The caller reads the array and never writes to it: the immutable array and every value that shares it see the same
 /// memory. A default immutable array throws <see cref="T:System.ArgumentNullException"/> for <paramref name="name"/>.
@@ -93,7 +95,9 @@ let inline unwrapArray name (array : ImmutableArray<'T>) : 'T array =
     ImmutableCollectionsMarshal.AsArray array
     |> Unchecked.nonNull
 
-/// <summary>An immutable array over an array, without a copy.</summary>
+/// <summary>
+/// An immutable array over an array, without a copy.
+/// </summary>
 /// <remarks>
 /// Only an array that nobody can write to any more may be wrapped: a fresh result of a computation.
 /// </remarks>

@@ -1,4 +1,6 @@
-/// <summary>Functions for <see cref="T:FSharp.Collections.Immutable.FlatList`1"/>, the immutable array.</summary>
+/// <summary>
+/// Functions for <see cref="T:FSharp.Collections.Immutable.FlatList`1"/>, the immutable array.
+/// </summary>
 /// <remarks>
 /// <para>
 /// The module mirrors <see cref="T:Microsoft.FSharp.Collections.ArrayModule"/>: each function has the semantics, the
@@ -38,7 +40,9 @@ open System.Collections.Immutable
 [<CompiledName "Create">]
 val create : count : int -> value : 'T -> FlatList<'T>
 
-/// <summary>The empty flat list.</summary>
+/// <summary>
+/// The empty flat list.
+/// </summary>
 /// <remarks>O(1). The value is <see cref="F:System.Collections.Immutable.ImmutableArray`1.Empty"/>.</remarks>
 [<GeneralizableValue>]
 [<CompiledName "Empty">]
@@ -53,7 +57,9 @@ val empty<'T> : FlatList<'T>
 [<CompiledName "Initialize">]
 val init : count : int -> initializer : (int -> 'T) -> FlatList<'T>
 
-/// <summary>Creates a flat list from a copy of an array.</summary>
+/// <summary>
+/// Creates a flat list from a copy of an array.
+/// </summary>
 /// <param name="array">The input array.</param>
 /// <returns>The flat list of the elements of the array.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="array"/> is <see langword="null"/>.</exception>
@@ -71,7 +77,9 @@ val ofArray : array : 'T array -> FlatList<'T>
 [<CompiledName "OfList">]
 val ofList : list : 'T list -> FlatList<'T>
 
-/// <summary>Creates a flat list from a copy of a read-only span.</summary>
+/// <summary>
+/// Creates a flat list from a copy of a read-only span.
+/// </summary>
 /// <param name="span">The input span.</param>
 /// <returns>The flat list of the elements of the span.</returns>
 /// <remarks>
@@ -88,7 +96,9 @@ val ofReadOnlySpan : span : ReadOnlySpan<'T> -> FlatList<'T>
 [<CompiledName "OfSeq">]
 val ofSeq : source : seq<'T> -> FlatList<'T>
 
-/// <summary>Creates a flat list from a copy of a span.</summary>
+/// <summary>
+/// Creates a flat list from a copy of a span.
+/// </summary>
 /// <param name="span">The input span.</param>
 /// <returns>The flat list of the elements of the span.</returns>
 /// <remarks>
@@ -135,13 +145,17 @@ val unfold : generator : ('State -> struct ('T * 'State) voption) -> state : 'St
 [<CompiledName "Build">]
 val build : action : (FlatList<'T>.Builder -> unit) -> FlatList<'T>
 
-/// <summary>Creates an empty builder.</summary>
+/// <summary>
+/// Creates an empty builder.
+/// </summary>
 /// <returns>A builder of capacity 8.</returns>
 /// <remarks>O(1). The function wraps <see cref="M:System.Collections.Immutable.ImmutableArray.CreateBuilder``1"/>.</remarks>
 [<CompiledName "CreateBuilder">]
 val builder : unit -> FlatList<'T>.Builder
 
-/// <summary>Creates an empty builder of a given capacity.</summary>
+/// <summary>
+/// Creates an empty builder of a given capacity.
+/// </summary>
 /// <param name="capacity">The initial capacity.</param>
 /// <returns>The builder.</returns>
 /// <exception cref="T:System.ArgumentOutOfRangeException">Thrown when <paramref name="capacity"/> is negative.</exception>
@@ -164,7 +178,9 @@ val builderWith : capacity : int -> FlatList<'T>.Builder
 [<CompiledName "MoveFromBuilder">]
 val moveFromBuilder : builder : FlatList<'T>.Builder -> FlatList<'T>
 
-/// <summary>Returns a copy of the contents of a builder as a flat list.</summary>
+/// <summary>
+/// Returns a copy of the contents of a builder as a flat list.
+/// </summary>
 /// <param name="builder">The builder, which stays unchanged.</param>
 /// <returns>The flat list of the elements of the builder.</returns>
 /// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="builder"/> is <see langword="null"/>.</exception>
@@ -805,7 +821,9 @@ val collect : mapping : ('T -> FlatList<'U>) -> array : FlatList<'T> -> FlatList
 [<CompiledName "Concat">]
 val concat : arrays : seq<FlatList<'T>> -> FlatList<'T>
 
-/// <summary>Returns the elements that satisfy the predicate.</summary>
+/// <summary>
+/// Returns the elements that satisfy the predicate.
+/// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="array">The input flat list.</param>
 /// <returns>The elements that satisfy the predicate, in their order.</returns>
@@ -974,7 +992,9 @@ val removeAt : index : int -> source : FlatList<'T> -> FlatList<'T>
 [<CompiledName "RemoveMany">]
 val removeMany : items : seq<'T> -> source : FlatList<'T> -> FlatList<'T>
 
-/// <summary>Returns a flat list without a range of elements.</summary>
+/// <summary>
+/// Returns a flat list without a range of elements.
+/// </summary>
 /// <param name="index">The index of the first removed element.</param>
 /// <param name="count">The number of removed elements.</param>
 /// <param name="source">The input flat list.</param>
@@ -1105,7 +1125,9 @@ val unzip3 : array : FlatList<struct ('T1 * 'T2 * 'T3)> -> struct (FlatList<'T1>
 [<CompiledName "UpdateAt">]
 val updateAt : index : int -> value : 'T -> source : FlatList<'T> -> FlatList<'T>
 
-/// <summary>Returns the elements that satisfy the predicate.</summary>
+/// <summary>
+/// Returns the elements that satisfy the predicate.
+/// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="array">The input flat list.</param>
 /// <returns>The elements that satisfy the predicate, in their order.</returns>
@@ -1471,7 +1493,9 @@ val partition : predicate : ('T -> bool) -> array : FlatList<'T> -> struct (Flat
 [<CompiledName "PartitionWith">]
 val partitionWith : partitioner : ('T -> Choice<'T1, 'T2>) -> array : FlatList<'T> -> struct (FlatList<'T1> * FlatList<'T2>)
 
-/// <summary>Returns the flat list without its first elements.</summary>
+/// <summary>
+/// Returns the flat list without its first elements.
+/// </summary>
 /// <param name="count">The number of elements to skip; a negative count skips nothing.</param>
 /// <param name="array">The input flat list.</param>
 /// <returns>The remaining elements.</returns>
@@ -1482,7 +1506,9 @@ val partitionWith : partitioner : ('T -> Choice<'T1, 'T2>) -> array : FlatList<'
 [<CompiledName "Skip">]
 val skip : count : int -> array : FlatList<'T> -> FlatList<'T>
 
-/// <summary>Returns the flat list without its last elements.</summary>
+/// <summary>
+/// Returns the flat list without its last elements.
+/// </summary>
 /// <param name="count">The number of elements to skip; a negative count skips nothing.</param>
 /// <param name="array">The input flat list.</param>
 /// <returns>The remaining elements.</returns>
@@ -1505,7 +1531,9 @@ val skipLast : count : int -> array : FlatList<'T> -> FlatList<'T>
 [<CompiledName "SkipWhile">]
 val skipWhile : predicate : ('T -> bool) -> array : FlatList<'T> -> FlatList<'T>
 
-/// <summary>Splits the flat list at an index.</summary>
+/// <summary>
+/// Splits the flat list at an index.
+/// </summary>
 /// <param name="index">The index of the first element of the second part.</param>
 /// <param name="array">The input flat list.</param>
 /// <returns>The elements before the index and the elements from the index.</returns>
@@ -1528,7 +1556,9 @@ val splitAt : index : int -> array : FlatList<'T> -> struct (FlatList<'T> * Flat
 [<CompiledName "SplitInto">]
 val splitInto : count : int -> array : FlatList<'T> -> FlatList<FlatList<'T>>
 
-/// <summary>Returns the elements of a range of the flat list.</summary>
+/// <summary>
+/// Returns the elements of a range of the flat list.
+/// </summary>
 /// <param name="array">The input flat list.</param>
 /// <param name="startIndex">The index of the first element of the range.</param>
 /// <param name="count">The number of elements of the range.</param>
@@ -1549,7 +1579,9 @@ val splitInto : count : int -> array : FlatList<'T> -> FlatList<FlatList<'T>>
 [<CompiledName "GetSubArray">]
 val sub : array : FlatList<'T> -> startIndex : int -> count : int -> FlatList<'T>
 
-/// <summary>Returns the first elements of the flat list.</summary>
+/// <summary>
+/// Returns the first elements of the flat list.
+/// </summary>
 /// <param name="count">The number of elements to take.</param>
 /// <param name="array">The input flat list.</param>
 /// <returns>The first elements.</returns>
@@ -1561,7 +1593,9 @@ val sub : array : FlatList<'T> -> startIndex : int -> count : int -> FlatList<'T
 [<CompiledName "Take">]
 val take : count : int -> array : FlatList<'T> -> FlatList<'T>
 
-/// <summary>Returns the last elements of the flat list.</summary>
+/// <summary>
+/// Returns the last elements of the flat list.
+/// </summary>
 /// <param name="count">The number of elements to take.</param>
 /// <param name="array">The input flat list.</param>
 /// <returns>The last elements.</returns>
@@ -1585,7 +1619,9 @@ val takeLast : count : int -> array : FlatList<'T> -> FlatList<'T>
 [<CompiledName "TakeWhile">]
 val takeWhile : predicate : ('T -> bool) -> array : FlatList<'T> -> FlatList<'T>
 
-/// <summary>Returns at most a given number of first elements.</summary>
+/// <summary>
+/// Returns at most a given number of first elements.
+/// </summary>
 /// <param name="count">The maximum number of elements; a count that is not positive returns an empty flat list.</param>
 /// <param name="array">The input flat list.</param>
 /// <returns>The first elements.</returns>
@@ -1597,7 +1633,9 @@ val truncate : count : int -> array : FlatList<'T> -> FlatList<'T>
 
 // ---- Sorting ----
 
-/// <summary>Sorts the elements in the order of F# generic comparison.</summary>
+/// <summary>
+/// Sorts the elements in the order of F# generic comparison.
+/// </summary>
 /// <param name="array">The input flat list.</param>
 /// <returns>The sorted flat list.</returns>
 /// <remarks>
@@ -1651,7 +1689,9 @@ val sortDescending : array : FlatList<'T> -> FlatList<'T> when 'T : comparison
 [<CompiledName "SortRange">]
 val sortRange : index : int -> count : int -> array : FlatList<'T> -> FlatList<'T> when 'T : comparison
 
-/// <summary>Sorts a range of the elements with a comparison function.</summary>
+/// <summary>
+/// Sorts a range of the elements with a comparison function.
+/// </summary>
 /// <param name="comparison">The function that compares two elements.</param>
 /// <param name="index">The index of the first element of the range.</param>
 /// <param name="count">The number of elements of the range.</param>
@@ -1666,7 +1706,9 @@ val sortRange : index : int -> count : int -> array : FlatList<'T> -> FlatList<'
 [<CompiledName "SortRangeWith">]
 val sortRangeWith : comparison : ('T -> 'T -> int) -> index : int -> count : int -> array : FlatList<'T> -> FlatList<'T>
 
-/// <summary>Sorts a range of the elements with a comparer.</summary>
+/// <summary>
+/// Sorts a range of the elements with a comparer.
+/// </summary>
 /// <param name="comparer">The comparer.</param>
 /// <param name="index">The index of the first element of the range.</param>
 /// <param name="count">The number of elements of the range.</param>
@@ -1689,7 +1731,9 @@ val sortRangeWithComparer : comparer : IComparer<'T> -> index : int -> count : i
 [<CompiledName "SortWith">]
 val sortWith : comparer : ('T -> 'T -> int) -> array : FlatList<'T> -> FlatList<'T>
 
-/// <summary>Sorts the elements with a comparer.</summary>
+/// <summary>
+/// Sorts the elements with a comparer.
+/// </summary>
 /// <param name="comparer">The comparer.</param>
 /// <param name="array">The input flat list.</param>
 /// <returns>The sorted flat list; the input itself when it is already sorted.</returns>
@@ -1702,7 +1746,9 @@ val sortWithComparer : comparer : IComparer<'T> -> array : FlatList<'T> -> FlatL
 
 // ---- Random ----
 
-/// <summary>Returns a random element, chosen with <see cref="P:System.Random.Shared"/>.</summary>
+/// <summary>
+/// Returns a random element, chosen with <see cref="P:System.Random.Shared"/>.
+/// </summary>
 /// <param name="source">The input flat list.</param>
 /// <returns>A random element.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the flat list is empty.</exception>
@@ -1771,7 +1817,9 @@ val randomChoicesBy : randomizer : (unit -> float) -> count : int -> source : Fl
 [<CompiledName "RandomChoicesWith">]
 val randomChoicesWith : random : Random -> count : int -> source : FlatList<'T> -> FlatList<'T>
 
-/// <summary>Returns random elements at distinct indices, chosen with <see cref="P:System.Random.Shared"/>.</summary>
+/// <summary>
+/// Returns random elements at distinct indices, chosen with <see cref="P:System.Random.Shared"/>.
+/// </summary>
 /// <param name="count">The number of elements to choose.</param>
 /// <param name="source">The input flat list.</param>
 /// <returns>The chosen elements.</returns>
@@ -1806,7 +1854,9 @@ val randomSampleBy : randomizer : (unit -> float) -> count : int -> source : Fla
 [<CompiledName "RandomSampleWith">]
 val randomSampleWith : random : Random -> count : int -> source : FlatList<'T> -> FlatList<'T>
 
-/// <summary>Returns the elements in a random order, chosen with <see cref="P:System.Random.Shared"/>.</summary>
+/// <summary>
+/// Returns the elements in a random order, chosen with <see cref="P:System.Random.Shared"/>.
+/// </summary>
 /// <param name="source">The input flat list.</param>
 /// <returns>The shuffled flat list.</returns>
 /// <remarks>O(n).</remarks>
@@ -1846,7 +1896,9 @@ val randomShuffleWith : random : Random -> source : FlatList<'T> -> FlatList<'T>
 [<CompiledName "AsMemory">]
 val asMemory : array : FlatList<'T> -> ReadOnlyMemory<'T>
 
-/// <summary>Returns a read-only span over the elements, without a copy.</summary>
+/// <summary>
+/// Returns a read-only span over the elements, without a copy.
+/// </summary>
 /// <param name="array">The input flat list.</param>
 /// <returns>The span.</returns>
 /// <remarks>
@@ -1966,7 +2018,9 @@ module Parallel =
 
     // ---- Search ----
 
-    /// <summary>Returns whether any element satisfies the predicate.</summary>
+    /// <summary>
+    /// Returns whether any element satisfies the predicate.
+    /// </summary>
     /// <param name="predicate">The function to test the elements, called in parallel.</param>
     /// <param name="array">The input flat list.</param>
     /// <returns><see langword="true"/> when an element satisfies the predicate.</returns>
@@ -1976,7 +2030,9 @@ module Parallel =
     [<CompiledName "Exists">]
     val exists : predicate : ('T -> bool) -> array : FlatList<'T> -> bool
 
-    /// <summary>Returns whether all elements satisfy the predicate.</summary>
+    /// <summary>
+    /// Returns whether all elements satisfy the predicate.
+    /// </summary>
     /// <param name="predicate">The function to test the elements, called in parallel.</param>
     /// <param name="array">The input flat list.</param>
     /// <returns><see langword="true"/> when every element satisfies the predicate.</returns>
@@ -2241,7 +2297,9 @@ module Parallel =
 
     // ---- Partitioning and grouping ----
 
-    /// <summary>Groups the elements by the key of a projection.</summary>
+    /// <summary>
+    /// Groups the elements by the key of a projection.
+    /// </summary>
     /// <param name="projection">The function that returns the key of an element, called in parallel.</param>
     /// <param name="array">The input flat list.</param>
     /// <returns>

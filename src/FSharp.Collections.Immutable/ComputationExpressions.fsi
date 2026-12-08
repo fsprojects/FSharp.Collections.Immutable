@@ -1,4 +1,6 @@
-/// <summary>The computation expressions of the collections.</summary>
+/// <summary>
+/// The computation expressions of the collections.
+/// </summary>
 [<AutoOpen>]
 module FSharp.Collections.Immutable.ComputationExpressions
 

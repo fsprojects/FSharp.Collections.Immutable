@@ -206,7 +206,9 @@ val clear : builder : FlatList<'T>.Builder -> FlatList<'T>.Builder
 [<CompiledName "InsertAt">]
 val insertAt : index : int -> value : 'T -> builder : FlatList<'T>.Builder -> FlatList<'T>.Builder
 
-/// <summary>Inserts values at an index.</summary>
+/// <summary>
+/// Inserts values at an index.
+/// </summary>
 /// <param name="index">The index of the first inserted value, from 0 to the count.</param>
 /// <param name="values">The values to insert.</param>
 /// <param name="builder">The builder.</param>
@@ -230,7 +232,9 @@ val insertManyAt : index : int -> values : seq<'T> -> builder : FlatList<'T>.Bui
 [<CompiledName "Remove">]
 val remove : value : 'T -> builder : FlatList<'T>.Builder -> bool
 
-/// <summary>Removes every element that satisfies a predicate.</summary>
+/// <summary>
+/// Removes every element that satisfies a predicate.
+/// </summary>
 /// <param name="predicate">The function to test the elements.</param>
 /// <param name="builder">The builder.</param>
 /// <returns>The same builder.</returns>
@@ -265,7 +269,9 @@ val removeAt : index : int -> builder : FlatList<'T>.Builder -> FlatList<'T>.Bui
 [<CompiledName "RemoveMany">]
 val removeMany : items : seq<'T> -> builder : FlatList<'T>.Builder -> FlatList<'T>.Builder
 
-/// <summary>Removes a range of elements.</summary>
+/// <summary>
+/// Removes a range of elements.
+/// </summary>
 /// <param name="index">The index of the first removed element.</param>
 /// <param name="count">The number of removed elements.</param>
 /// <param name="builder">The builder.</param>
@@ -412,7 +418,9 @@ val sort : builder : FlatList<'T>.Builder -> FlatList<'T>.Builder when 'T : comp
 [<CompiledName "SortRange">]
 val sortRange : index : int -> count : int -> builder : FlatList<'T>.Builder -> FlatList<'T>.Builder when 'T : comparison
 
-/// <summary>Sorts a range of the elements with a comparison function.</summary>
+/// <summary>
+/// Sorts a range of the elements with a comparison function.
+/// </summary>
 /// <param name="comparison">The function that compares two elements.</param>
 /// <param name="index">The index of the first element of the range.</param>
 /// <param name="count">The number of elements of the range.</param>
@@ -427,7 +435,9 @@ val sortRange : index : int -> count : int -> builder : FlatList<'T>.Builder -> 
 val sortRangeWith :
     comparison : ('T -> 'T -> int) -> index : int -> count : int -> builder : FlatList<'T>.Builder -> FlatList<'T>.Builder
 
-/// <summary>Sorts a range of the elements with a comparer.</summary>
+/// <summary>
+/// Sorts a range of the elements with a comparer.
+/// </summary>
 /// <param name="comparer">
 /// The comparer. <see langword="null"/> stands for <see cref="P:System.Collections.Generic.Comparer`1.Default"/>.
 /// </param>
@@ -462,7 +472,9 @@ val sortWithComparer : comparer : IComparer<'T> -> builder : FlatList<'T>.Builde
 
 // ---- Conversion ----
 
-/// <summary>Copies a range of the builder into an array.</summary>
+/// <summary>
+/// Copies a range of the builder into an array.
+/// </summary>
 /// <param name="source">The builder.</param>
 /// <param name="sourceIndex">The index of the first element to copy.</param>
 /// <param name="target">The array to copy to.</param>

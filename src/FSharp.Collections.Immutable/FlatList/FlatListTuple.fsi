@@ -152,7 +152,9 @@ val partition : predicate : ('T -> bool) -> array : FlatList<'T> -> FlatList<'T>
 [<CompiledName "PartitionWith">]
 val partitionWith : partitioner : ('T -> Choice<'T1, 'T2>) -> array : FlatList<'T> -> FlatList<'T1> * FlatList<'T2>
 
-/// <summary>Splits the flat list at an index.</summary>
+/// <summary>
+/// Splits the flat list at an index.
+/// </summary>
 /// <param name="index">The index of the first element of the second part.</param>
 /// <param name="array">The input flat list.</param>
 /// <returns>The elements before the index and the elements from the index.</returns>
@@ -191,7 +193,9 @@ module Parallel =
 
     // ---- Partitioning and grouping ----
 
-    /// <summary>Groups the elements by the key of a projection.</summary>
+    /// <summary>
+    /// Groups the elements by the key of a projection.
+    /// </summary>
     /// <param name="projection">The function that returns the key of an element, called in parallel.</param>
     /// <param name="array">The input flat list.</param>
     /// <returns>
