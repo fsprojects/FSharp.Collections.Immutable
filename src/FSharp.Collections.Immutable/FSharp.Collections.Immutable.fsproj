@@ -54,8 +54,6 @@
     <Compile Include="FlatList\FlatListBuilder.fs" />
     <Compile Include="FlatList\FlatListCE.fsi" />
     <Compile Include="FlatList\FlatListCE.fs" />
-    <Compile Include="Seq.fsi" />
-    <Compile Include="Seq.fs" />
     <Compile Include="IndexedList\IndexedListTypes.fs" />
     <Compile Include="IndexedList\IndexedList.fsi" />
     <Compile Include="IndexedList\IndexedList.fs" />
@@ -77,6 +75,8 @@
     <Compile Include="Queue.fs" />
     <Compile Include="Maps.fs" />
     <Compile Include="Sets.fs" />
+    <Compile Include="Seq.fsi" />
+    <Compile Include="Seq.fs" />
     <Compile Include="ComputationExpressions.fsi" />
     <Compile Include="ComputationExpressions.fs" />
   </ItemGroup>

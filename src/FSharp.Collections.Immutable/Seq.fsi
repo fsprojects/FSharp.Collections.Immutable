@@ -19,3 +19,16 @@ module FSharp.Collections.Immutable.Seq
 /// </remarks>
 [<CompiledName "ToFlatList">]
 val toFlatList : source : seq<'T> -> FlatList<'T>
+
+/// <summary>
+/// Creates an indexed list from the elements of a sequence.
+/// </summary>
+/// <param name="source">The input sequence.</param>
+/// <returns>The indexed list of the elements of the sequence.</returns>
+/// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="source"/> is <see langword="null"/> or a default flat list.</exception>
+/// <remarks>
+/// O(n). The same as <see cref="M:FSharp.Collections.Immutable.IndexedList.OfSeq``1(System.Collections.Generic.IEnumerable{``0})"/>:
+/// an indexed list is returned as it is, without a copy.
+/// </remarks>
+[<CompiledName "ToIndexedList">]
+val toIndexedList : source : seq<'T> -> IndexedList<'T>
