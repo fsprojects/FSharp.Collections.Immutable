@@ -15,18 +15,19 @@ The box is rarely the problem. What matters is how a pipeline reads the elements
 
 ## When every element is read
 
-The functions of `FlatList` work on the array under the flat list. They box nothing and create no enumerator:
+The functions of `FlatList` work on the array under the flat list. They do not box the flat list and create no
+enumerator for it:
 
 ``` F#
 open FSharp.Collections.Immutable
 
 let numbers = FlatList.init 10_000 id
 
-let total = numbers |> FlatList.map (fun number -> number + 1) |> FlatList.sum
+let total = numbers |> FlatList.sumBy (fun number -> number + 1)
 ```
 
-Each step builds a flat list. That is the cheapest way to read all the elements, and the wrong one when a step can stop
-early.
+Use them when every element is read. A function that returns a flat list, such as `FlatList.map` or `FlatList.filter`,
+builds all of it, even when the step after it needs only a few elements.
 
 ## When a pipeline stops early
 
@@ -38,7 +39,7 @@ let firstFive =
     |> Seq.filter (fun number -> number % 2 = 0)
     |> Seq.map (fun number -> number + 1)
     |> Seq.truncate 5
-    |> FlatList.ofSeq
+    |> Seq.toFlatList
 ```
 
 With `FlatList.filter` and `FlatList.map`, the same pipeline builds two flat lists of 5 000 elements first.
@@ -49,15 +50,12 @@ With `FlatList.filter` and `FlatList.map`, the same pipeline builds two flat lis
 array directly:
 
 ``` F#
-open System.Collections.Immutable
 open System.Linq
 
 let firstFiveWithLinq =
-    numbers
-        .Where(fun number -> number % 2 = 0)
-        .Select(fun number -> number + 1)
-        .Take(5)
-        .ToImmutableArray ()
+    numbers.Where(fun number -> number % 2 = 0).Select(fun number -> number + 1)
+    |> Seq.truncate 5
+    |> Seq.toFlatList
 
 let hasNegative = numbers.Any (fun number -> number < 0)
 ```
@@ -72,9 +70,10 @@ a flat list faster than both.
 
 ## Where a sequence is taken
 
-A function of `FlatList` that takes a sequence recognises a flat list: `FlatList.ofSeq` returns it as it is. In
-`flatList { }`, `yield!` and `for` take a sequence, an array, a flat list, a memory or a span. They read an array, a flat
-list or a memory directly, without a box, and they copy the elements of a span first:
+`FlatList.ofSeq` returns a flat list as it is, without a copy, when the element types are the same. A flat list of
+strings that is given as a `seq<obj>` is copied. In `flatList { }`, `yield!` and `for` take a sequence, an array, a flat
+list, a memory or a span. They read an array, a flat list or a memory directly, without a box, and they copy the elements
+of a span first:
 
 ``` F#
 let combined = flatList {
