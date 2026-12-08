@@ -205,5 +205,3 @@ type HashMapCE<'Key when 'Key : not null> (keyComparer : IEqualityComparer<'Key>
         let builder = ImmutableDictionary.CreateBuilder<'Key, 'Value> keyComparer
         buffer builder
         builder.ToImmutable ()
-
-#warnon 1204

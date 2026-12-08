@@ -217,5 +217,3 @@ type HashMapCE<'Key when 'Key : not null> =
 
     /// <summary>Collects the bindings of the expression.</summary>
     member Run : buffer : HashMapBuffer<'Key, 'Value> -> HashMap<'Key, 'Value>
-
-#warnon 1204
