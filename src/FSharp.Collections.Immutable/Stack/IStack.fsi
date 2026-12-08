@@ -781,9 +781,12 @@ val mapFoldBack :
 /// <param name="stack">The input stack.</param>
 /// <returns>The greatest element.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the stack is empty.</exception>
-/// <remarks>O(n).</remarks>
+/// <remarks>
+/// O(n). The function is inline, as <see cref="M:Microsoft.FSharp.Collections.ListModule.Max``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>
+/// is, so that the comparison is compiled for the type of the elements and boxes nothing.
+/// </remarks>
 [<CompiledName "Max">]
-val max : stack : IStack<'T> -> 'T when 'T : comparison
+val inline max : stack : IStack<'T> -> 'T when 'T : comparison
 
 /// <summary>
 /// Returns the element with the greatest result of a projection.
@@ -792,17 +795,23 @@ val max : stack : IStack<'T> -> 'T when 'T : comparison
 /// <param name="stack">The input stack.</param>
 /// <returns>The first element with the greatest result.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the stack is empty.</exception>
-/// <remarks>O(n).</remarks>
+/// <remarks>
+/// O(n). The function is inline, as <see cref="M:Microsoft.FSharp.Collections.ListModule.MaxBy``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},Microsoft.FSharp.Collections.FSharpList{``0})"/>
+/// is, so that the comparison is compiled for the type of the results and boxes nothing.
+/// </remarks>
 [<CompiledName "MaxBy">]
-val maxBy : projection : ('T -> 'U) -> stack : IStack<'T> -> 'T when 'U : comparison
+val inline maxBy : projection : ('T -> 'U) -> stack : IStack<'T> -> 'T when 'U : comparison
 
 /// <summary>Returns the smallest element, in F# generic comparison.</summary>
 /// <param name="stack">The input stack.</param>
 /// <returns>The smallest element.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the stack is empty.</exception>
-/// <remarks>O(n).</remarks>
+/// <remarks>
+/// O(n). The function is inline, as <see cref="M:Microsoft.FSharp.Collections.ListModule.Min``1(Microsoft.FSharp.Collections.FSharpList{``0})"/>
+/// is, so that the comparison is compiled for the type of the elements and boxes nothing.
+/// </remarks>
 [<CompiledName "Min">]
-val min : stack : IStack<'T> -> 'T when 'T : comparison
+val inline min : stack : IStack<'T> -> 'T when 'T : comparison
 
 /// <summary>
 /// Returns the element with the smallest result of a projection.
@@ -811,9 +820,12 @@ val min : stack : IStack<'T> -> 'T when 'T : comparison
 /// <param name="stack">The input stack.</param>
 /// <returns>The first element with the smallest result.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the stack is empty.</exception>
-/// <remarks>O(n).</remarks>
+/// <remarks>
+/// O(n). The function is inline, as <see cref="M:Microsoft.FSharp.Collections.ListModule.MinBy``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},Microsoft.FSharp.Collections.FSharpList{``0})"/>
+/// is, so that the comparison is compiled for the type of the results and boxes nothing.
+/// </remarks>
 [<CompiledName "MinBy">]
-val minBy : projection : ('T -> 'U) -> stack : IStack<'T> -> 'T when 'U : comparison
+val inline minBy : projection : ('T -> 'U) -> stack : IStack<'T> -> 'T when 'U : comparison
 
 /// <summary>
 /// Combines the elements with a function, from the first element to the last one.

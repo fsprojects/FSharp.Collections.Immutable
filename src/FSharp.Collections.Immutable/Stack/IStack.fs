@@ -179,8 +179,12 @@ let (|Nil|_|) (stack : IStack<'T>) =
 [<CompiledName "Contains">]
 let contains (value : 'T) (source : IStack<'T>) =
     checkNotNull (nameof source) source
+
+    match source with
+    // Stack.contains has the search of the BCL for the element types that it serves
+    | :? Stack<'T> as stack -> Stack.contains value stack
     // F# equality with the value on the left, as List.contains compares
-    (firstMatch (fun item -> value = item) source).IsSome
+    | _ -> (firstMatch (fun item -> value = item) source).IsSome
 
 [<CompiledName "Exists">]
 let exists (predicate : 'T -> bool) (stack : IStack<'T>) =
@@ -616,30 +620,49 @@ let mapFoldBack (mapping : 'T -> 'State -> struct ('Result * 'State)) (stack : I
 
     struct (ofArrayUnchecked results, state)
 
-// Seq.max and the others compare as the List functions do once the stack has elements, so the List checks come first
+// max, maxBy, min and minBy are inline, as the ones of List are, so that Seq.max and the others are compiled for the type
+// of the elements at the call site: compiled into a generic function, they compare through the generic operator, which
+// boxes the elements of a value type in every comparison. An inline function can use public members only, so the four
+// check the stack themselves. Seq compares as the List functions do once the stack has elements, so the checks come first.
 
 [<CompiledName "Max">]
-let max (stack : IStack<'T>) =
-    checkNotNull (nameof stack) stack
-    ListChecks.notEmptySequence (nameof stack) (Lengths.stackUpTo 1 stack)
+let inline max (stack : IStack<'T>) : 'T =
+    if obj.ReferenceEquals (stack, null) then
+        nullArg (nameof stack)
+
+    if stack.IsEmpty then
+        invalidArg (nameof stack) ErrorStrings.InputSequenceEmpty
+
     Seq.max stack
 
 [<CompiledName "MaxBy">]
-let maxBy (projection : 'T -> 'U) (stack : IStack<'T>) =
-    checkNotNull (nameof stack) stack
-    ListChecks.notEmptySequence (nameof stack) (Lengths.stackUpTo 1 stack)
+let inline maxBy ([<InlineIfLambda>] projection : 'T -> 'U) (stack : IStack<'T>) : 'T =
+    if obj.ReferenceEquals (stack, null) then
+        nullArg (nameof stack)
+
+    if stack.IsEmpty then
+        invalidArg (nameof stack) ErrorStrings.InputSequenceEmpty
+
     Seq.maxBy projection stack
 
 [<CompiledName "Min">]
-let min (stack : IStack<'T>) =
-    checkNotNull (nameof stack) stack
-    ListChecks.notEmptySequence (nameof stack) (Lengths.stackUpTo 1 stack)
+let inline min (stack : IStack<'T>) : 'T =
+    if obj.ReferenceEquals (stack, null) then
+        nullArg (nameof stack)
+
+    if stack.IsEmpty then
+        invalidArg (nameof stack) ErrorStrings.InputSequenceEmpty
+
     Seq.min stack
 
 [<CompiledName "MinBy">]
-let minBy (projection : 'T -> 'U) (stack : IStack<'T>) =
-    checkNotNull (nameof stack) stack
-    ListChecks.notEmptySequence (nameof stack) (Lengths.stackUpTo 1 stack)
+let inline minBy ([<InlineIfLambda>] projection : 'T -> 'U) (stack : IStack<'T>) : 'T =
+    if obj.ReferenceEquals (stack, null) then
+        nullArg (nameof stack)
+
+    if stack.IsEmpty then
+        invalidArg (nameof stack) ErrorStrings.InputSequenceEmpty
+
     Seq.minBy projection stack
 
 [<CompiledName "Reduce">]
@@ -829,6 +852,8 @@ let truncate count (stack : IStack<'T>) =
 // InvalidOperationException, and after it, to find the equal elements, where nothing wraps an exception.
 // Seq.sortDescending and Seq.sortByDescending are inline and box the elements in every comparison once they are compiled
 // into a generic function, so the two descending sorts call Seq.sortWith through DescendingSorts, with the cached comparer.
+// For Booleans, characters and integers, whose equal values cannot be told apart, DescendingSorts.sortDescending takes the
+// sort of the BCL instead.
 // sortBy and sortWithComparer sort with LINQ, which computes the keys first, as List.sortBy does, and wraps the exception
 // of a comparison as Array.Sort does. LINQ compares nothing after the sort, so a comparison that throws only when it runs
 // again throws in List.sortBy and not in sortBy. The sorted elements go to an array, which the stack of the implementation
