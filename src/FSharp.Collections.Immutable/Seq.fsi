@@ -32,3 +32,16 @@ val toFlatList : source : seq<'T> -> FlatList<'T>
 /// </remarks>
 [<CompiledName "ToHashSet">]
 val toHashSet : elements : seq<'T> -> HashSet<'T>
+
+/// <summary>
+/// Creates a sorted set from the elements of a sequence.
+/// </summary>
+/// <param name="elements">The input sequence.</param>
+/// <returns>The sorted set of the distinct elements of the sequence.</returns>
+/// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="elements"/> is <see langword="null"/> or a default flat list.</exception>
+/// <remarks>
+/// O(n log n). The same as <see cref="M:FSharp.Collections.Immutable.SortedSet.OfSeq``1(System.Collections.Generic.IEnumerable{``0})"/>:
+/// a sorted set that orders with F# generic comparison is returned as it is, without a copy.
+/// </remarks>
+[<CompiledName "ToSortedSet">]
+val toSortedSet : elements : seq<'T> -> SortedSet<'T> when 'T : comparison
