@@ -157,15 +157,15 @@ type FlatListComputationExpressionTests () =
     member _.``yield! and for take spans and memories`` (name : string) =
         let struct (expected, expression) = sources[name]
 
-        CollectionAssert.AreEqual (expected, FlatList.toArray (expression ()), $"flatList must add the elements with %s{name}")
+        Assert.AreSequenceEqual (expected, expression (), $"flatList must add the elements with %s{name}")
 
     [<TestMethod; DynamicData(nameof FlatListComputationExpressionTests.Bodies)>]
     member _.``yield! of another body adds to the elements that the expression has`` (place : string) =
         let struct (expected, expression) = bodies[place]
 
-        CollectionAssert.AreEqual (
+        Assert.AreSequenceEqual (
             expected,
-            FlatList.toArray (expression ()),
+            expression (),
             $"yield! of another body %s{place} must keep the elements of the expression"
         )
 
@@ -187,15 +187,15 @@ type FlatListComputationExpressionTests () =
             yield! probe
         }
 
-        CollectionAssert.AreEqual ([| 0; 2; 5 |], counts.ToArray (), "each part must receive what the parts before it filled")
+        Assert.AreSequenceEqual ([| 0; 2; 5 |], counts, "each part must receive what the parts before it filled")
         Assert.AreSame (targets[0], targets[1], "the second probe must get the instance that the first one got")
         Assert.AreSame (targets[0], targets[2], "the third probe must get the instance that the first one got")
-        CollectionAssert.AreEqual ([| 1; 2; 3; 4; 5 |], FlatList.toArray result, "the parts must not replace the elements")
+        Assert.AreSequenceEqual ([| 1; 2; 3; 4; 5 |], result, "the parts must not replace the elements")
 
     [<TestMethod>]
     member _.``an expression without elements is empty`` () =
         let array : FlatList<int> = flatList { () }
-        Assert.IsTrue (FlatList.isEmpty array, "flatList { () } must be empty")
+        Assert.IsEmpty (array, "flatList { () } must be empty")
 
     [<TestMethod>]
     member _.``yield adds the elements in order`` () =
@@ -205,7 +205,7 @@ type FlatListComputationExpressionTests () =
             yield 3
         }
 
-        CollectionAssert.AreEqual ([| 1; 2; 3 |], FlatList.toArray array, "flatList must keep the order of yield")
+        Assert.AreSequenceEqual ([| 1; 2; 3 |], array, "flatList must keep the order of yield")
 
     [<TestMethod>]
     member _.``implicit yields add the elements in order`` () =
@@ -215,7 +215,7 @@ type FlatListComputationExpressionTests () =
             3
         }
 
-        CollectionAssert.AreEqual ([| 1; 2; 3 |], FlatList.toArray array, "flatList must keep the order of implicit yields")
+        Assert.AreSequenceEqual ([| 1; 2; 3 |], array, "flatList must keep the order of implicit yields")
 
     [<TestMethod>]
     member _.``yield! adds a sequence, an array, a flat list and another expression`` () =
@@ -228,7 +228,7 @@ type FlatListComputationExpressionTests () =
             yield! inner
         }
 
-        CollectionAssert.AreEqual ([| 1; 2; 3; 4; 5; 6; 7 |], FlatList.toArray array, "flatList must add the elements of yield!")
+        Assert.AreSequenceEqual ([| 1; 2; 3; 4; 5; 6; 7 |], array, "flatList must add the elements of yield!")
 
     [<TestMethod>]
     member _.``yield! rejects a default flat list as the functions of FlatList do`` () =
@@ -280,7 +280,7 @@ type FlatListComputationExpressionTests () =
                 yield item * 10
         }
 
-        CollectionAssert.AreEqual ([| 10; 20; 30 |], FlatList.toArray array, "flatList must run the body of for for each item")
+        Assert.AreSequenceEqual ([| 10; 20; 30 |], array, "flatList must run the body of for for each item")
 
     [<TestMethod>]
     member _.``for adds the elements of a flat list in order`` () =
@@ -289,11 +289,7 @@ type FlatListComputationExpressionTests () =
                 yield item * 10
         }
 
-        CollectionAssert.AreEqual (
-            [| 10; 20; 30 |],
-            FlatList.toArray array,
-            "flatList must run the body of for for each item of a flat list"
-        )
+        Assert.AreSequenceEqual ([| 10; 20; 30 |], array, "flatList must run the body of for for each item of a flat list")
 
     [<TestMethod>]
     member _.``for adds the elements of an array in order`` () =
@@ -302,11 +298,7 @@ type FlatListComputationExpressionTests () =
                 yield item * 10
         }
 
-        CollectionAssert.AreEqual (
-            [| 10; 20; 30 |],
-            FlatList.toArray array,
-            "flatList must run the body of for for each item of an array"
-        )
+        Assert.AreSequenceEqual ([| 10; 20; 30 |], array, "flatList must run the body of for for each item of an array")
 
     [<TestMethod>]
     member _.``for adds the elements of a list and of a lazy sequence in order`` () =
@@ -320,15 +312,11 @@ type FlatListComputationExpressionTests () =
                 yield item * 10
         }
 
-        CollectionAssert.AreEqual (
-            [| 10; 20; 30 |],
-            FlatList.toArray fromList,
-            "flatList must run the body of for for each item of a list"
-        )
+        Assert.AreSequenceEqual ([| 10; 20; 30 |], fromList, "flatList must run the body of for for each item of a list")
 
-        CollectionAssert.AreEqual (
+        Assert.AreSequenceEqual (
             [| 10; 20; 30 |],
-            FlatList.toArray fromSequence,
+            fromSequence,
             "flatList must run the body of for for each item of a lazy sequence"
         )
 
@@ -342,9 +330,9 @@ type FlatListComputationExpressionTests () =
                     yield item * 10
         }
 
-        CollectionAssert.AreEqual (
+        Assert.AreSequenceEqual (
             [| 10; 20; 30 |],
-            FlatList.toArray array,
+            array,
             "flatList must run the inner loop for each item of the outer loop, also when a flat list is empty"
         )
 
@@ -374,27 +362,19 @@ type FlatListComputationExpressionTests () =
                 yield name.Length
         }
 
-        CollectionAssert.AreEqual (
+        Assert.AreSequenceEqual (
             [| 1; 2 |],
-            FlatList.toArray fromFlatList,
+            fromFlatList,
             "flatList must give the type of the items of a flat list to the body of for"
         )
 
-        CollectionAssert.AreEqual (
-            [| 1; 2 |],
-            FlatList.toArray fromArray,
-            "flatList must give the type of the items of an array to the body of for"
-        )
+        Assert.AreSequenceEqual ([| 1; 2 |], fromArray, "flatList must give the type of the items of an array to the body of for")
 
-        CollectionAssert.AreEqual (
-            [| 1; 2 |],
-            FlatList.toArray fromList,
-            "flatList must give the type of the items of a list to the body of for"
-        )
+        Assert.AreSequenceEqual ([| 1; 2 |], fromList, "flatList must give the type of the items of a list to the body of for")
 
-        CollectionAssert.AreEqual (
+        Assert.AreSequenceEqual (
             [| 1; 2 |],
-            FlatList.toArray fromSequence,
+            fromSequence,
             "flatList must give the type of the items of a lazy sequence to the body of for"
         )
 
@@ -623,9 +603,9 @@ type FlatListComputationExpressionTests () =
                 yield item
         }
 
-        CollectionAssert.AreEqual (
+        Assert.AreSequenceEqual (
             [| "a" :> obj; "b" :> obj; "a" :> obj; "b" :> obj |],
-            FlatList.toArray array,
+            array,
             "flatList must take the elements of a flat list of strings as objects in yield! and for"
         )
 
@@ -639,11 +619,7 @@ type FlatListComputationExpressionTests () =
                 yield count
         }
 
-        CollectionAssert.AreEqual (
-            [| 1; 2; 3 |],
-            FlatList.toArray array,
-            "flatList must run the body of while while the guard holds"
-        )
+        Assert.AreSequenceEqual ([| 1; 2; 3 |], array, "flatList must run the body of while while the guard holds")
 
     [<TestMethod>]
     member _.``if without else and following elements combine`` () =
@@ -657,7 +633,7 @@ type FlatListComputationExpressionTests () =
                 yield 2
         }
 
-        CollectionAssert.AreEqual ([| 1; 2 |], FlatList.toArray array, "flatList must combine conditional and plain elements")
+        Assert.AreSequenceEqual ([| 1; 2 |], array, "flatList must combine conditional and plain elements")
 
     [<TestMethod>]
     member _.``try with adds the elements of the handler after an exception`` () =
@@ -669,11 +645,7 @@ type FlatListComputationExpressionTests () =
                 yield 2
         }
 
-        CollectionAssert.AreEqual (
-            [| 1; 2 |],
-            FlatList.toArray array,
-            "flatList must keep the elements before the exception and add the handler's"
-        )
+        Assert.AreSequenceEqual ([| 1; 2 |], array, "flatList must keep the elements before the exception and add the handler's")
 
     [<TestMethod>]
     member _.``try finally runs the compensation`` () =
@@ -690,7 +662,7 @@ type FlatListComputationExpressionTests () =
 
         Assert.IsFalse (compensatedInBody, "flatList must not run the compensation of try finally before the end of the body")
         Assert.IsTrue (compensated, "flatList must run the compensation of try finally")
-        CollectionAssert.AreEqual ([| 1 |], FlatList.toArray array, "flatList must keep the elements of the body of try finally")
+        Assert.AreSequenceEqual ([| 1 |], array, "flatList must keep the elements of the body of try finally")
 
     [<TestMethod>]
     member _.``use disposes the resource after the body`` () =
@@ -709,4 +681,4 @@ type FlatListComputationExpressionTests () =
 
         Assert.IsFalse (disposedInBody, "flatList must not dispose the resource of use before the end of the body")
         Assert.IsTrue (disposed, "flatList must dispose the resource of use")
-        CollectionAssert.AreEqual ([| 1 |], FlatList.toArray array, "flatList must keep the elements of the body of use")
+        Assert.AreSequenceEqual ([| 1 |], array, "flatList must keep the elements of the body of use")

@@ -49,12 +49,15 @@ With `FlatList.filter` and `FlatList.map`, the same pipeline builds two flat lis
 array directly:
 
 ``` F#
+open System.Collections.Immutable
 open System.Linq
 
 let firstFiveWithLinq =
-    numbers.Where(fun number -> number % 2 = 0).Select(fun number -> number + 1)
-    |> Seq.truncate 5
-    |> FlatList.ofSeq
+    numbers
+        .Where(fun number -> number % 2 = 0)
+        .Select(fun number -> number + 1)
+        .Take(5)
+        .ToImmutableArray ()
 
 let hasNegative = numbers.Any (fun number -> number < 0)
 ```
