@@ -3,10 +3,10 @@ namespace FSharp.Collections.Immutable.Tests
 open Microsoft.VisualStudio.TestTools.UnitTesting
 
 /// <summary>
-/// The functions of a module whose cost the tests of <see cref="T:FSharp.Collections.Immutable.Tests.CostContract`1"/>
-/// bound, over integers.
+/// The functions of a module that find the greatest or the smallest element, over integers, for the tests of
+/// <see cref="T:FSharp.Collections.Immutable.Tests.ExtremesCostContract`1"/>.
 /// </summary>
-type CostOps<'C> = {
+type ExtremesOps<'C> = {
     /// The name of the module, for the messages of the assertions.
     Name : string
     /// Creates a collection that enumerates the given elements in their order.
@@ -19,30 +19,19 @@ type CostOps<'C> = {
     Min : 'C -> int
     /// The first element with the smallest result of the projection.
     MinBy : (int -> int) -> 'C -> int
-    /// Whether any pair of elements at the same index satisfies the predicate.
-    Exists2 : (int -> int -> bool) -> 'C -> 'C -> bool
-    /// Whether all pairs of elements at the same index satisfy the predicate.
-    Forall2 : (int -> int -> bool) -> 'C -> 'C -> bool
-    /// The comparison of two collections element by element with a comparer.
-    CompareWith : (int -> int -> int) -> 'C -> 'C -> int
-    /// The number of elements of the concatenation of the collections.
-    ConcatLength : seq<'C> -> int
-    /// The number of elements of the concatenation of the collections that a function returns for the elements.
-    CollectLength : (int -> 'C) -> 'C -> int
 }
 
 /// <summary>
-/// The bounds on what the functions of a module allocate for large collections: the functions that compare or search
-/// must not box the elements, the ones that can decide before the end must not copy the collections, and the ones that
-/// concatenate long indexed lists must share their nodes instead of copying their elements.
+/// The bounds on what the searches for the greatest and the smallest element allocate: they must not box the elements,
+/// or the keys, in their comparisons.
 /// </summary>
 /// <remarks>
-/// Each limit is a tenth of what the implementation that it excludes allocates, or less. The tests create the
-/// collections before they measure, and measure the second run of a function (see
+/// Each limit is a tenth of what the implementation that it excludes allocates, or less. The tests create the collections
+/// before they measure, and measure the second run of a function (see
 /// <see cref="T:FSharp.Collections.Immutable.Tests.AllocationAssert"/>).
 /// </remarks>
 [<AbstractClass>]
-type CostContract<'C> (ops : CostOps<'C>) =
+type ExtremesCostContract<'C> (ops : ExtremesOps<'C>) =
 
     /// The integers of the comparisons. A comparison that boxes them allocates two boxes of 24 bytes for each of the
     /// 10 000, 480 KB; the function itself allocates a few hundred bytes.
@@ -59,19 +48,6 @@ type CostContract<'C> (ops : CostOps<'C>) =
 #else
     static let optimized = true
 #endif
-
-
-    /// The length of the collections that a function reads a few elements of: a copy of two of them is 800 KB.
-    static let walkedLength = 100_000
-
-    static let copyLimit = 50_000L
-
-    /// The collections that a concatenation joins: 100 of 1000 elements, for which a copy allocates 5.8 MB.
-    static let joinedCount = 100
-
-    static let joinedLength = 1_000
-
-    static let joinLimit = 1_000_000L
 
     /// Asserts that a comparison of 10 000 integers boxes none of them; the test is inconclusive when the optimizer is off.
     member private _.AssertNoBoxes (action : unit -> unit, message : string) =
@@ -131,6 +107,72 @@ type CostContract<'C> (ops : CostOps<'C>) =
             (fun () -> ops.MinBy (fun item -> -item) collection |> ignore),
             $"%s{ops.Name}.minBy of 10 000 integers must not box the keys in the comparisons"
         )
+
+/// <summary>
+/// The functions of a module whose cost the tests of <see cref="T:FSharp.Collections.Immutable.Tests.CostContract`1"/>
+/// bound, over integers.
+/// </summary>
+type CostOps<'C> = {
+    /// The name of the module, for the messages of the assertions.
+    Name : string
+    /// Creates a collection that enumerates the given elements in their order.
+    OfSeq : seq<int> -> 'C
+    /// The greatest element.
+    Max : 'C -> int
+    /// The first element with the greatest result of the projection.
+    MaxBy : (int -> int) -> 'C -> int
+    /// The smallest element.
+    Min : 'C -> int
+    /// The first element with the smallest result of the projection.
+    MinBy : (int -> int) -> 'C -> int
+    /// Whether any pair of elements at the same index satisfies the predicate.
+    Exists2 : (int -> int -> bool) -> 'C -> 'C -> bool
+    /// Whether all pairs of elements at the same index satisfy the predicate.
+    Forall2 : (int -> int -> bool) -> 'C -> 'C -> bool
+    /// The comparison of two collections element by element with a comparer.
+    CompareWith : (int -> int -> int) -> 'C -> 'C -> int
+    /// The number of elements of the concatenation of the collections.
+    ConcatLength : seq<'C> -> int
+    /// The number of elements of the concatenation of the collections that a function returns for the elements.
+    CollectLength : (int -> 'C) -> 'C -> int
+}
+
+/// <summary>
+/// The bounds on what the functions of a module allocate for large collections: besides the ones of
+/// <see cref="T:FSharp.Collections.Immutable.Tests.ExtremesCostContract`1"/>, the functions that can decide before the end
+/// must not copy the collections, and the ones that concatenate long indexed lists must share their nodes instead of
+/// copying their elements.
+/// </summary>
+/// <remarks>
+/// Each limit is a tenth of what the implementation that it excludes allocates, or less. The tests create the
+/// collections before they measure, and measure the second run of a function (see
+/// <see cref="T:FSharp.Collections.Immutable.Tests.AllocationAssert"/>).
+/// </remarks>
+[<AbstractClass>]
+type CostContract<'C> (ops : CostOps<'C>) =
+    inherit
+        ExtremesCostContract<'C> (
+            {
+                Name = ops.Name
+                OfSeq = ops.OfSeq
+                Max = ops.Max
+                MaxBy = ops.MaxBy
+                Min = ops.Min
+                MinBy = ops.MinBy
+            }
+        )
+
+    /// The length of the collections that a function reads a few elements of: a copy of two of them is 800 KB.
+    static let walkedLength = 100_000
+
+    static let copyLimit = 50_000L
+
+    /// The collections that a concatenation joins: 100 of 1000 elements, for which a copy allocates 5.8 MB.
+    static let joinedCount = 100
+
+    static let joinedLength = 1_000
+
+    static let joinLimit = 1_000_000L
 
     [<TestMethod>]
     member _.``exists2 stops at the first pair that satisfies the predicate`` () =
