@@ -79,6 +79,7 @@
     <Compile Include="FlatList\FlatListParallelTupleTests.fs" />
     <Compile Include="EquatableArray/EquatableArrayTestTypes.fs" />
     <Compile Include="EquatableArray/EquatableArrayModuleTests.fs" />
+    <Compile Include="EquatableArray/EquatableArraySeqTests.fs" />
     <Compile Include="EquatableArray/EquatableArrayDefaultValueTests.fs" />
     <Compile Include="EquatableArray/EquatableArrayEqualityTests.fs" />
     <Compile Include="EquatableArray/EquatableArrayComparisonTests.fs" />
