@@ -97,6 +97,7 @@
     <Compile Include="FrozenMap\FrozenMapOps.fs" />
     <Compile Include="FrozenMap\FrozenMapContractTests.fs" />
     <Compile Include="FrozenMap\FrozenMapTests.fs" />
+    <Compile Include="FrozenMap\FrozenMapSeqTests.fs" />
     <Compile Include="FrozenMap\FrozenMapExtensionsTests.fs" />
     <Compile Include="FrozenMap\CustomComparersFrozenMapTests.fs" />
     <Compile Include="FrozenMap\FrozenMapComputationExpressionTests.fs" />
