@@ -124,5 +124,3 @@ type IndexedListCE () =
         let builder = ImmutableList.CreateBuilder<'T>()
         buffer builder
         builder.ToImmutable ()
-
-#warnon 1204

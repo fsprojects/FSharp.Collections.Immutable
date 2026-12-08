@@ -117,5 +117,3 @@ type IndexedListCE =
 
     /// <summary>Collects the elements of the expression.</summary>
     member Run : buffer : IndexedListBuffer<'T> -> IndexedList<'T>
-
-#warnon 1204
