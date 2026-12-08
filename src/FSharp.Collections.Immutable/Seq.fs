@@ -18,6 +18,27 @@ type Seq =
     static member toHashMap (elements : seq<struct ('Key * 'Value)>) : HashMap<'Key, 'Value> when 'Key : not null =
         HashMap.ofSeq elements
 
+    [<CompiledName "ToSortedMap">]
+    static member toSortedMap
+        (elements : seq<KeyValuePair<'Key, 'Value>>)
+        : SortedMap<'Key, 'Value> when 'Key : not null and 'Key : comparison
+        =
+        SortedMap.ofSeq elements
+
+    [<CompiledName "ToSortedMap">]
+    static member toSortedMap
+        (elements : seq<'Key * 'Value>)
+        : SortedMap<'Key, 'Value> when 'Key : not null and 'Key : comparison
+        =
+        SortedMap.ofSeq elements
+
+    [<CompiledName "ToSortedMap">]
+    static member toSortedMap
+        (elements : seq<struct ('Key * 'Value)>)
+        : SortedMap<'Key, 'Value> when 'Key : not null and 'Key : comparison
+        =
+        SortedMap.ofSeq elements
+
 [<RequireQualifiedAccess>]
 module Seq =
 
