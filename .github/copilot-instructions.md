@@ -29,6 +29,9 @@ module's `.fsi` and the `.fs` on its `.fs`, so that Visual Studio shows them as 
 │   │   ├── ErrorStrings.fs                             – the exception messages of FSharp.Core and the .NET libraries
 │   │   ├── Raise.fs                                    – the exceptions of the FSharp.Core DetailedExceptions module
 │   │   ├── ArrayChecks.fs                              – the checks that the functions of several arrays share
+│   │   ├── ElementTypes.fs                             – the element types whose searches and sorts the modules hand to the BCL
+│   │   ├── Extremes.fs                                 – the greatest and the smallest element of an array of integers, found by the BCL
+│   │   ├── Sorting.fs                                  – the descending sorts of the modules: the BCL sort for Booleans, characters and integers, FSharp.Core otherwise
 │   │   ├── Arrays.fs                                   – the algorithms over arrays that the default and Tuple modules share
 │   │   └── ParallelArrays.fs                           – the parallel algorithms that the default and Tuple modules share
 │   ├── FlatList/                                       – ImmutableArray API surface and builders

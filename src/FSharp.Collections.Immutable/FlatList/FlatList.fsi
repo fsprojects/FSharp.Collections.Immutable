@@ -426,7 +426,29 @@ val binarySearchWithComparer : comparer : IComparer<'T> -> value : 'T -> array :
 /// <param name="value">The value to find.</param>
 /// <param name="array">The input flat list.</param>
 /// <returns><see langword="true"/> when an element equals the value.</returns>
-/// <remarks>O(n).</remarks>
+/// <remarks>
+/// <para>
+/// O(n).
+/// </para>
+/// <para>
+/// The search is that of the BCL, <see cref="M:System.Array.IndexOf``1(``0[],``0)"/>, for the element types where the
+/// equality of the BCL and the equality of F# are the same relation for every value. These are a Boolean, a character,
+/// an integer and an enumeration, which the BCL searches with vector instructions, and a string, a decimal,
+/// <see cref="T:System.DateTime"/>, <see cref="T:System.DateTimeOffset"/>, <see cref="T:System.DateOnly"/>,
+/// <see cref="T:System.TimeOnly"/>, <see cref="T:System.TimeSpan"/>, <see cref="T:System.Guid"/>,
+/// <see cref="T:System.Half"/> and <see cref="T:System.Runtime.InteropServices.NFloat"/>, which it searches one element
+/// after another. A <see cref="T:System.Double"/> or a <see cref="T:System.Single"/> is searched in the same way, after
+/// the check that the value is not <c>nan</c>: F# finds <c>nan</c> equal to nothing, not even to another <c>nan</c>, and
+/// the BCL finds it equal to itself. The <c>nan</c> of <see cref="T:System.Half"/> and of
+/// <see cref="T:System.Runtime.InteropServices.NFloat"/> is equal to itself for F# too, so they need no check.
+/// </para>
+/// <para>
+/// Every other element type goes through
+/// <see cref="M:Microsoft.FSharp.Collections.ArrayModule.Contains``1(``0,``0[])"/>, because the equality of the BCL
+/// differs from the structural equality of F# for an array and for a record or a tuple that holds a floating-point
+/// number, and may differ for a type that the library does not know.
+/// </para>
+/// </remarks>
 [<CompiledName "Contains">]
 val contains : value : 'T -> array : FlatList<'T> -> bool when 'T : equality
 
@@ -1394,9 +1416,26 @@ val mapFoldBack :
 /// <param name="array">The input flat list.</param>
 /// <returns>The greatest element.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the flat list is empty.</exception>
-/// <remarks>O(n).</remarks>
+/// <remarks>
+/// <para>
+/// O(n). The function is inline, as <see cref="M:Microsoft.FSharp.Collections.ArrayModule.Max``1(``0[])"/> is, so that
+/// the comparison is compiled for the element type of the caller. In a build that optimizes, elements of an integer or
+/// floating-point type of F#, a character, a Boolean, a decimal, a string, a <see cref="T:System.DateTime"/> or an
+/// enumeration are compared without boxing. Elements of any other value type, such as a
+/// <see cref="T:System.TimeSpan"/> or a struct tuple, are boxed in each comparison, as the FSharp.Core function boxes
+/// them.
+/// </para>
+/// <para>
+/// For a flat list of integers that holds at least 1 KiB of elements the BCL finds the greatest element with vector
+/// instructions. Integers of 8 bytes take this path only on hardware with AVX-512VL, which has the vector instruction for
+/// the greatest 64-bit integer. The element is the one that the FSharp.Core function returns: integers have no
+/// <c>nan</c>, so that their order is total, and two equal integers cannot be told apart. The first call that takes this
+/// path in a process compiles the vector routine of the BCL, which takes about 10 ms, and each further element type
+/// compiles it again in 2 to 3 ms.
+/// </para>
+/// </remarks>
 [<CompiledName "Max">]
-val max : array : FlatList<'T> -> 'T when 'T : comparison
+val inline max : array : FlatList<'T> -> 'T when 'T : comparison
 
 /// <summary>
 /// Returns the element with the greatest result of a projection.
@@ -1405,17 +1444,45 @@ val max : array : FlatList<'T> -> 'T when 'T : comparison
 /// <param name="array">The input flat list.</param>
 /// <returns>The first element with the greatest result.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the flat list is empty.</exception>
-/// <remarks>O(n).</remarks>
+/// <remarks>
+/// <para>
+/// O(n). The function is inline, as <see cref="M:Microsoft.FSharp.Collections.ArrayModule.MaxBy``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},``0[])"/>
+/// is, so that the comparison is compiled for the type of the results.
+/// </para>
+/// <para>
+/// In a build that optimizes, results of an integer or floating-point type of F#, a character, a Boolean, a decimal, a
+/// string, a <see cref="T:System.DateTime"/> or an enumeration are compared without boxing. Results of any other value
+/// type, such as a <see cref="T:System.TimeSpan"/> or a struct tuple, are boxed in each comparison, as the FSharp.Core
+/// function boxes them.
+/// </para>
+/// </remarks>
 [<CompiledName "MaxBy">]
-val maxBy : projection : ('T -> 'U) -> array : FlatList<'T> -> 'T when 'U : comparison
+val inline maxBy : projection : ('T -> 'U) -> array : FlatList<'T> -> 'T when 'U : comparison
 
 /// <summary>Returns the smallest element, in F# generic comparison.</summary>
 /// <param name="array">The input flat list.</param>
 /// <returns>The smallest element.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the flat list is empty.</exception>
-/// <remarks>O(n).</remarks>
+/// <remarks>
+/// <para>
+/// O(n). The function is inline, as <see cref="M:Microsoft.FSharp.Collections.ArrayModule.Min``1(``0[])"/> is, so that
+/// the comparison is compiled for the element type of the caller. In a build that optimizes, elements of an integer or
+/// floating-point type of F#, a character, a Boolean, a decimal, a string, a <see cref="T:System.DateTime"/> or an
+/// enumeration are compared without boxing. Elements of any other value type, such as a
+/// <see cref="T:System.TimeSpan"/> or a struct tuple, are boxed in each comparison, as the FSharp.Core function boxes
+/// them.
+/// </para>
+/// <para>
+/// For a flat list of integers that holds at least 1 KiB of elements the BCL finds the smallest element with vector
+/// instructions. Integers of 8 bytes take this path only on hardware with AVX-512VL, which has the vector instruction for
+/// the smallest 64-bit integer. The element is the one that the FSharp.Core function returns: integers have no
+/// <c>nan</c>, so that their order is total, and two equal integers cannot be told apart. The first call that takes this
+/// path in a process compiles the vector routine of the BCL, which takes about 10 ms, and each further element type
+/// compiles it again in 2 to 3 ms.
+/// </para>
+/// </remarks>
 [<CompiledName "Min">]
-val min : array : FlatList<'T> -> 'T when 'T : comparison
+val inline min : array : FlatList<'T> -> 'T when 'T : comparison
 
 /// <summary>
 /// Returns the element with the smallest result of a projection.
@@ -1424,9 +1491,20 @@ val min : array : FlatList<'T> -> 'T when 'T : comparison
 /// <param name="array">The input flat list.</param>
 /// <returns>The first element with the smallest result.</returns>
 /// <exception cref="T:System.ArgumentException">Thrown when the flat list is empty.</exception>
-/// <remarks>O(n).</remarks>
+/// <remarks>
+/// <para>
+/// O(n). The function is inline, as <see cref="M:Microsoft.FSharp.Collections.ArrayModule.MinBy``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},``0[])"/>
+/// is, so that the comparison is compiled for the type of the results.
+/// </para>
+/// <para>
+/// In a build that optimizes, results of an integer or floating-point type of F#, a character, a Boolean, a decimal, a
+/// string, a <see cref="T:System.DateTime"/> or an enumeration are compared without boxing. Results of any other value
+/// type, such as a <see cref="T:System.TimeSpan"/> or a struct tuple, are boxed in each comparison, as the FSharp.Core
+/// function boxes them.
+/// </para>
+/// </remarks>
 [<CompiledName "MinBy">]
-val minBy : projection : ('T -> 'U) -> array : FlatList<'T> -> 'T when 'U : comparison
+val inline minBy : projection : ('T -> 'U) -> array : FlatList<'T> -> 'T when 'U : comparison
 
 /// <summary>
 /// Combines the elements with a function, from the first element to the last one.
@@ -1727,18 +1805,43 @@ val sortBy : projection : ('T -> 'Key) -> array : FlatList<'T> -> FlatList<'T> w
 /// <param name="projection">The function that returns the key of an element.</param>
 /// <param name="array">The input flat list.</param>
 /// <returns>The sorted flat list.</returns>
-/// <remarks>O(n log n). This is not a stable sort.</remarks>
+/// <remarks>
+/// <para>
+/// O(n log n). This is not a stable sort. The function is inline, as
+/// <see cref="M:Microsoft.FSharp.Collections.ArrayModule.SortByDescending``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},``0[])"/>
+/// is, so that the comparison is compiled for the type of the keys.
+/// </para>
+/// <para>
+/// In a build that optimizes, keys of an integer or floating-point type of F#, a character, a Boolean, a decimal, a
+/// string, a <see cref="T:System.DateTime"/> or an enumeration are compared without boxing, and so are the keys that are
+/// reference tuples of these types. Keys of any other value type, such as a <see cref="T:System.TimeSpan"/> or a struct
+/// tuple, are boxed in each comparison, as the FSharp.Core function boxes them.
+/// </para>
+/// </remarks>
 [<CompiledName "SortByDescending">]
-val sortByDescending : projection : ('T -> 'Key) -> array : FlatList<'T> -> FlatList<'T> when 'Key : comparison
+val inline sortByDescending : projection : ('T -> 'Key) -> array : FlatList<'T> -> FlatList<'T> when 'Key : comparison
 
 /// <summary>
 /// Sorts the elements in descending order of F# generic comparison.
 /// </summary>
 /// <param name="array">The input flat list.</param>
 /// <returns>The sorted flat list.</returns>
-/// <remarks>O(n log n). This is not a stable sort.</remarks>
+/// <remarks>
+/// <para>
+/// O(n log n). This is not a stable sort. A flat list of Booleans, characters and integers is sorted by the BCL, which
+/// gives the array of the FSharp.Core function, because two equal values of these types cannot be told apart.
+/// </para>
+/// <para>
+/// Every other element type is sorted as <see cref="M:Microsoft.FSharp.Collections.ArrayModule.SortDescending``1(``0[])"/>
+/// sorts it. The function is inline, as that function is, so that the comparison is compiled for the element type of
+/// the caller. In a build that optimizes, elements of a floating-point type of F#, a decimal, a string, a
+/// <see cref="T:System.DateTime"/> or an enumeration are compared without boxing, and so are the elements that are
+/// reference tuples of these types. Elements of any other value type, such as a <see cref="T:System.TimeSpan"/> or a
+/// struct tuple, are boxed in each comparison, as the FSharp.Core function boxes them.
+/// </para>
+/// </remarks>
 [<CompiledName "SortDescending">]
-val sortDescending : array : FlatList<'T> -> FlatList<'T> when 'T : comparison
+val inline sortDescending : array : FlatList<'T> -> FlatList<'T> when 'T : comparison
 
 /// <summary>
 /// Sorts a range of the elements in the order of F# generic comparison.
@@ -2276,35 +2379,83 @@ module Parallel =
     /// <param name="array">The input flat list.</param>
     /// <returns>The greatest element.</returns>
     /// <exception cref="T:System.ArgumentException">Thrown when the flat list is empty.</exception>
-    /// <remarks>O(n). The elements are compared in parallel chunks.</remarks>
+    /// <remarks>
+    /// <para>
+    /// O(n). The elements are compared in parallel chunks. The function is inline, as
+    /// <see cref="M:Microsoft.FSharp.Collections.ArrayModule.Parallel.Max``1(``0[])"/> is, so that the comparison is
+    /// compiled for the element type of the caller.
+    /// </para>
+    /// <para>
+    /// In a build that optimizes, elements of an integer or floating-point type of F#, a character, a Boolean, a decimal,
+    /// a string, a <see cref="T:System.DateTime"/> or an enumeration are compared without boxing. Elements of any other
+    /// value type, such as a <see cref="T:System.TimeSpan"/> or a struct tuple, are boxed in each comparison, as the
+    /// FSharp.Core function boxes them.
+    /// </para>
+    /// </remarks>
     [<CompiledName "Max">]
-    val max : array : FlatList<'T> -> 'T when 'T : comparison
+    val inline max : array : FlatList<'T> -> 'T when 'T : comparison
 
     /// <summary>Returns an element with the greatest result of a projection.</summary>
     /// <param name="projection">The function to transform the elements for the comparison, called in parallel.</param>
     /// <param name="array">The input flat list.</param>
     /// <returns>An element with the greatest result; which one of several such elements is not specified.</returns>
     /// <exception cref="T:System.ArgumentException">Thrown when the flat list is empty.</exception>
-    /// <remarks>O(n).</remarks>
+    /// <remarks>
+    /// <para>
+    /// O(n). The function is inline, as
+    /// <see cref="M:Microsoft.FSharp.Collections.ArrayModule.Parallel.MaxBy``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},``0[])"/>
+    /// is, so that the comparison is compiled for the type of the results.
+    /// </para>
+    /// <para>
+    /// In a build that optimizes, results of an integer or floating-point type of F#, a character, a Boolean, a decimal, a
+    /// string, a <see cref="T:System.DateTime"/> or an enumeration are compared without boxing. Results of any other value
+    /// type, such as a <see cref="T:System.TimeSpan"/> or a struct tuple, are boxed in each comparison, as the FSharp.Core
+    /// function boxes them.
+    /// </para>
+    /// </remarks>
     [<CompiledName "MaxBy">]
-    val maxBy : projection : ('T -> 'U) -> array : FlatList<'T> -> 'T when 'U : comparison
+    val inline maxBy : projection : ('T -> 'U) -> array : FlatList<'T> -> 'T when 'U : comparison
 
     /// <summary>Returns the smallest element, in F# generic comparison.</summary>
     /// <param name="array">The input flat list.</param>
     /// <returns>The smallest element.</returns>
     /// <exception cref="T:System.ArgumentException">Thrown when the flat list is empty.</exception>
-    /// <remarks>O(n). The elements are compared in parallel chunks.</remarks>
+    /// <remarks>
+    /// <para>
+    /// O(n). The elements are compared in parallel chunks. The function is inline, as
+    /// <see cref="M:Microsoft.FSharp.Collections.ArrayModule.Parallel.Min``1(``0[])"/> is, so that the comparison is
+    /// compiled for the element type of the caller.
+    /// </para>
+    /// <para>
+    /// In a build that optimizes, elements of an integer or floating-point type of F#, a character, a Boolean, a decimal,
+    /// a string, a <see cref="T:System.DateTime"/> or an enumeration are compared without boxing. Elements of any other
+    /// value type, such as a <see cref="T:System.TimeSpan"/> or a struct tuple, are boxed in each comparison, as the
+    /// FSharp.Core function boxes them.
+    /// </para>
+    /// </remarks>
     [<CompiledName "Min">]
-    val min : array : FlatList<'T> -> 'T when 'T : comparison
+    val inline min : array : FlatList<'T> -> 'T when 'T : comparison
 
     /// <summary>Returns an element with the smallest result of a projection.</summary>
     /// <param name="projection">The function to transform the elements for the comparison, called in parallel.</param>
     /// <param name="array">The input flat list.</param>
     /// <returns>An element with the smallest result; which one of several such elements is not specified.</returns>
     /// <exception cref="T:System.ArgumentException">Thrown when the flat list is empty.</exception>
-    /// <remarks>O(n).</remarks>
+    /// <remarks>
+    /// <para>
+    /// O(n). The function is inline, as
+    /// <see cref="M:Microsoft.FSharp.Collections.ArrayModule.Parallel.MinBy``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},``0[])"/>
+    /// is, so that the comparison is compiled for the type of the results.
+    /// </para>
+    /// <para>
+    /// In a build that optimizes, results of an integer or floating-point type of F#, a character, a Boolean, a decimal, a
+    /// string, a <see cref="T:System.DateTime"/> or an enumeration are compared without boxing. Results of any other value
+    /// type, such as a <see cref="T:System.TimeSpan"/> or a struct tuple, are boxed in each comparison, as the FSharp.Core
+    /// function boxes them.
+    /// </para>
+    /// </remarks>
     [<CompiledName "MinBy">]
-    val minBy : projection : ('T -> 'U) -> array : FlatList<'T> -> 'T when 'U : comparison
+    val inline minBy : projection : ('T -> 'U) -> array : FlatList<'T> -> 'T when 'U : comparison
 
     /// <summary>Combines the elements with a function, in parallel.</summary>
     /// <param name="reduction">

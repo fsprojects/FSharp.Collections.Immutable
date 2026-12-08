@@ -31,6 +31,9 @@
     <Compile Include="Helper\ErrorStrings.fs" />
     <Compile Include="Helper\Raise.fs" />
     <Compile Include="Helper\ArrayChecks.fs" />
+    <Compile Include="Helper\ElementTypes.fs" />
+    <Compile Include="Helper\Extremes.fs" />
+    <Compile Include="Helper\Sorting.fs" />
     <Compile Include="Helper\Arrays.fs" />
     <Compile Include="Helper\ParallelArrays.fs" />
     <Compile Include="FlatList\FlatListTypes.fs" />

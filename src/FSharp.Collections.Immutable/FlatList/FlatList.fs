@@ -204,8 +204,33 @@ let binarySearchWithComparer (comparer : IComparer<'T>) (value : 'T) (array : Fl
     checkNotDefault (nameof array) array
     ImmutableArray.BinarySearch (array, value, comparer)
 
+// The expansion of the inline Array.contains is a function of its own: in the last branch of contains it makes the F#
+// compiler cut contains into two methods, and the call of the second one is a call that the runtime does not inline
+let private containsByEquality (value : 'T) (items : 'T array) = Array.contains value items
+
+// Array.contains is inline, so in a generic function it compares each element through the generic equality, which is
+// a few times slower than the search of the BCL, and tens to hundreds of times slower for the types that the BCL
+// searches with vector instructions: the shorter the element and the longer the array, the wider the gap.
+// Array.IndexOf gives the answer of the equality of F# for the types of ElementTypes.isBitwise and for the enumerations
+// (the BCL searches these with vector instructions), for the types of ElementTypes.isEquatableByValue, and for a float
+// or a float32 once a nan is left out. Every other type keeps the equality of F#.
 [<CompiledName "Contains">]
-let contains (value : 'T) (array : FlatList<'T>) = Array.contains value (unwrapArray (nameof array) array)
+let contains (value : 'T) (array : FlatList<'T>) =
+    let items = unwrapArray (nameof array) array
+
+    if
+        ElementTypes.isBitwise<'T>()
+        || typeof<'T>.IsEnum
+        || ElementTypes.isEquatableByValue<'T>()
+    then
+        Array.IndexOf<'T>(items, value) >= 0
+    elif ElementTypes.hasIeeeEquality<'T>() then
+        // F# finds nan unequal to every value, and the default comparer of the BCL finds it equal to itself: nothing
+        // equals a nan
+        not (ElementTypes.isUnequalToItself value)
+        && Array.IndexOf<'T>(items, value) >= 0
+    else
+        containsByEquality value items
 
 [<CompiledName "Exists">]
 let exists predicate (array : FlatList<'T>) = Array.exists predicate (unwrapArray (nameof array) array)
@@ -923,17 +948,35 @@ let mapFoldBack (mapping : 'T -> 'State -> struct ('Result * 'State)) (array : F
 
     struct (wrapArray results, state)
 
+// Inline, as Array.max is: the comparison is compiled for the element type of the caller. Inside a function that is not
+// inline it is the generic comparison, which boxes both elements of every comparison of a value type. The helpers that
+// the body calls are inline too, because a public inline function cannot call an internal function that is not.
+// A long array of integers goes to the BCL, which finds its greatest or smallest element with vector instructions.
 [<CompiledName "Max">]
-let max (array : FlatList<'T>) = Array.max (unwrapArray (nameof array) array)
+let inline max (array : FlatList<'T>) : 'T when 'T : comparison =
+    let items = unwrapArray (nameof array) array
 
+    match Extremes.tryMax items with
+    | ValueSome result -> result
+    | ValueNone -> Array.max items
+
+// maxBy and minBy are inline for the same reason: the keys are compared in their type, and a projection that is a lambda
+// is inlined into the loop
 [<CompiledName "MaxBy">]
-let maxBy (projection : 'T -> 'U) (array : FlatList<'T>) = Array.maxBy projection (unwrapArray (nameof array) array)
+let inline maxBy ([<InlineIfLambda>] projection : 'T -> 'U) (array : FlatList<'T>) : 'T when 'U : comparison =
+    Array.maxBy projection (unwrapArray (nameof array) array)
 
 [<CompiledName "Min">]
-let min (array : FlatList<'T>) = Array.min (unwrapArray (nameof array) array)
+let inline min (array : FlatList<'T>) : 'T when 'T : comparison =
+    let items = unwrapArray (nameof array) array
+
+    match Extremes.tryMin items with
+    | ValueSome result -> result
+    | ValueNone -> Array.min items
 
 [<CompiledName "MinBy">]
-let minBy (projection : 'T -> 'U) (array : FlatList<'T>) = Array.minBy projection (unwrapArray (nameof array) array)
+let inline minBy ([<InlineIfLambda>] projection : 'T -> 'U) (array : FlatList<'T>) : 'T when 'U : comparison =
+    Array.minBy projection (unwrapArray (nameof array) array)
 
 [<CompiledName "Reduce">]
 let reduce reduction (array : FlatList<'T>) = Array.reduce reduction (unwrapArray (nameof array) array)
@@ -1142,14 +1185,20 @@ let sortBy (projection : 'T -> 'Key) (array : FlatList<'T>) =
     Array.sortBy projection (unwrapArray (nameof array) array)
     |> wrapArray
 
+// Array.sortByDescending and Array.sortDescending are inline, so that the comparison is compiled for the element type of the
+// caller. In a function that is not inline it is the generic comparison, which boxes both elements of every comparison of a
+// value type.
 [<CompiledName "SortByDescending">]
-let sortByDescending (projection : 'T -> 'Key) (array : FlatList<'T>) =
-    Array.sortByDescending projection (unwrapArray (nameof array) array)
+let inline sortByDescending
+    ([<InlineIfLambda>] projection : 'T -> 'Key)
+    (array : FlatList<'T>)
+    : FlatList<'T> when 'Key : comparison =
+    Sorting.sortByDescending projection (unwrapArray (nameof array) array)
     |> wrapArray
 
 [<CompiledName "SortDescending">]
-let sortDescending (array : FlatList<'T>) =
-    Array.sortDescending (unwrapArray (nameof array) array)
+let inline sortDescending (array : FlatList<'T>) : FlatList<'T> when 'T : comparison =
+    Sorting.sortDescending (unwrapArray (nameof array) array)
     |> wrapArray
 
 [<CompiledName "SortRange">]
@@ -1378,17 +1427,21 @@ module Parallel =
     [<CompiledName "IterateIndexed">]
     let iteri action (array : FlatList<'T>) = Array.Parallel.iteri action (unwrapArray (nameof array) array)
 
+    // Inline, as Array.Parallel.max is: the comparison is compiled for the element type of the caller. Inside a function
+    // that is not inline it is the generic comparison, which boxes both elements of every comparison of a value type.
     [<CompiledName "Max">]
-    let max (array : FlatList<'T>) = Array.Parallel.max (unwrapArray (nameof array) array)
+    let inline max (array : FlatList<'T>) : 'T when 'T : comparison = Array.Parallel.max (unwrapArray (nameof array) array)
 
     [<CompiledName "MaxBy">]
-    let maxBy (projection : 'T -> 'U) (array : FlatList<'T>) = Array.Parallel.maxBy projection (unwrapArray (nameof array) array)
+    let inline maxBy ([<InlineIfLambda>] projection : 'T -> 'U) (array : FlatList<'T>) : 'T when 'U : comparison =
+        Array.Parallel.maxBy projection (unwrapArray (nameof array) array)
 
     [<CompiledName "Min">]
-    let min (array : FlatList<'T>) = Array.Parallel.min (unwrapArray (nameof array) array)
+    let inline min (array : FlatList<'T>) : 'T when 'T : comparison = Array.Parallel.min (unwrapArray (nameof array) array)
 
     [<CompiledName "MinBy">]
-    let minBy (projection : 'T -> 'U) (array : FlatList<'T>) = Array.Parallel.minBy projection (unwrapArray (nameof array) array)
+    let inline minBy ([<InlineIfLambda>] projection : 'T -> 'U) (array : FlatList<'T>) : 'T when 'U : comparison =
+        Array.Parallel.minBy projection (unwrapArray (nameof array) array)
 
     [<CompiledName "Reduce">]
     let reduce reduction (array : FlatList<'T>) = Array.Parallel.reduce reduction (unwrapArray (nameof array) array)
