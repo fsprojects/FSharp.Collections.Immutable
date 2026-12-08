@@ -223,5 +223,3 @@ type SortedMapCE<'Key when 'Key : not null and 'Key : comparison> =
 
     /// <summary>Collects the bindings of the expression.</summary>
     member Run : buffer : SortedMapBuffer<'Key, 'Value> -> SortedMap<'Key, 'Value>
-
-#warnon 1204

@@ -205,5 +205,3 @@ type SortedMapCE<'Key when 'Key : not null and 'Key : comparison> (keyComparer :
         let builder = ImmutableSortedDictionary.CreateBuilder<'Key, 'Value> keyComparer
         buffer builder
         builder.ToImmutable ()
-
-#warnon 1204
