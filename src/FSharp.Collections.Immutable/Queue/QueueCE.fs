@@ -116,5 +116,3 @@ type QueueCE () =
         buffer items
         // Nobody else sees the buffer, so the queue takes its elements without a copy of the buffer
         Queues.ofBuffer items
-
-#warnon 1204

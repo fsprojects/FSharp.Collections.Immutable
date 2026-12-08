@@ -112,5 +112,3 @@ type QueueCE =
 
     /// <summary>Collects the elements of the expression.</summary>
     member Run : buffer : QueueBuffer<'T> -> Queue<'T>
-
-#warnon 1204
