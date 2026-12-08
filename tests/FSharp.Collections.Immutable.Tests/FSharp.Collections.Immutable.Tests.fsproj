@@ -58,6 +58,12 @@
     <Compile Include="FlatList\FlatListTests.fs" />
     <Compile Include="FlatList\FlatListSearchTests.fs" />
     <Compile Include="FlatList\FlatListSeqTests.fs" />
+    <Compile Include="FlatList\FlatListElements.fs" />
+    <Compile Include="FlatList\FlatListElementAssert.fs" />
+    <Compile Include="FlatList\FlatListContainsTests.fs" />
+    <Compile Include="FlatList\FlatListMaxMinTests.fs" />
+    <Compile Include="FlatList\FlatListDescendingSortTests.fs" />
+    <Compile Include="FlatList\FlatListAllocationTests.fs" />
     <Compile Include="FlatList\FlatListBclPathsTests.fs" />
     <Compile Include="FlatList\FlatListBuilderTests.fs" />
     <Compile Include="FlatList\FlatListComputationExpressionTests.fs" />
