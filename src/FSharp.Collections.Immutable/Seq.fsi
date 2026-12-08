@@ -32,3 +32,16 @@ val toFlatList : source : seq<'T> -> FlatList<'T>
 /// </remarks>
 [<CompiledName "ToIndexedList">]
 val toIndexedList : source : seq<'T> -> IndexedList<'T>
+
+/// <summary>
+/// Creates a stack from the elements of a sequence.
+/// </summary>
+/// <param name="source">The input sequence.</param>
+/// <returns>The stack of the elements of the sequence, with the first element on top.</returns>
+/// <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="source"/> is <see langword="null"/> or a default flat list.</exception>
+/// <remarks>
+/// O(n). The same as <see cref="M:FSharp.Collections.Immutable.Stack.OfSeq``1(System.Collections.Generic.IEnumerable{``0})"/>:
+/// a stack is returned as it is, without a copy.
+/// </remarks>
+[<CompiledName "ToStack">]
+val toStack : source : seq<'T> -> Stack<'T>
