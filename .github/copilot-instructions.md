@@ -116,6 +116,7 @@ module's `.fsi` and the `.fs` on its `.fs`, so that Visual Studio shows them as 
 │   │   ├── FrozenSetOption.fs / FrozenSetOption.fsi
 │   │   ├── FrozenSetTuple.fs / FrozenSetTuple.fsi
 │   │   └── FrozenSetCE.fs / FrozenSetCE.fsi
+│   ├── Seq.fs / Seq.fsi                                – the Seq functions that give a collection of the library
 │   └── ComputationExpressions.fs / .fsi                – the computation expression instances
 └── tests/FSharp.Collections.Immutable.Tests/            – MSTest test project
     ├── TestCategories.fs                               – centralized custom test category attributes

@@ -56,6 +56,7 @@
     <Compile Include="FlatList\FlatListContractTests.fs" />
     <Compile Include="FlatList\FlatListTests.fs" />
     <Compile Include="FlatList\FlatListSearchTests.fs" />
+    <Compile Include="FlatList\FlatListSeqTests.fs" />
     <Compile Include="FlatList\FlatListBuilderTests.fs" />
     <Compile Include="FlatList\FlatListComputationExpressionTests.fs" />
     <Compile Include="FlatList\FlatListOptionTests.fs" />

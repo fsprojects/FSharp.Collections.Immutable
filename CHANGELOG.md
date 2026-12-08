@@ -47,8 +47,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-* The `Seq` module, which gave second names to the conversions of the collection modules: use `FlatList.toSeq` for
-  `Seq.ofFlatList` and `FlatList.ofSeq` for `Seq.toFlatList`, and likewise the `toSeq` and `ofSeq` of the module of each
+* The functions of the `Seq` module that gave second names to the conversions of the collection modules, all but
+  `Seq.toFlatList`: use `FlatList.toSeq` for `Seq.ofFlatList`, and likewise the `toSeq` and `ofSeq` of the module of each
   other collection.
 * `FlatList.index`, `indexWith`, `lastIndex` and `lastIndexWith`: use `indexOf`, `indexOfWith`, `lastIndexOf` and
   `lastIndexOfWith`. They compare in `EqualityComparer<'T>.Default`, where the removed functions compared in F# structural
