@@ -187,15 +187,23 @@ let (|Nil|_|) (queue : Queue<'T>) =
 
 // ---- Search ----
 
+// The default comparer of the BCL is a few times faster than the generic equality of F#, and is called on its property, so
+// that the runtime devirtualizes the call for a value type. It serves the element types of ElementTypes.isSearchableByBcl,
+// a nan left out
 [<CompiledName "Contains">]
 let contains (value : 'T) (source : Queue<'T>) =
     checkNotNull (nameof source) source
     let mutable enumerator = source.GetEnumerator ()
     let mutable found = false
 
-    // F# equality with the value on the left, as List.contains compares
-    while not found && enumerator.MoveNext () do
-        found <- value = enumerator.Current
+    if ElementTypes.isSearchableByBcl<'T>() then
+        if not (ElementTypes.isUnequalToItself value) then
+            while not found && enumerator.MoveNext () do
+                found <- EqualityComparer<'T>.Default.Equals(value, enumerator.Current)
+    else
+        // F# equality with the value on the left, as List.contains compares
+        while not found && enumerator.MoveNext () do
+            found <- value = enumerator.Current
 
     found
 
@@ -651,30 +659,49 @@ let mapFoldBack (mapping : 'T -> 'State -> struct ('Result * 'State)) (queue : Q
 
     struct (Queues.ofFreshArray results, state)
 
-// Seq.max and the others compare as the List functions do once the queue has elements, so the List checks come first
+// max, maxBy, min and minBy are inline, as the ones of List are, so that Seq.max and the others are compiled for the type
+// of the elements at the call site: compiled into a generic function, they compare through the generic operator, which
+// boxes the elements of a value type in every comparison. An inline function can use public members only, so the four
+// check the queue themselves. Seq compares as the List functions do once the queue has elements, so the checks come first.
 
 [<CompiledName "Max">]
-let max (queue : Queue<'T>) =
-    checkNotNull (nameof queue) queue
-    ListChecks.notEmptySequence (nameof queue) (Lengths.queueUpTo 1 queue)
+let inline max (queue : Queue<'T>) : 'T =
+    if obj.ReferenceEquals (queue, null) then
+        nullArg (nameof queue)
+
+    if queue.IsEmpty then
+        invalidArg (nameof queue) ErrorStrings.InputSequenceEmpty
+
     Seq.max queue
 
 [<CompiledName "MaxBy">]
-let maxBy (projection : 'T -> 'U) (queue : Queue<'T>) =
-    checkNotNull (nameof queue) queue
-    ListChecks.notEmptySequence (nameof queue) (Lengths.queueUpTo 1 queue)
+let inline maxBy ([<InlineIfLambda>] projection : 'T -> 'U) (queue : Queue<'T>) : 'T =
+    if obj.ReferenceEquals (queue, null) then
+        nullArg (nameof queue)
+
+    if queue.IsEmpty then
+        invalidArg (nameof queue) ErrorStrings.InputSequenceEmpty
+
     Seq.maxBy projection queue
 
 [<CompiledName "Min">]
-let min (queue : Queue<'T>) =
-    checkNotNull (nameof queue) queue
-    ListChecks.notEmptySequence (nameof queue) (Lengths.queueUpTo 1 queue)
+let inline min (queue : Queue<'T>) : 'T =
+    if obj.ReferenceEquals (queue, null) then
+        nullArg (nameof queue)
+
+    if queue.IsEmpty then
+        invalidArg (nameof queue) ErrorStrings.InputSequenceEmpty
+
     Seq.min queue
 
 [<CompiledName "MinBy">]
-let minBy (projection : 'T -> 'U) (queue : Queue<'T>) =
-    checkNotNull (nameof queue) queue
-    ListChecks.notEmptySequence (nameof queue) (Lengths.queueUpTo 1 queue)
+let inline minBy ([<InlineIfLambda>] projection : 'T -> 'U) (queue : Queue<'T>) : 'T =
+    if obj.ReferenceEquals (queue, null) then
+        nullArg (nameof queue)
+
+    if queue.IsEmpty then
+        invalidArg (nameof queue) ErrorStrings.InputSequenceEmpty
+
     Seq.minBy projection queue
 
 [<CompiledName "Reduce">]
@@ -872,6 +899,8 @@ let truncate count (queue : Queue<'T>) =
 // InvalidOperationException, and after it, to find the equal elements, where nothing wraps an exception.
 // Seq.sortDescending and Seq.sortByDescending are inline and box the elements in every comparison once they are compiled
 // into a generic function, so the two descending sorts call Seq.sortWith through DescendingSorts, with the cached comparer.
+// For Booleans, characters and integers, whose equal values cannot be told apart, DescendingSorts.sortDescending takes the
+// sort of the BCL instead.
 // sortBy and sortWithComparer sort with LINQ, which computes the keys first, as List.sortBy does, and wraps the exception
 // of a comparison as Array.Sort does. LINQ compares nothing after the sort, so a comparison that throws only when it runs
 // again throws in List.sortBy and not in sortBy. A queue of one element is returned without a call of the projection or the
