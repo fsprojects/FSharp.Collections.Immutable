@@ -9,9 +9,13 @@ env:
   CONFIGURATION: Release
 jobs:
   build:
-    # Sets permissions of the GITHUB_TOKEN to allow release creating
     permissions:
+      # Lets the GITHUB_TOKEN create the GitHub release
       contents: write
+      # Lets the job request the OIDC token that nuget.org exchanges for an API key
+      id-token: write
+    # The trusted publishing policy on nuget.org names this workflow file and this environment:
+    # renaming either of them here needs the same change in the policy
     environment:
       name: nuget
     runs-on: ubuntu-latest
@@ -25,9 +29,17 @@ jobs:
             10.x
             8.x
 
+      # The API key is valid for one hour, so nothing slow may come between this step and the publishing
+      - name: Get a temporary NuGet API key
+        id: nuget-login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          # The nuget.org user who created the trusted publishing policy
+          user: xperiandri
+
       - name: Publish to NuGet
         env:
-          NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
+          NUGET_TOKEN: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FAKE_DETAILED_ERRORS: true
           ENABLE_COVERAGE: false
