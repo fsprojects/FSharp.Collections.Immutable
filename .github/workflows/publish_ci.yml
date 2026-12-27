@@ -56,7 +56,6 @@ jobs:
 
       - name: Publish to GitHub
         env:
-          NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FAKE_DETAILED_ERRORS: true
           ENABLE_COVERAGE: false
