@@ -320,11 +320,23 @@ let getPackageVersionProperty publishToGitHub =
     else
         $"/p:PackageVersion=%s{latestEntry.NuGetVersion}"
 
+/// The version properties of `dotnet build` and `dotnet pack`. Both need the same ones: pack builds the projects again,
+/// so with other values it would replace the assemblies that were built and tested.
+let getVersionProperties publishToGitHub = [
+    getPackageVersionProperty publishToGitHub
+
+    // The file version has no prerelease label, so the number of the CI run tells the files of two prereleases apart.
+    // GITHUB_RUN_ID does not fit: each part of a file version is at most 65535
+    match Environment.environVarOrNone "GITHUB_RUN_NUMBER" with
+    | Some runNumber -> $"/p:FileVersion=%s{latestEntry.AssemblyVersion}.%s{runNumber}"
+    | None -> ()
+]
+
 let dotnetBuild ctx =
 
     let publishToGitHub = isPublishToGitHub ctx
 
-    let args = [ getPackageVersionProperty publishToGitHub; "--no-restore" ]
+    let args = [ yield! getVersionProperties publishToGitHub; "--no-restore" ]
 
     DotNet.build
         (fun c -> {
@@ -537,7 +549,10 @@ let dotnetPack ctx =
     // Get release notes with properly-linked version number
     let releaseNotes = Changelog.mkReleaseNotes changelog latestEntry gitHubRepoUrl
 
-    let args = [ getPackageVersionProperty (isPublishToGitHub ctx); $"/p:PackageReleaseNotes=\"{releaseNotes}\"" ]
+    let args = [
+        yield! getVersionProperties (isPublishToGitHub ctx)
+        $"/p:PackageReleaseNotes=\"{releaseNotes}\""
+    ]
 
     DotNet.pack
         (fun c -> {
